@@ -1,0 +1,6 @@
+persona_id,clave,orden,texto,boton,intencion,demora_min
+PER-CAP-TAB,repregunta:REP-002,1,,Dormitorio,,1
+PER-CAP-TAB,replica:T-010,1,,Quedó en estructura,,3
+PER-CAP-TAB,consulta:T-009,1,,Cerrado,,6
+PER-CAP-ELE,consulta:T-005,1,"Sí, quedó lista la canalización del baño 402.",,confirma,10
+PER-BOD,restriccion:material:MAT-PASTA,1,No hay nada pedido.,,niega,12

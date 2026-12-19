@@ -1,0 +1,7 @@
+{
+  "_nota": "Resultados guardados de las imágenes de la demo (ficticias). Se usan en modo prueba y cuando la visión en vivo no responde en 8 s. Se miden contra la verdad del terreno solo en evaluar.py.",
+  "CAP-10": {"estado": "verificada", "observado": "placa_instalada", "explicacion": "El paño del dormitorio 301 está cubierto por placas y se distinguen sus juntas."},
+  "CAP-11": {"estado": "verificada", "observado": "terminada", "explicacion": "El baño 301 tiene los artefactos instalados."},
+  "CAP-13": {"estado": "con_diferencia", "observado": "solo_estructura", "explicacion": "Se ven montantes metálicos expuestos a lo largo del paño del dormitorio 302; no hay placa."},
+  "CAP-14": {"estado": "verificada", "observado": "placa_instalada", "explicacion": "El tabique del baño 302 está cerrado con placa."}
+}

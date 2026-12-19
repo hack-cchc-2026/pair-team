@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancha Lista · Vista de la demo</title>
+<style>
+  :root { --tinta:#1b2430; --suave:#5d6b7a; --linea:#d9dee5; --fondo:#f4f6f8; --panel:#fff; --acento:#0b5cad;
+          --ok:#1f7a4d; --alto:#b3261e; --medio:#9a6700; --real:#0b5cad; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, "Segoe UI", sans-serif; color:var(--tinta); background:var(--fondo); }
+  header { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; padding:10px 18px; background:var(--panel);
+           border-bottom:1px solid var(--linea); position:sticky; top:0; z-index:2; }
+  h1 { font-size:16px; margin:0; } .reloj { font-variant-numeric:tabular-nums; font-weight:600; }
+  .cifras { color:var(--suave); } .cifras b { color:var(--tinta); }
+  .mando { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  button, select, input { font:inherit; } button { padding:5px 10px; border:1px solid var(--linea); background:#fff; border-radius:6px; cursor:pointer; }
+  button:hover { border-color:var(--acento); } button.p { background:var(--acento); color:#fff; border-color:var(--acento); }
+  main { display:grid; grid-template-columns:minmax(340px, 1.25fr) minmax(300px, 1fr); gap:14px; padding:14px 18px; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } }
+  section { background:var(--panel); border:1px solid var(--linea); border-radius:8px; padding:12px 14px; margin-bottom:14px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--suave); margin:0 0 8px; }
+  .msg { padding:7px 10px; border-radius:8px; margin:6px 0; border:1px solid var(--linea); max-width:92%; }
+  .msg.sal { background:#eef5ff; } .msg.ent { background:#f1f8f3; margin-left:auto; }
+  .msg .q { color:var(--suave); font-size:12px; display:flex; gap:8px; flex-wrap:wrap; }
+  .tag { padding:0 6px; border-radius:10px; border:1px solid var(--linea); font-size:11px; }
+  .tag.whatsapp, .tag.telegram { color:var(--real); border-color:var(--real); } .tag.cola { color:var(--medio); border-color:var(--medio); }
+  .btns { margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
+  .btns button { border-radius:14px; font-size:12px; }
+  table { width:100%; border-collapse:collapse; } td, th { padding:4px 6px; border-bottom:1px solid var(--linea); text-align:left; vertical-align:top; }
+  th { color:var(--suave); font-weight:600; font-size:12px; }
+  .e-bloqueada { color:var(--alto); font-weight:600; } .e-verificando { color:var(--medio); font-weight:600; }
+  .e-liberada { color:var(--ok); } .e-pendiente { color:var(--suave); }
+  ol { margin:0; padding-left:20px; } li { margin:3px 0; }
+  .vacio { color:var(--suave); font-style:italic; }
+  .nota { color:var(--suave); font-size:12px; margin-top:6px; }
+  #libre { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; } #libre input { flex:1; min-width:160px; padding:5px 8px; border:1px solid var(--linea); border-radius:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cancha Lista</h1>
+  <span class="reloj" id="reloj">—</span>
+  <span class="cifras" id="cifras"></span>
+  <div class="mando">
+    <button onclick="llamar('reiniciar',{modo:'demo'})">Reiniciar demo</button>
+    <select id="hora"><option>12:40</option><option>13:05</option><option>16:30</option><option>16:45</option><option selected>18:00</option>
+      <option>18:15</option><option>18:30</option><option>19:00</option></select>
+    <button class="p" onclick="llamar('avanzar',{hasta:hora.value})">Avanzar reloj</button>
+  </div>
+</header>
+<main>
+  <div>
+    <section><h2>Mensajes (bandeja y teléfonos reales)</h2><div id="mensajes"></div>
+      <div id="libre"><select id="quien"></select><input id="texto" placeholder="Escribir como esa persona…">
+        <button onclick="enviar()">Enviar</button></div>
+      <div class="nota">«bandeja» = persona simulada; «whatsapp» = salió de verdad a un teléfono registrado.</div></section>
+  </div>
+  <div>
+    <section><h2>Lista priorizada (la ordena el código)</h2><div id="lista"></div></section>
+    <section><h2>Tareas con algo pendiente</h2><div id="tareas"></div></section>
+    <section><h2>Restricciones</h2><div id="restricciones"></div></section>
+    <section><h2>Verificación con imagen</h2><div id="verif"></div></section>
+  </div>
+</main>
+<script>
+const H = {'X-Cancha': '1', 'Content-Type': 'application/json'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ultimo = '';
+async function llamar(accion, datos) {
+  const r = await fetch('/api/' + accion, {method:'POST', headers:H, body:JSON.stringify(datos || {})});
+  if (!r.ok) alert((await r.json()).detail || 'No se pudo');
+  cargar();
+}
+function enviar() { if ($('texto').value.trim()) { llamar('entrante', {persona:$('quien').value, texto:$('texto').value}); $('texto').value = ''; } }
+function pulsar(persona, mensaje, boton) { llamar('entrante', {persona, boton, mensaje}); }
+function dia(f) { return ['lun','mar','mié','jue','vie','sáb','dom'][(new Date(f + 'T12:00').getDay() + 6) % 7]; }
+async function cargar() {
+  const e = await (await fetch('/estado.json', {cache:'no-store'})).json();
+  const huella = JSON.stringify(e); if (huella === ultimo) return; ultimo = huella;
+  $('reloj').textContent = e.ahora;
+  $('cifras').innerHTML = `Restricciones abiertas: <b>${e.contadores.restricciones}</b> · tareas protegidas: <b>${e.cifras.tareas_protegidas}</b> · días de cuadrilla: <b>${e.cifras.dias_cuadrilla}</b>`;
+  const personas = [...new Set(e.mensajes.map(m => m.persona_id))];
+  $('mensajes').innerHTML = e.mensajes.length ? e.mensajes.map(m => {
+    const sal = m.direccion === 'saliente';
+    const bs = (sal && m.botones.length && m.canal !== 'cola' && !m.respondida) ? `<div class="btns">${m.botones.map(b =>
+      `<button onclick="pulsar('${esc(m.persona_id)}','${esc(m.id)}','${esc(b)}')">${esc(b)}</button>`).join('')}</div>` : '';
+    return `<div class="msg ${sal ? 'sal' : 'ent'}"><div class="q"><b>${sal ? '→' : '←'} ${esc(m.persona)}</b><span>${esc(m.hora)}</span>
+      <span class="tag ${esc(m.canal)}">${esc(m.canal)}</span></div>${esc(m.texto)}${m.boton ? ` <i>[${esc(m.boton)}]</i>` : ''}${bs}</div>`;
+  }).join('') : '<div class="vacio">Sin mensajes todavía. Avanza el reloj a las 12:40 y escribe como Juan.</div>';
+  const opciones = e.personas.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)} (${esc(p.rol.replace('_',' '))})</option>`).join('');
+  if ($('quien').dataset.n !== String(e.personas.length)) { $('quien').innerHTML = opciones; $('quien').dataset.n = e.personas.length; }
+  const l = e.lista;
+  const items = ids => ids.length ? `<ol>${ids.map(i => { const t = e.tareas.find(x => x.id === i); return `<li>${esc(i)} ${t ? esc(t.descripcion) + ' (' + dia(t.fecha) + ')' : ''}</li>`; }).join('')}</ol>` : '<div class="vacio">nada</div>';
+  $('lista').innerHTML = `<b>Mañana</b>${items(l.manana)}<b>Resto de la semana</b>${items(l.resto_semana)}
+    <b>En riesgo por arrastre</b>${items(l.en_riesgo_por_arrastre)}<b>Por confirmar</b>${items(l.por_confirmar)}`;
+  $('tareas').innerHTML = e.tareas.length ? `<table><tr><th>Tarea</th><th>Qué</th><th>Día</th><th>Estado</th></tr>${e.tareas.map(t =>
+    `<tr><td>${esc(t.id)}</td><td>${esc(t.descripcion)}</td><td>${dia(t.fecha)}</td><td class="e-${esc(t.estado)}">${esc(t.estado)}${t.etiqueta ? ' · ' + esc(t.etiqueta) : ''}</td></tr>`).join('')}</table>` : '<div class="vacio">Ninguna.</div>';
+  $('restricciones').innerHTML = e.restricciones.length ? `<table><tr><th>Tarea</th><th>Tipo</th><th>Origen</th><th>Responsable</th><th>Estado</th></tr>${e.restricciones.map(r =>
+    `<tr><td>${esc(r.tarea_id)}</td><td>${esc(r.tipo.replace('_',' '))}</td><td>${esc(r.origen.replace('_',' '))}</td><td>${esc(r.responsable)}</td><td>${esc(r.estado.replace('_',' '))}</td></tr>`).join('')}</table>` : '<div class="vacio">Ninguna.</div>';
+  $('verif').innerHTML = e.verificaciones.length ? `<table><tr><th>Tarea</th><th>Resultado</th><th>Fuente</th><th>Réplica</th></tr>${e.verificaciones.map(v =>
+    `<tr><td>${esc(v.tarea_id)}</td><td>${esc(v.estado.replace('_',' '))}</td><td>${esc(v.fuente)}</td><td>${esc(v.replica || '—')}</td></tr>`).join('')}</table>
+    <div class="nota">«prueba» y «guardado» son resultados fijos de las imágenes ficticias, no una medición.</div>` : '<div class="vacio">Sin verificaciones.</div>';
+}
+cargar(); setInterval(cargar, 2500);
+</script>
+</body>
+</html>

@@ -1,5 +1,0 @@
-[
-  {"caso": "A", "dia": 2, "recinto": "P3-301-DOR", "partida": "tabique_yeso_carton", "observado": "placa_instalada", "estado": "verificada"},
-  {"caso": "B", "dia": 2, "recinto": "P3-302-DOR", "partida": "tabique_yeso_carton", "observado": "solo_estructura", "estado": "con_diferencia"},
-  {"caso": "C", "dia": 2, "recinto": "P3-301-EST", "partida": "pintura", "observado": "indeterminado", "estado": "no_verificable_por_imagen"}
-]

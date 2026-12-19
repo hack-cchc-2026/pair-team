@@ -10,5 +10,7 @@ __pycache__/
 htmlcov/
 *.sqlite*
 *.blend*
-/Testigo_de_Obra.html
-/TestigoDeObra.zip
+/Cancha_Lista.html
+/CanchaLista.zip
+/obra_demo.db*
+/demo/registro_ia.csv

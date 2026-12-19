@@ -1,0 +1,975 @@
+{
+ "ahora": "2026-12-15 19:30",
+ "paso": "",
+ "contadores": {
+  "tareas_revisadas": 32,
+  "restricciones": 12
+ },
+ "tareas": [
+  {
+   "id": "T-004",
+   "recinto": "P3-302-EST",
+   "partida": "CIE",
+   "estado": "bloqueada",
+   "descripcion": "el cielo del estar 302",
+   "fecha": "2026-12-15",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-011",
+   "recinto": "P2-201-DOR",
+   "partida": "PUE",
+   "estado": "bloqueada",
+   "descripcion": "las puertas del dormitorio 201",
+   "fecha": "2026-12-16",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-012",
+   "recinto": "P2-202-DOR",
+   "partida": "PUE",
+   "estado": "bloqueada",
+   "descripcion": "las puertas del dormitorio 202",
+   "fecha": "2026-12-16",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-013",
+   "recinto": "P2-202-EST",
+   "partida": "VEN",
+   "estado": "bloqueada",
+   "descripcion": "las ventanas del estar 202",
+   "fecha": "2026-12-16",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-017",
+   "recinto": "P3-302-DOR",
+   "partida": "CIE",
+   "estado": "bloqueada",
+   "descripcion": "el cielo del dormitorio 302",
+   "fecha": "2026-12-16",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-020",
+   "recinto": "P3-302-EST",
+   "partida": "PIN-1",
+   "estado": "bloqueada",
+   "descripcion": "la primera mano del estar 302",
+   "fecha": "2026-12-16",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-023",
+   "recinto": "P4-401-DOR",
+   "partida": "TAB-PLA",
+   "estado": "bloqueada",
+   "descripcion": "el tabique del dormitorio 401",
+   "fecha": "2026-12-16",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-026",
+   "recinto": "P2-201-DOR",
+   "partida": "VEN",
+   "estado": "pendiente",
+   "descripcion": "las ventanas del dormitorio 201",
+   "fecha": "2026-12-17",
+   "etiqueta": "arrastre"
+  },
+  {
+   "id": "T-027",
+   "recinto": "P2-202-DOR",
+   "partida": "VEN",
+   "estado": "pendiente",
+   "descripcion": "las ventanas del dormitorio 202",
+   "fecha": "2026-12-17",
+   "etiqueta": "arrastre"
+  },
+  {
+   "id": "T-028",
+   "recinto": "P2-201-EST",
+   "partida": "CER",
+   "estado": "bloqueada",
+   "descripcion": "la cerámica del estar 201",
+   "fecha": "2026-12-17",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-029",
+   "recinto": "P4-401-DOR",
+   "partida": "CIE",
+   "estado": "bloqueada",
+   "descripcion": "el cielo del dormitorio 401",
+   "fecha": "2026-12-17",
+   "etiqueta": "arrastre"
+  },
+  {
+   "id": "T-030",
+   "recinto": "P3-301-DOR",
+   "partida": "PIN-1",
+   "estado": "bloqueada",
+   "descripcion": "la primera mano del dormitorio 301",
+   "fecha": "2026-12-17",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-036",
+   "recinto": "P3-302-BAN",
+   "partida": "PIN-1",
+   "estado": "bloqueada",
+   "descripcion": "la primera mano del baño 302",
+   "fecha": "2026-12-18",
+   "etiqueta": ""
+  },
+  {
+   "id": "T-039",
+   "recinto": "P2-201-EST",
+   "partida": "VEN",
+   "estado": "pendiente",
+   "descripcion": "las ventanas del estar 201",
+   "fecha": "2026-12-19",
+   "etiqueta": "arrastre"
+  },
+  {
+   "id": "T-042",
+   "recinto": "P3-302-DOR",
+   "partida": "PIN-1",
+   "estado": "bloqueada",
+   "descripcion": "la primera mano del dormitorio 302",
+   "fecha": "2026-12-19",
+   "etiqueta": "arrastre"
+  }
+ ],
+ "restricciones": [
+  {
+   "id": "RES-0001",
+   "tarea_id": "T-004",
+   "tipo": "material",
+   "origen": "reporte",
+   "estado": "en_seguimiento",
+   "responsable": "PER-BOD"
+  },
+  {
+   "id": "RES-0002",
+   "tarea_id": "T-011",
+   "tipo": "subcontrato",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-SUB-CAR"
+  },
+  {
+   "id": "RES-0003",
+   "tarea_id": "T-012",
+   "tipo": "subcontrato",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-SUB-CAR"
+  },
+  {
+   "id": "RES-0004",
+   "tarea_id": "T-013",
+   "tipo": "subcontrato",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-SUB-CAR"
+  },
+  {
+   "id": "RES-0005",
+   "tarea_id": "T-020",
+   "tipo": "tarea_previa",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-CAP-CIE"
+  },
+  {
+   "id": "RES-0006",
+   "tarea_id": "T-023",
+   "tipo": "protocolo",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-OT"
+  },
+  {
+   "id": "RES-0007",
+   "tarea_id": "T-028",
+   "tipo": "mano_obra",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-CAP-CER"
+  },
+  {
+   "id": "RES-0008",
+   "tarea_id": "T-029",
+   "tipo": "equipo",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-JT"
+  },
+  {
+   "id": "RES-0009",
+   "tarea_id": "T-030",
+   "tipo": "material",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-BOD"
+  },
+  {
+   "id": "RES-0010",
+   "tarea_id": "T-036",
+   "tipo": "material",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-BOD"
+  },
+  {
+   "id": "RES-0011",
+   "tarea_id": "T-042",
+   "tipo": "material",
+   "origen": "revision_plan",
+   "estado": "escalada",
+   "responsable": "PER-BOD"
+  },
+  {
+   "id": "RES-0012",
+   "tarea_id": "T-017",
+   "tipo": "tarea_previa",
+   "origen": "verificacion",
+   "estado": "abierta",
+   "responsable": "PER-CAP-TAB"
+  }
+ ],
+ "personas": [
+  {
+   "id": "PER-CAP-ELE",
+   "nombre": "Andrés Leiva",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-JT",
+   "nombre": "Carla Muñoz",
+   "rol": "jefe_terreno"
+  },
+  {
+   "id": "PER-SUB-PIN",
+   "nombre": "Claudio Reyes",
+   "rol": "contacto_subcontrato"
+  },
+  {
+   "id": "PER-SUB-TAB",
+   "nombre": "Daniela Pizarro",
+   "rol": "contacto_subcontrato"
+  },
+  {
+   "id": "PER-SUB-CAR",
+   "nombre": "Felipe Ortiz",
+   "rol": "contacto_subcontrato"
+  },
+  {
+   "id": "PER-CAP-PIN",
+   "nombre": "Héctor Fuentes",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-SUB-ELE",
+   "nombre": "Ignacio Bravo",
+   "rol": "contacto_subcontrato"
+  },
+  {
+   "id": "PER-CAP-TAB",
+   "nombre": "Juan Pérez",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-SUB-CER",
+   "nombre": "Lorena Campos",
+   "rol": "contacto_subcontrato"
+  },
+  {
+   "id": "PER-BOD",
+   "nombre": "Luis Araya",
+   "rol": "bodega"
+  },
+  {
+   "id": "PER-JO",
+   "nombre": "Marcela Rojas",
+   "rol": "jefe_obra"
+  },
+  {
+   "id": "PER-CAP-SAN",
+   "nombre": "Miguel Castro",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-CAP-CAR",
+   "nombre": "Patricio Núñez",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-CAP-CIE",
+   "nombre": "Rodrigo Vera",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-CAP-CER",
+   "nombre": "Sergio Tapia",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-OT",
+   "nombre": "Tomás Herrera",
+   "rol": "oficina_tecnica"
+  },
+  {
+   "id": "PER-SUB-SAN",
+   "nombre": "Verónica Salas",
+   "rol": "contacto_subcontrato"
+  }
+ ],
+ "mensajes": [
+  {
+   "id": "MSG-0001",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "12:40",
+   "direccion": "entrante",
+   "persona": "Juan Pérez",
+   "canal": "entrante",
+   "texto": "Terminamos los tabiques del 301 y del 302.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0002",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "12:40",
+   "direccion": "saliente",
+   "persona": "Juan Pérez",
+   "canal": "bandeja",
+   "texto": "Juan, entendí: tabiques terminados en el 301 y en el 302. En el 302 tu cuadrilla tiene hoy el dormitorio y el baño. ¿Cuál terminaron?",
+   "botones": [
+    "Dormitorio",
+    "Baño",
+    "Los dos"
+   ],
+   "boton": null,
+   "respondida": true
+  },
+  {
+   "id": "MSG-0003",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "12:45",
+   "direccion": "entrante",
+   "persona": "Juan Pérez",
+   "canal": "entrante",
+   "texto": "Dormitorio",
+   "botones": [],
+   "boton": "Dormitorio",
+   "respondida": false
+  },
+  {
+   "id": "MSG-0004",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "12:45",
+   "direccion": "saliente",
+   "persona": "Juan Pérez",
+   "canal": "bandeja",
+   "texto": "Juan: anotado como declarado: placa terminada en el dormitorio 301 y el dormitorio 302. Si me equivoqué, toca Corregir.",
+   "botones": [
+    "Corregir"
+   ],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0005",
+   "persona_id": "PER-CAP-CIE",
+   "hora": "12:45",
+   "direccion": "entrante",
+   "persona": "Rodrigo Vera",
+   "canal": "entrante",
+   "texto": "No partimos el cielo falso del 302: faltó yeso cartón.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0006",
+   "persona_id": "PER-CAP-CIE",
+   "hora": "12:45",
+   "direccion": "saliente",
+   "persona": "Rodrigo Vera",
+   "canal": "bandeja",
+   "texto": "Rodrigo: anoté que el cielo del estar 302 no partió por falta de plancha de yeso cartón. Bodega tiene 0 y hay un pedido confirmado de 120 para mañana miércoles. Aviso a bodega y te cuento cuando llegue.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0007",
+   "persona_id": "PER-BOD",
+   "hora": "12:45",
+   "direccion": "saliente",
+   "persona": "Luis Araya",
+   "canal": "bandeja",
+   "texto": "Luis: Rodrigo no pudo partir el cielo del estar 302 porque falta plancha de yeso cartón (stock 0). Tengo registrado el pedido PED-01, 120 planchas confirmado para mañana miércoles. ¿Se mantiene?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0008",
+   "persona_id": "PER-CAP-PIN",
+   "hora": "16:30",
+   "direccion": "saliente",
+   "persona": "Héctor Fuentes",
+   "canal": "bandeja",
+   "texto": "Héctor: anotado como declarado: segunda mano lista en el estar 301. Si me equivoqué, toca Corregir.",
+   "botones": [
+    "Corregir"
+   ],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0009",
+   "persona_id": "PER-CAP-PIN",
+   "hora": "16:30",
+   "direccion": "entrante",
+   "persona": "Héctor Fuentes",
+   "canal": "entrante",
+   "texto": "Segunda mano lista en el estar del 301.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0010",
+   "persona_id": "PER-CAP-PIN",
+   "hora": "16:30",
+   "direccion": "saliente",
+   "persona": "Héctor Fuentes",
+   "canal": "bandeja",
+   "texto": "Héctor: anotado como declarado: segunda mano lista en el estar 301. Si me equivoqué, toca Corregir.",
+   "botones": [
+    "Corregir"
+   ],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0011",
+   "persona_id": "PER-CAP-SAN",
+   "hora": "16:45",
+   "direccion": "saliente",
+   "persona": "Miguel Castro",
+   "canal": "bandeja",
+   "texto": "Miguel: anotado como declarado: artefactos instalados en el baño 301. Si me equivoqué, toca Corregir.",
+   "botones": [
+    "Corregir"
+   ],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0012",
+   "persona_id": "PER-CAP-SAN",
+   "hora": "16:45",
+   "direccion": "entrante",
+   "persona": "Miguel Castro",
+   "canal": "entrante",
+   "texto": "Artefactos instalados en el baño del 301.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0013",
+   "persona_id": "PER-CAP-SAN",
+   "hora": "16:45",
+   "direccion": "saliente",
+   "persona": "Miguel Castro",
+   "canal": "bandeja",
+   "texto": "Miguel: anotado como declarado: artefactos instalados en el baño 301. Si me equivoqué, toca Corregir.",
+   "botones": [
+    "Corregir"
+   ],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0014",
+   "persona_id": "PER-SUB-CAR",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Felipe Ortiz",
+   "canal": "bandeja",
+   "texto": "Felipe: para mañana miércoles el plan tiene puertas en los dormitorios 201 y 202 y ventanas en el estar 202. No tengo su confirmación. ¿Vienen?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0015",
+   "persona_id": "PER-CAP-CIE",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Rodrigo Vera",
+   "canal": "bandeja",
+   "texto": "Rodrigo: la primera mano del estar 302 mañana miércoles depende del cielo del estar 302 (T-004), que sigue bloqueada. ¿Hay forma de destrabarla?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0016",
+   "persona_id": "PER-OT",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Tomás Herrera",
+   "canal": "bandeja",
+   "texto": "Tomás: el protocolo de instalaciones del dormitorio 401 sigue pendiente y mañana se cierra ese tabique. ¿Alcanza a aprobarse?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0017",
+   "persona_id": "PER-CAP-CER",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Sergio Tapia",
+   "canal": "bandeja",
+   "texto": "Sergio: la cerámica del estar 201 va jueves y viernes. El jueves tengo 1 de 3 confirmados y del viernes no tengo dato. ¿Cuántos van cada día?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0018",
+   "persona_id": "PER-JT",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Carla Muñoz",
+   "canal": "bandeja",
+   "texto": "Carla: el jueves no hay andamio de interior (los dos andamios están ocupados en la fachada) y el cielo del dormitorio 401 lo necesita. ¿Se puede liberar uno?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0019",
+   "persona_id": "PER-BOD",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Luis Araya",
+   "canal": "bandeja",
+   "texto": "Luis: con el plan como está, esta semana se necesitan 60 sacos de pasta muro y hay 26. Faltan 34 de jueves a sábado y no veo pedido. ¿Hay algo en camino?",
+   "botones": [],
+   "boton": null,
+   "respondida": true
+  },
+  {
+   "id": "MSG-0020",
+   "persona_id": "PER-CAP-PIN",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Héctor Fuentes",
+   "canal": "bandeja",
+   "texto": "Héctor: mañana miércoles no puede partir la primera mano del estar 302: su tarea previa sigue bloqueada. Para que la cuadrilla no pierda el día, de reserva tienes la segunda mano del pasillo del piso 1 (TR-01). Tú decides si la tomas.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0021",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Juan Pérez",
+   "canal": "bandeja",
+   "texto": "Juan: mañana miércoles no puede partir el tabique del dormitorio 401: su protocolo sigue pendiente. Para que la cuadrilla no pierda el día, de reserva tienes la estructura del tabique del baño 501 (TR-09). Tú decides si la tomas.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0022",
+   "persona_id": "PER-CAP-ELE",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Andrés Leiva",
+   "canal": "bandeja",
+   "texto": "Andrés: no tengo reporte de la canalización eléctrica del baño 402 de hoy. Mañana miércoles entra la red sanitaria. ¿Quedó lista?",
+   "botones": [],
+   "boton": null,
+   "respondida": true
+  },
+  {
+   "id": "MSG-0023",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "18:00",
+   "direccion": "saliente",
+   "persona": "Juan Pérez",
+   "canal": "bandeja",
+   "texto": "Juan: en la imagen de las 17:15 veo solo estructura en el dormitorio 302. ¿Quedó así, o ya lo cerraron?",
+   "botones": [
+    "Quedó en estructura",
+    "Ya está cerrado"
+   ],
+   "boton": null,
+   "respondida": true
+  },
+  {
+   "id": "MSG-0024",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "18:05",
+   "direccion": "saliente",
+   "persona": "Juan Pérez",
+   "canal": "bandeja",
+   "texto": "Juan: no tengo reporte del tabique del baño 302 de hoy. Mañana miércoles entra el cielo. ¿Quedó listo?",
+   "botones": [
+    "Cerrado",
+    "No todavía"
+   ],
+   "boton": null,
+   "respondida": true
+  },
+  {
+   "id": "MSG-0025",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "18:05",
+   "direccion": "entrante",
+   "persona": "Juan Pérez",
+   "canal": "entrante",
+   "texto": "Quedó en estructura",
+   "botones": [],
+   "boton": "Quedó en estructura",
+   "respondida": false
+  },
+  {
+   "id": "MSG-0026",
+   "persona_id": "PER-JO",
+   "hora": "18:05",
+   "direccion": "saliente",
+   "persona": "Marcela Rojas",
+   "canal": "bandeja",
+   "texto": "Marcela: el dormitorio 302 sigue en estructura. Juan lo declaró terminado a las 12:40 y la imagen de las 17:15 muestra estructura; Juan confirma que quedó así. Por eso bloqueo el cielo del dormitorio 302 de mañana miércoles (T-017). la primera mano del dormitorio 302 del sábado queda en riesgo.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0027",
+   "persona_id": "PER-CAP-CIE",
+   "hora": "18:05",
+   "direccion": "saliente",
+   "persona": "Rodrigo Vera",
+   "canal": "bandeja",
+   "texto": "Rodrigo: mañana miércoles no puede partir el cielo del dormitorio 302: el tabique del dormitorio 302 sigue en estructura. Para que la cuadrilla no pierda el día, de reserva tienes el cielo del pasillo del piso 4 (TR-05), que usa andamio y ese día hay disponible. Tú decides si la tomas.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0028",
+   "persona_id": "PER-CAP-ELE",
+   "hora": "18:10",
+   "direccion": "entrante",
+   "persona": "Andrés Leiva",
+   "canal": "entrante",
+   "texto": "Sí, quedó lista la canalización del baño 402.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0029",
+   "persona_id": "PER-CAP-ELE",
+   "hora": "18:10",
+   "direccion": "saliente",
+   "persona": "Andrés Leiva",
+   "canal": "bandeja",
+   "texto": "Andrés: anotado como declarado: canalización lista en el baño 402. Si me equivoqué, toca Corregir.",
+   "botones": [
+    "Corregir"
+   ],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0030",
+   "persona_id": "PER-CAP-ELE",
+   "hora": "18:10",
+   "direccion": "saliente",
+   "persona": "Andrés Leiva",
+   "canal": "bandeja",
+   "texto": "Gracias, Andrés. Anotado como declarado: la canalización eléctrica del baño 402 lista.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0031",
+   "persona_id": "PER-JO",
+   "hora": "18:15",
+   "direccion": "saliente",
+   "persona": "Marcela Rojas",
+   "canal": "bandeja",
+   "texto": "Marcela: esto es lo que hay que mirar, ordenado por impacto en el plan.\nPara mañana:\n• T-011 las puertas del dormitorio 201 (miércoles): subcontrato sin confirmar; sin reserva\n• T-012 las puertas del dormitorio 202 (miércoles): subcontrato sin confirmar; sin reserva\n• T-017 el cielo del dormitorio 302 (miércoles): su tarea previa no está lista; reserva TR-05\n• T-023 el tabique del dormitorio 401 (miércoles): protocolo pendiente; reserva TR-09\n• T-013 las ventanas del estar 202 (miércoles): subcontrato sin confirmar; sin reserva\n• T-020 la primera mano del estar 302 (miércoles): su tarea previa no está lista; reserva TR-01\nResto de la semana:\n• T-028 la cerámica del estar 201 (jueves): faltan trabajadores; sin reserva\n• T-042 la primera mano del dormitorio 302 (sábado): falta material; reserva TR-04\n• T-036 la primera mano del baño 302 (viernes): falta material; reserva TR-03\n• T-029 el cielo del dormitorio 401 (jueves): sin equipo; sin reserva\n• T-030 la primera mano del dormitorio 301 (jueves): falta material; reserva TR-02\nEn riesgo por arrastre (su tarea previa tiene una restricción): T-026, T-027, T-029, T-039, T-042.\nPor confirmar con el capataz: T-016.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0032",
+   "persona_id": "PER-BOD",
+   "hora": "18:15",
+   "direccion": "entrante",
+   "persona": "Luis Araya",
+   "canal": "entrante",
+   "texto": "No hay nada pedido.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0033",
+   "persona_id": "PER-JT",
+   "hora": "18:15",
+   "direccion": "saliente",
+   "persona": "Carla Muñoz",
+   "canal": "bandeja",
+   "texto": "Carla: faltan 34 sacos de pasta muro de jueves a sábado y bodega confirma que no hay pedido. Yo no compro: queda en tus manos.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0034",
+   "persona_id": "PER-CAP-PIN",
+   "hora": "18:15",
+   "direccion": "saliente",
+   "persona": "Héctor Fuentes",
+   "canal": "bandeja",
+   "texto": "Héctor: el jueves no hay pasta muro para la primera mano del dormitorio 301: de reserva tienes la segunda mano del estar 102 (TR-02); el viernes no hay pasta muro para la primera mano del baño 302: de reserva tienes la segunda mano del dormitorio 102 (TR-03); el sábado no hay pasta muro para la primera mano del dormitorio 302: de reserva tienes la segunda mano del baño 102 (TR-04). Tú decides si las tomas.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0035",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "18:15",
+   "direccion": "entrante",
+   "persona": "Juan Pérez",
+   "canal": "entrante",
+   "texto": "Cerrado",
+   "botones": [],
+   "boton": "Cerrado",
+   "respondida": false
+  },
+  {
+   "id": "MSG-0036",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "18:15",
+   "direccion": "saliente",
+   "persona": "Juan Pérez",
+   "canal": "bandeja",
+   "texto": "Juan: anotado como declarado: placa terminada en el baño 302. Si me equivoqué, toca Corregir.",
+   "botones": [
+    "Corregir"
+   ],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0037",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "18:15",
+   "direccion": "saliente",
+   "persona": "Juan Pérez",
+   "canal": "bandeja",
+   "texto": "Gracias, Juan. Anotado como declarado: el tabique del baño 302 lista.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0038",
+   "persona_id": "PER-SUB-CAR",
+   "hora": "18:30",
+   "direccion": "saliente",
+   "persona": "Felipe Ortiz",
+   "canal": "bandeja",
+   "texto": "Felipe: Sigo sin su confirmación: para mañana miércoles el plan tiene puertas en los dormitorios 201 y 202 y ventanas en el estar 202. ¿Vienen?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0039",
+   "persona_id": "PER-CAP-CIE",
+   "hora": "18:30",
+   "direccion": "saliente",
+   "persona": "Rodrigo Vera",
+   "canal": "bandeja",
+   "texto": "Rodrigo: la primera mano del estar 302 mañana miércoles depende del cielo del estar 302 (T-004), que sigue bloqueada. ¿Hay forma de destrabarla?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0040",
+   "persona_id": "PER-OT",
+   "hora": "18:30",
+   "direccion": "saliente",
+   "persona": "Tomás Herrera",
+   "canal": "bandeja",
+   "texto": "Tomás: el protocolo de instalaciones del dormitorio 401 sigue pendiente y mañana se cierra ese tabique. ¿Alcanza a aprobarse?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0041",
+   "persona_id": "PER-CAP-CER",
+   "hora": "18:30",
+   "direccion": "saliente",
+   "persona": "Sergio Tapia",
+   "canal": "bandeja",
+   "texto": "Sergio: la cerámica del estar 201 va jueves y viernes. El jueves tengo 1 de 3 confirmados y del viernes no tengo dato. ¿Cuántos van cada día?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0042",
+   "persona_id": "PER-JT",
+   "hora": "18:30",
+   "direccion": "saliente",
+   "persona": "Carla Muñoz",
+   "canal": "bandeja",
+   "texto": "Carla: el jueves no hay andamio de interior (los dos andamios están ocupados en la fachada) y el cielo del dormitorio 401 lo necesita. ¿Se puede liberar uno?",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0043",
+   "persona_id": "PER-JT",
+   "hora": "19:00",
+   "direccion": "saliente",
+   "persona": "Carla Muñoz",
+   "canal": "bandeja",
+   "texto": "Carla: Felipe (Puertas y Ventanas Demo Ltda.) no confirmó mañana miércoles: puertas en los dormitorios 201 y 202 y ventanas en el estar 202. No hay tarea de reserva para esa cuadrilla.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0044",
+   "persona_id": "PER-JT",
+   "hora": "19:00",
+   "direccion": "saliente",
+   "persona": "Carla Muñoz",
+   "canal": "bandeja",
+   "texto": "Carla: Rodrigo no respondió sobre la primera mano del estar 302 (Depende de T-004 (Cielo falso de yeso cartón en P3-302-EST), que está bloqueada). De reserva: para la primera mano del estar 302, la segunda mano del pasillo del piso 1 (TR-01).",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0045",
+   "persona_id": "PER-JT",
+   "hora": "19:00",
+   "direccion": "saliente",
+   "persona": "Carla Muñoz",
+   "canal": "bandeja",
+   "texto": "Carla: Tomás no respondió sobre el tabique del dormitorio 401 (El protocolo de instalaciones en tabique no está aprobado: no se puede cerrar). De reserva: para el tabique del dormitorio 401, la estructura del tabique del baño 501 (TR-09).",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0046",
+   "persona_id": "PER-JT",
+   "hora": "19:00",
+   "direccion": "saliente",
+   "persona": "Carla Muñoz",
+   "canal": "bandeja",
+   "texto": "Carla: Sergio no respondió sobre la cerámica del estar 201 (La cuadrilla tiene 1 de 3 trabajadores confirmados para el jueves). No hay tarea de reserva para esa cuadrilla.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  },
+  {
+   "id": "MSG-0047",
+   "persona_id": "PER-JO",
+   "hora": "19:00",
+   "direccion": "saliente",
+   "persona": "Marcela Rojas",
+   "canal": "bandeja",
+   "texto": "Marcela: Carla no respondió sobre el cielo del dormitorio 401 (No hay andamio de interior disponible el jueves). No hay tarea de reserva para esa cuadrilla.",
+   "botones": [],
+   "boton": null,
+   "respondida": false
+  }
+ ],
+ "verificaciones": [
+  {
+   "tarea_id": "T-008",
+   "estado": "verificada",
+   "fuente": "prueba",
+   "imagen": "capturas/d2/P3-301-DOR.jpg",
+   "recorte": null,
+   "replica": null
+  },
+  {
+   "tarea_id": "T-010",
+   "estado": "con_diferencia",
+   "fuente": "prueba",
+   "imagen": "capturas/d2/P3-302-DOR.jpg",
+   "recorte": null,
+   "replica": "Quedó en estructura"
+  },
+  {
+   "tarea_id": "T-007",
+   "estado": "verificada",
+   "fuente": "prueba",
+   "imagen": "capturas/d2/P3-301-BAN.jpg",
+   "recorte": null,
+   "replica": null
+  }
+ ],
+ "lista": {
+  "manana": [
+   "T-011",
+   "T-012",
+   "T-017",
+   "T-023",
+   "T-013",
+   "T-020"
+  ],
+  "resto_semana": [
+   "T-028",
+   "T-042",
+   "T-036",
+   "T-029",
+   "T-030"
+  ],
+  "en_riesgo_por_arrastre": [
+   "T-026",
+   "T-027",
+   "T-029",
+   "T-039",
+   "T-042"
+  ],
+  "por_confirmar": []
+ },
+ "cifras": {
+  "tareas_protegidas": 11,
+  "dias_cuadrilla": 4.3
+ }
+}

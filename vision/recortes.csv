@@ -1,0 +1,4 @@
+recinto_id,partida_id,cara,yaw_grados,pitch_grados,fov_grados
+P3-302-DOR,TAB-PLA,T1,-90,0,90
+P3-301-DOR,TAB-PLA,T1,-90,0,90
+P3-301-BAN,ART,artefactos,115,-45,110
