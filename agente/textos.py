@@ -61,3 +61,8 @@ def unir(items):
 
 def numero(valor):
     return str(int(valor)) if float(valor).is_integer() else str(valor).replace(".", ",")
+
+
+def contar(n, singular, plural):
+    """«1 capataz», «2 capataces»."""
+    return f"{n} {singular if n == 1 else plural}"

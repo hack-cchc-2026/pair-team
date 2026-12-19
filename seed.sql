@@ -1,4 +1,5 @@
--- Testigo de Obra · datos simulados. Generado por generar_seed.py; no editar a mano.
+-- Cancha Lista · datos simulados. Base generada por generar_seed.py; los ajustes de la noche del 19 están al final.
+-- Sin nombres de personas: cada persona se llama por su rol (ESPEC_FINAL §2).
 -- Semana del 2026-12-14. Momento simulado: 2026-12-15 18:00. Todo es ficticio.
 BEGIN;
 
@@ -15,23 +16,23 @@ INSERT INTO empresas (id, nombre, tipo) VALUES ('EMP-CER', 'Revestimientos Demo 
 INSERT INTO empresas (id, nombre, tipo) VALUES ('EMP-CAR', 'Puertas y Ventanas Demo Ltda.', 'subcontrato');
 
 -- personas: 17 filas
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-JO', 'Marcela Rojas', 'jefe_obra', 'EMP-CON', '+56 9 0000 0001', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-OT', 'Tomás Herrera', 'oficina_tecnica', 'EMP-CON', '+56 9 0000 0002', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-JT', 'Carla Muñoz', 'jefe_terreno', 'EMP-CON', '+56 9 0000 0003', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-BOD', 'Luis Araya', 'bodega', 'EMP-CON', '+56 9 0000 0004', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-TAB', 'Juan Pérez', 'capataz', 'EMP-TAB', '+56 9 0000 0005', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-CIE', 'Rodrigo Vera', 'capataz', 'EMP-TAB', '+56 9 0000 0006', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-PIN', 'Héctor Fuentes', 'capataz', 'EMP-PIN', '+56 9 0000 0007', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-SAN', 'Miguel Castro', 'capataz', 'EMP-SAN', '+56 9 0000 0008', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-ELE', 'Andrés Leiva', 'capataz', 'EMP-ELE', '+56 9 0000 0009', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-CER', 'Sergio Tapia', 'capataz', 'EMP-CER', '+56 9 0000 0010', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-CAR', 'Patricio Núñez', 'capataz', 'EMP-CAR', '+56 9 0000 0011', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-TAB', 'Daniela Pizarro', 'contacto_subcontrato', 'EMP-TAB', '+56 9 0000 0012', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-PIN', 'Claudio Reyes', 'contacto_subcontrato', 'EMP-PIN', '+56 9 0000 0013', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-SAN', 'Verónica Salas', 'contacto_subcontrato', 'EMP-SAN', '+56 9 0000 0014', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-ELE', 'Ignacio Bravo', 'contacto_subcontrato', 'EMP-ELE', '+56 9 0000 0015', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-CER', 'Lorena Campos', 'contacto_subcontrato', 'EMP-CER', '+56 9 0000 0016', NULL);
-INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-CAR', 'Felipe Ortiz', 'contacto_subcontrato', 'EMP-CAR', '+56 9 0000 0017', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-JO', 'Jefe de obra', 'jefe_obra', 'EMP-CON', '+56 9 0000 0001', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-OT', 'Oficina técnica', 'oficina_tecnica', 'EMP-CON', '+56 9 0000 0002', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-JT', 'Jefe de terreno', 'jefe_terreno', 'EMP-CON', '+56 9 0000 0003', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-BOD', 'Bodeguero', 'bodega', 'EMP-CON', '+56 9 0000 0004', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-TAB', 'Capataz de tabiquería', 'capataz', 'EMP-TAB', '+56 9 0000 0005', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-CIE', 'Capataz de cielos', 'capataz', 'EMP-TAB', '+56 9 0000 0006', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-PIN', 'Capataz de pintura', 'capataz', 'EMP-PIN', '+56 9 0000 0007', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-SAN', 'Capataz sanitario', 'capataz', 'EMP-SAN', '+56 9 0000 0008', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-ELE', 'Capataz eléctrico', 'capataz', 'EMP-ELE', '+56 9 0000 0009', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-CER', 'Capataz de cerámica', 'capataz', 'EMP-CER', '+56 9 0000 0010', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-CAP-CAR', 'Capataz de carpintería', 'capataz', 'EMP-CAR', '+56 9 0000 0011', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-TAB', 'Subcontrato de tabiquería', 'contacto_subcontrato', 'EMP-TAB', '+56 9 0000 0012', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-PIN', 'Subcontrato de pintura', 'contacto_subcontrato', 'EMP-PIN', '+56 9 0000 0013', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-SAN', 'Subcontrato sanitario', 'contacto_subcontrato', 'EMP-SAN', '+56 9 0000 0014', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-ELE', 'Subcontrato eléctrico', 'contacto_subcontrato', 'EMP-ELE', '+56 9 0000 0015', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-CER', 'Subcontrato de cerámica', 'contacto_subcontrato', 'EMP-CER', '+56 9 0000 0016', NULL);
+INSERT INTO personas (id, nombre, rol, empresa_id, telefono, chat_id) VALUES ('PER-SUB-CAR', 'Subcontrato de carpintería (puertas y ventanas)', 'contacto_subcontrato', 'EMP-CAR', '+56 9 0000 0017', NULL);
 
 -- cuadrillas: 7 filas
 INSERT INTO cuadrillas (id, nombre, especialidad, capataz_id, empresa_id, trabajadores) VALUES ('CUA-TAB', 'Tabiquería', 'TAB', 'PER-CAP-TAB', 'EMP-TAB', 4);
@@ -387,7 +388,7 @@ INSERT INTO materiales (id, nombre, unidad, stock) VALUES ('MAT-PVC', 'Tubería 
 INSERT INTO materiales (id, nombre, unidad, stock) VALUES ('MAT-FIT', 'Fitting sanitario', 'un', 39);
 
 -- pedidos: 2 filas
-INSERT INTO pedidos (id, material_id, cantidad, fecha_llegada, estado) VALUES ('PED-01', 'MAT-YC', 120, '2026-12-16', 'confirmado');
+INSERT INTO pedidos (id, material_id, cantidad, fecha_llegada, estado, hora_llegada) VALUES ('PED-01', 'MAT-YC', 120, '2026-12-16', 'confirmado', '07:15');
 INSERT INTO pedidos (id, material_id, cantidad, fecha_llegada, estado) VALUES ('PED-02', 'MAT-CERAM', 60, '2026-12-21', 'atrasado');
 
 -- receta_material: 19 filas
@@ -735,3 +736,26 @@ INSERT INTO problemas_sembrados (id, tarea_id, tipo, detalle, responsable_id) VA
 INSERT INTO problemas_sembrados (id, tarea_id, tipo, detalle, responsable_id) VALUES ('PS-10', 'T-042', 'material', 'Pasta muro (saco de 25 kg): se necesitan 13 y quedan 0 en bodega para el sábado (unidad: saco).', 'PER-BOD');
 
 COMMIT;
+
+-- ---------------------------------------------------------------- ajustes de la noche del 19 (MOTOR-A, ver COORDINACION_MOTOR.md)
+-- Plazo de entrega del proveedor, en días hábiles desde la orden. Define el plazo de la restricción de material:
+-- plazo = 19:00 del día hábil (inicio de la tarea − plazo de entrega − 1).
+UPDATE materiales SET plazo_entrega_dias = 1 WHERE id IN ('MAT-PASTA', 'MAT-LATEX', 'MAT-TORN', 'MAT-ADH');   -- distribuidor local, día hábil siguiente
+UPDATE materiales SET plazo_entrega_dias = 2 WHERE id IN ('MAT-YC', 'MAT-MONT', 'MAT-PCIE', 'MAT-COND', 'MAT-CAJA', 'MAT-PVC', 'MAT-FIT');
+UPDATE materiales SET plazo_entrega_dias = 3 WHERE id IN ('MAT-CERAM', 'MAT-ART');
+UPDATE materiales SET plazo_entrega_dias = 5 WHERE id IN ('MAT-PUE', 'MAT-VEN');                              -- fabricación a medida
+UPDATE materiales SET critico = 1 WHERE id = 'MAT-PASTA';     -- se pide conteo físico cada tarde mientras la semana no esté cubierta
+
+-- Inventario físico del viernes 11 a las 17:00 (conteo semanal de bodega), antes de las salidas del lunes y del
+-- martes que registra el kárdex (pasta 23 el lunes, yeso cartón 10 el martes…). Tornillos: 23 contadas contra 27 del
+-- sistema (4 cajas retiradas sin vale, ajuste pendiente). Tiene más de 24 horas, así que el martes manda el ERP; sirve
+-- para saber que ningún material lleva más de 7 días sin conteo. Valores alineados con la obra simulada (DATOS, 06:53).
+INSERT INTO conteos (id, material_id, cantidad, fecha_hora, persona_id) VALUES
+ ('CON-MONT','MAT-MONT',10,'2026-12-11 17:00','PER-BOD'), ('CON-TORN','MAT-TORN',23,'2026-12-11 17:00','PER-BOD'),
+ ('CON-YC','MAT-YC',10,'2026-12-11 17:00','PER-BOD'),     ('CON-PCIE','MAT-PCIE',99,'2026-12-11 17:00','PER-BOD'),
+ ('CON-PASTA','MAT-PASTA',49,'2026-12-11 17:00','PER-BOD'), ('CON-LATEX','MAT-LATEX',22,'2026-12-11 17:00','PER-BOD'),
+ ('CON-CERAM','MAT-CERAM',46,'2026-12-11 17:00','PER-BOD'), ('CON-ADH','MAT-ADH',18,'2026-12-11 17:00','PER-BOD'),
+ ('CON-PUE','MAT-PUE',14,'2026-12-11 17:00','PER-BOD'),   ('CON-VEN','MAT-VEN',20,'2026-12-11 17:00','PER-BOD'),
+ ('CON-ART','MAT-ART',13,'2026-12-11 17:00','PER-BOD'),   ('CON-COND','MAT-COND',35,'2026-12-11 17:00','PER-BOD'),
+ ('CON-CAJA','MAT-CAJA',26,'2026-12-11 17:00','PER-BOD'), ('CON-PVC','MAT-PVC',22,'2026-12-11 17:00','PER-BOD'),
+ ('CON-FIT','MAT-FIT',39,'2026-12-11 17:00','PER-BOD');

@@ -1,975 +1,5237 @@
 {
- "ahora": "2026-12-15 19:30",
+ "contrato": 2,
+ "ahora": "2026-12-15 17:00",
  "paso": "",
  "contadores": {
   "tareas_revisadas": 32,
-  "restricciones": 12
+  "restricciones": 0
  },
- "tareas": [
-  {
-   "id": "T-004",
-   "recinto": "P3-302-EST",
-   "partida": "CIE",
-   "estado": "bloqueada",
-   "descripcion": "el cielo del estar 302",
-   "fecha": "2026-12-15",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-011",
-   "recinto": "P2-201-DOR",
-   "partida": "PUE",
-   "estado": "bloqueada",
-   "descripcion": "las puertas del dormitorio 201",
-   "fecha": "2026-12-16",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-012",
-   "recinto": "P2-202-DOR",
-   "partida": "PUE",
-   "estado": "bloqueada",
-   "descripcion": "las puertas del dormitorio 202",
-   "fecha": "2026-12-16",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-013",
-   "recinto": "P2-202-EST",
-   "partida": "VEN",
-   "estado": "bloqueada",
-   "descripcion": "las ventanas del estar 202",
-   "fecha": "2026-12-16",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-017",
-   "recinto": "P3-302-DOR",
-   "partida": "CIE",
-   "estado": "bloqueada",
-   "descripcion": "el cielo del dormitorio 302",
-   "fecha": "2026-12-16",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-020",
-   "recinto": "P3-302-EST",
-   "partida": "PIN-1",
-   "estado": "bloqueada",
-   "descripcion": "la primera mano del estar 302",
-   "fecha": "2026-12-16",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-023",
-   "recinto": "P4-401-DOR",
-   "partida": "TAB-PLA",
-   "estado": "bloqueada",
-   "descripcion": "el tabique del dormitorio 401",
-   "fecha": "2026-12-16",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-026",
-   "recinto": "P2-201-DOR",
-   "partida": "VEN",
-   "estado": "pendiente",
-   "descripcion": "las ventanas del dormitorio 201",
-   "fecha": "2026-12-17",
-   "etiqueta": "arrastre"
-  },
-  {
-   "id": "T-027",
-   "recinto": "P2-202-DOR",
-   "partida": "VEN",
-   "estado": "pendiente",
-   "descripcion": "las ventanas del dormitorio 202",
-   "fecha": "2026-12-17",
-   "etiqueta": "arrastre"
-  },
-  {
-   "id": "T-028",
-   "recinto": "P2-201-EST",
-   "partida": "CER",
-   "estado": "bloqueada",
-   "descripcion": "la cerámica del estar 201",
-   "fecha": "2026-12-17",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-029",
-   "recinto": "P4-401-DOR",
-   "partida": "CIE",
-   "estado": "bloqueada",
-   "descripcion": "el cielo del dormitorio 401",
-   "fecha": "2026-12-17",
-   "etiqueta": "arrastre"
-  },
-  {
-   "id": "T-030",
-   "recinto": "P3-301-DOR",
-   "partida": "PIN-1",
-   "estado": "bloqueada",
-   "descripcion": "la primera mano del dormitorio 301",
-   "fecha": "2026-12-17",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-036",
-   "recinto": "P3-302-BAN",
-   "partida": "PIN-1",
-   "estado": "bloqueada",
-   "descripcion": "la primera mano del baño 302",
-   "fecha": "2026-12-18",
-   "etiqueta": ""
-  },
-  {
-   "id": "T-039",
-   "recinto": "P2-201-EST",
-   "partida": "VEN",
-   "estado": "pendiente",
-   "descripcion": "las ventanas del estar 201",
-   "fecha": "2026-12-19",
-   "etiqueta": "arrastre"
-  },
-  {
-   "id": "T-042",
-   "recinto": "P3-302-DOR",
-   "partida": "PIN-1",
-   "estado": "bloqueada",
-   "descripcion": "la primera mano del dormitorio 302",
-   "fecha": "2026-12-19",
-   "etiqueta": "arrastre"
-  }
- ],
- "restricciones": [
-  {
-   "id": "RES-0001",
-   "tarea_id": "T-004",
-   "tipo": "material",
-   "origen": "reporte",
-   "estado": "en_seguimiento",
-   "responsable": "PER-BOD"
-  },
-  {
-   "id": "RES-0002",
-   "tarea_id": "T-011",
-   "tipo": "subcontrato",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-SUB-CAR"
-  },
-  {
-   "id": "RES-0003",
-   "tarea_id": "T-012",
-   "tipo": "subcontrato",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-SUB-CAR"
-  },
-  {
-   "id": "RES-0004",
-   "tarea_id": "T-013",
-   "tipo": "subcontrato",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-SUB-CAR"
-  },
-  {
-   "id": "RES-0005",
-   "tarea_id": "T-020",
-   "tipo": "tarea_previa",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-CAP-CIE"
-  },
-  {
-   "id": "RES-0006",
-   "tarea_id": "T-023",
-   "tipo": "protocolo",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-OT"
-  },
-  {
-   "id": "RES-0007",
-   "tarea_id": "T-028",
-   "tipo": "mano_obra",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-CAP-CER"
-  },
-  {
-   "id": "RES-0008",
-   "tarea_id": "T-029",
-   "tipo": "equipo",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-JT"
-  },
-  {
-   "id": "RES-0009",
-   "tarea_id": "T-030",
-   "tipo": "material",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-BOD"
-  },
-  {
-   "id": "RES-0010",
-   "tarea_id": "T-036",
-   "tipo": "material",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-BOD"
-  },
-  {
-   "id": "RES-0011",
-   "tarea_id": "T-042",
-   "tipo": "material",
-   "origen": "revision_plan",
-   "estado": "escalada",
-   "responsable": "PER-BOD"
-  },
-  {
-   "id": "RES-0012",
-   "tarea_id": "T-017",
-   "tipo": "tarea_previa",
-   "origen": "verificacion",
-   "estado": "abierta",
-   "responsable": "PER-CAP-TAB"
-  }
- ],
+ "tareas": [],
+ "restricciones": [],
  "personas": [
   {
-   "id": "PER-CAP-ELE",
-   "nombre": "Andrés Leiva",
-   "rol": "capataz"
-  },
-  {
-   "id": "PER-JT",
-   "nombre": "Carla Muñoz",
-   "rol": "jefe_terreno"
-  },
-  {
-   "id": "PER-SUB-PIN",
-   "nombre": "Claudio Reyes",
-   "rol": "contacto_subcontrato"
-  },
-  {
-   "id": "PER-SUB-TAB",
-   "nombre": "Daniela Pizarro",
-   "rol": "contacto_subcontrato"
-  },
-  {
-   "id": "PER-SUB-CAR",
-   "nombre": "Felipe Ortiz",
-   "rol": "contacto_subcontrato"
-  },
-  {
-   "id": "PER-CAP-PIN",
-   "nombre": "Héctor Fuentes",
-   "rol": "capataz"
-  },
-  {
-   "id": "PER-SUB-ELE",
-   "nombre": "Ignacio Bravo",
-   "rol": "contacto_subcontrato"
-  },
-  {
-   "id": "PER-CAP-TAB",
-   "nombre": "Juan Pérez",
-   "rol": "capataz"
-  },
-  {
-   "id": "PER-SUB-CER",
-   "nombre": "Lorena Campos",
-   "rol": "contacto_subcontrato"
-  },
-  {
    "id": "PER-BOD",
-   "nombre": "Luis Araya",
+   "nombre": "Bodeguero",
+   "etiqueta": "Bodeguero",
    "rol": "bodega"
   },
   {
-   "id": "PER-JO",
-   "nombre": "Marcela Rojas",
-   "rol": "jefe_obra"
-  },
-  {
-   "id": "PER-CAP-SAN",
-   "nombre": "Miguel Castro",
-   "rol": "capataz"
-  },
-  {
    "id": "PER-CAP-CAR",
-   "nombre": "Patricio Núñez",
-   "rol": "capataz"
-  },
-  {
-   "id": "PER-CAP-CIE",
-   "nombre": "Rodrigo Vera",
+   "nombre": "Capataz de carpintería",
+   "etiqueta": "Capataz de carpintería",
    "rol": "capataz"
   },
   {
    "id": "PER-CAP-CER",
-   "nombre": "Sergio Tapia",
+   "nombre": "Capataz de cerámica",
+   "etiqueta": "Capataz de cerámica",
    "rol": "capataz"
   },
   {
+   "id": "PER-CAP-CIE",
+   "nombre": "Capataz de cielos",
+   "etiqueta": "Capataz de cielos",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-CAP-PIN",
+   "nombre": "Capataz de pintura",
+   "etiqueta": "Capataz de pintura",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-CAP-TAB",
+   "nombre": "Capataz de tabiquería",
+   "etiqueta": "Capataz de tabiquería",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-CAP-ELE",
+   "nombre": "Capataz eléctrico",
+   "etiqueta": "Capataz eléctrico",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-CAP-SAN",
+   "nombre": "Capataz sanitario",
+   "etiqueta": "Capataz sanitario",
+   "rol": "capataz"
+  },
+  {
+   "id": "PER-JO",
+   "nombre": "Jefe de obra",
+   "etiqueta": "Jefe de obra",
+   "rol": "jefe_obra"
+  },
+  {
+   "id": "PER-JT",
+   "nombre": "Jefe de terreno",
+   "etiqueta": "Jefe de terreno",
+   "rol": "jefe_terreno"
+  },
+  {
    "id": "PER-OT",
-   "nombre": "Tomás Herrera",
+   "nombre": "Oficina técnica",
+   "etiqueta": "Oficina técnica",
    "rol": "oficina_tecnica"
   },
   {
+   "id": "PER-SUB-CAR",
+   "nombre": "Subcontrato de carpintería (puertas y ventanas)",
+   "etiqueta": "Subcontrato de carpintería (puertas y ventanas)",
+   "rol": "contacto_subcontrato"
+  },
+  {
+   "id": "PER-SUB-CER",
+   "nombre": "Subcontrato de cerámica",
+   "etiqueta": "Subcontrato de cerámica",
+   "rol": "contacto_subcontrato"
+  },
+  {
+   "id": "PER-SUB-PIN",
+   "nombre": "Subcontrato de pintura",
+   "etiqueta": "Subcontrato de pintura",
+   "rol": "contacto_subcontrato"
+  },
+  {
+   "id": "PER-SUB-TAB",
+   "nombre": "Subcontrato de tabiquería",
+   "etiqueta": "Subcontrato de tabiquería",
+   "rol": "contacto_subcontrato"
+  },
+  {
+   "id": "PER-SUB-ELE",
+   "nombre": "Subcontrato eléctrico",
+   "etiqueta": "Subcontrato eléctrico",
+   "rol": "contacto_subcontrato"
+  },
+  {
    "id": "PER-SUB-SAN",
-   "nombre": "Verónica Salas",
+   "nombre": "Subcontrato sanitario",
+   "etiqueta": "Subcontrato sanitario",
    "rol": "contacto_subcontrato"
   }
  ],
  "mensajes": [
   {
    "id": "MSG-0001",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "12:40",
-   "direccion": "entrante",
-   "persona": "Juan Pérez",
-   "canal": "entrante",
-   "texto": "Terminamos los tabiques del 301 y del 302.",
-   "botones": [],
+   "persona_id": "PER-CAP-CIE",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "direccion": "saliente",
+   "persona": "Capataz de cielos",
+   "canal": "bandeja",
+   "texto": "Hola, capataz de cielos. ¿Qué se hizo hoy? Me falta saber del cielo del estar 302. Puedes contármelo en un mensaje o ir una por una con los botones.\nEl cielo del estar 302: ¿cómo quedó?",
+   "botones": [
+    "Terminada",
+    "Avance parcial",
+    "No se hizo"
+   ],
    "boton": null,
+   "clave": "cierre:2026-12-15:T-004:resultado",
+   "tarea_id": "T-004",
+   "restriccion_id": null,
    "respondida": false
   },
   {
    "id": "MSG-0002",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "12:40",
+   "persona_id": "PER-CAP-ELE",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
    "direccion": "saliente",
-   "persona": "Juan Pérez",
+   "persona": "Capataz eléctrico",
    "canal": "bandeja",
-   "texto": "Juan, entendí: tabiques terminados en el 301 y en el 302. En el 302 tu cuadrilla tiene hoy el dormitorio y el baño. ¿Cuál terminaron?",
+   "texto": "Hola, capataz eléctrico. ¿Qué se hizo hoy? Me falta saber de la canalización eléctrica del baño 402. Puedes contármelo en un mensaje o ir una por una con los botones.\nLa canalización eléctrica del baño 402: ¿cómo quedó?",
    "botones": [
-    "Dormitorio",
-    "Baño",
-    "Los dos"
+    "Terminada",
+    "Avance parcial",
+    "No se hizo"
    ],
    "boton": null,
-   "respondida": true
+   "clave": "cierre:2026-12-15:T-005:resultado",
+   "tarea_id": "T-005",
+   "restriccion_id": null,
+   "respondida": false
   },
   {
    "id": "MSG-0003",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "12:45",
-   "direccion": "entrante",
-   "persona": "Juan Pérez",
-   "canal": "entrante",
-   "texto": "Dormitorio",
-   "botones": [],
-   "boton": "Dormitorio",
+   "persona_id": "PER-CAP-PIN",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "direccion": "saliente",
+   "persona": "Capataz de pintura",
+   "canal": "bandeja",
+   "texto": "Hola, capataz de pintura. ¿Qué se hizo hoy? Me falta saber de la segunda mano del estar 301. Puedes contármelo en un mensaje o ir una por una con los botones.\nLa segunda mano del estar 301: ¿cómo quedó?",
+   "botones": [
+    "Terminada",
+    "Avance parcial",
+    "No se hizo"
+   ],
+   "boton": null,
+   "clave": "cierre:2026-12-15:T-006:resultado",
+   "tarea_id": "T-006",
+   "restriccion_id": null,
    "respondida": false
   },
   {
    "id": "MSG-0004",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "12:45",
+   "persona_id": "PER-CAP-SAN",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
    "direccion": "saliente",
-   "persona": "Juan Pérez",
+   "persona": "Capataz sanitario",
    "canal": "bandeja",
-   "texto": "Juan: anotado como declarado: placa terminada en el dormitorio 301 y el dormitorio 302. Si me equivoqué, toca Corregir.",
+   "texto": "Hola, capataz sanitario. ¿Qué se hizo hoy? Me falta saber de los artefactos del baño 301. Puedes contármelo en un mensaje o ir una por una con los botones.\nLos artefactos del baño 301: ¿cómo quedaron?",
    "botones": [
-    "Corregir"
+    "Terminada",
+    "Avance parcial",
+    "No se hizo"
    ],
    "boton": null,
+   "clave": "cierre:2026-12-15:T-007:resultado",
+   "tarea_id": "T-007",
+   "restriccion_id": null,
    "respondida": false
   },
   {
    "id": "MSG-0005",
-   "persona_id": "PER-CAP-CIE",
-   "hora": "12:45",
-   "direccion": "entrante",
-   "persona": "Rodrigo Vera",
-   "canal": "entrante",
-   "texto": "No partimos el cielo falso del 302: faltó yeso cartón.",
-   "botones": [],
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "direccion": "saliente",
+   "persona": "Capataz de tabiquería",
+   "canal": "bandeja",
+   "texto": "Hola, capataz de tabiquería. ¿Qué se hizo hoy? Me falta saber del tabique del dormitorio 301, el tabique del baño 302 y el tabique del dormitorio 302. Puedes contármelo en un mensaje o ir una por una con los botones.\n1/3 · El tabique del dormitorio 301: ¿cómo quedó?",
+   "botones": [
+    "Terminada",
+    "Avance parcial",
+    "No se hizo"
+   ],
    "boton": null,
-   "respondida": false
+   "clave": "cierre:2026-12-15:T-008:resultado",
+   "tarea_id": "T-008",
+   "restriccion_id": null,
+   "respondida": true
   },
   {
    "id": "MSG-0006",
-   "persona_id": "PER-CAP-CIE",
-   "hora": "12:45",
-   "direccion": "saliente",
-   "persona": "Rodrigo Vera",
-   "canal": "bandeja",
-   "texto": "Rodrigo: anoté que el cielo del estar 302 no partió por falta de plancha de yeso cartón. Bodega tiene 0 y hay un pedido confirmado de 120 para mañana miércoles. Aviso a bodega y te cuento cuando llegue.",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "direccion": "entrante",
+   "persona": "Capataz de tabiquería",
+   "canal": "entrante",
+   "texto": "Avance parcial",
    "botones": [],
-   "boton": null,
+   "boton": "Avance parcial",
+   "clave": "resp:MSG-0005",
+   "tarea_id": "T-008",
+   "restriccion_id": null,
    "respondida": false
   },
   {
    "id": "MSG-0007",
-   "persona_id": "PER-BOD",
-   "hora": "12:45",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
    "direccion": "saliente",
-   "persona": "Luis Araya",
+   "persona": "Capataz de tabiquería",
    "canal": "bandeja",
-   "texto": "Luis: Rodrigo no pudo partir el cielo del estar 302 porque falta plancha de yeso cartón (stock 0). Tengo registrado el pedido PED-01, 120 planchas confirmado para mañana miércoles. ¿Se mantiene?",
-   "botones": [],
+   "texto": "¿Cuánto quedó del tabique del dormitorio 301? Lo planificado son 15,6 m². Toca un porcentaje o escríbeme los metros.",
+   "botones": [
+    "25 %",
+    "50 %",
+    "75 %"
+   ],
    "boton": null,
-   "respondida": false
+   "clave": "cierre:2026-12-15:T-008:cantidad",
+   "tarea_id": "T-008",
+   "restriccion_id": null,
+   "respondida": true
   },
   {
    "id": "MSG-0008",
-   "persona_id": "PER-CAP-PIN",
-   "hora": "16:30",
-   "direccion": "saliente",
-   "persona": "Héctor Fuentes",
-   "canal": "bandeja",
-   "texto": "Héctor: anotado como declarado: segunda mano lista en el estar 301. Si me equivoqué, toca Corregir.",
-   "botones": [
-    "Corregir"
-   ],
-   "boton": null,
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "direccion": "entrante",
+   "persona": "Capataz de tabiquería",
+   "canal": "entrante",
+   "texto": "75 %",
+   "botones": [],
+   "boton": "75 %",
+   "clave": "resp:MSG-0007",
+   "tarea_id": "T-008",
+   "restriccion_id": null,
    "respondida": false
   },
   {
    "id": "MSG-0009",
-   "persona_id": "PER-CAP-PIN",
-   "hora": "16:30",
-   "direccion": "entrante",
-   "persona": "Héctor Fuentes",
-   "canal": "entrante",
-   "texto": "Segunda mano lista en el estar del 301.",
-   "botones": [],
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "direccion": "saliente",
+   "persona": "Capataz de tabiquería",
+   "canal": "bandeja",
+   "texto": "2/3 · El tabique del baño 302: ¿cómo quedó?",
+   "botones": [
+    "Terminada",
+    "Avance parcial",
+    "No se hizo"
+   ],
    "boton": null,
-   "respondida": false
+   "clave": "cierre:2026-12-15:T-009:resultado",
+   "tarea_id": "T-009",
+   "restriccion_id": null,
+   "respondida": true
   },
   {
    "id": "MSG-0010",
-   "persona_id": "PER-CAP-PIN",
-   "hora": "16:30",
-   "direccion": "saliente",
-   "persona": "Héctor Fuentes",
-   "canal": "bandeja",
-   "texto": "Héctor: anotado como declarado: segunda mano lista en el estar 301. Si me equivoqué, toca Corregir.",
-   "botones": [
-    "Corregir"
-   ],
-   "boton": null,
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "direccion": "entrante",
+   "persona": "Capataz de tabiquería",
+   "canal": "entrante",
+   "texto": "Terminada",
+   "botones": [],
+   "boton": "Terminada",
+   "clave": "resp:MSG-0009",
+   "tarea_id": "T-009",
+   "restriccion_id": null,
    "respondida": false
   },
   {
    "id": "MSG-0011",
-   "persona_id": "PER-CAP-SAN",
-   "hora": "16:45",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
    "direccion": "saliente",
-   "persona": "Miguel Castro",
+   "persona": "Capataz de tabiquería",
    "canal": "bandeja",
-   "texto": "Miguel: anotado como declarado: artefactos instalados en el baño 301. Si me equivoqué, toca Corregir.",
+   "texto": "3/3 · El tabique del dormitorio 302: ¿cómo quedó?",
    "botones": [
-    "Corregir"
+    "Terminada",
+    "Avance parcial",
+    "No se hizo"
    ],
    "boton": null,
-   "respondida": false
+   "clave": "cierre:2026-12-15:T-010:resultado",
+   "tarea_id": "T-010",
+   "restriccion_id": null,
+   "respondida": true
   },
   {
    "id": "MSG-0012",
-   "persona_id": "PER-CAP-SAN",
-   "hora": "16:45",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
    "direccion": "entrante",
-   "persona": "Miguel Castro",
+   "persona": "Capataz de tabiquería",
    "canal": "entrante",
-   "texto": "Artefactos instalados en el baño del 301.",
+   "texto": "Avance parcial",
    "botones": [],
-   "boton": null,
+   "boton": "Avance parcial",
+   "clave": "resp:MSG-0011",
+   "tarea_id": "T-010",
+   "restriccion_id": null,
    "respondida": false
   },
   {
    "id": "MSG-0013",
-   "persona_id": "PER-CAP-SAN",
-   "hora": "16:45",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
    "direccion": "saliente",
-   "persona": "Miguel Castro",
+   "persona": "Capataz de tabiquería",
    "canal": "bandeja",
-   "texto": "Miguel: anotado como declarado: artefactos instalados en el baño 301. Si me equivoqué, toca Corregir.",
+   "texto": "¿Cuánto quedó del tabique del dormitorio 302? Lo planificado son 15,6 m². Toca un porcentaje o escríbeme los metros.",
    "botones": [
-    "Corregir"
+    "25 %",
+    "50 %",
+    "75 %"
    ],
    "boton": null,
-   "respondida": false
+   "clave": "cierre:2026-12-15:T-010:cantidad",
+   "tarea_id": "T-010",
+   "restriccion_id": null,
+   "respondida": true
   },
   {
    "id": "MSG-0014",
-   "persona_id": "PER-SUB-CAR",
-   "hora": "18:00",
-   "direccion": "saliente",
-   "persona": "Felipe Ortiz",
-   "canal": "bandeja",
-   "texto": "Felipe: para mañana miércoles el plan tiene puertas en los dormitorios 201 y 202 y ventanas en el estar 202. No tengo su confirmación. ¿Vienen?",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "direccion": "entrante",
+   "persona": "Capataz de tabiquería",
+   "canal": "entrante",
+   "texto": "50 %",
    "botones": [],
-   "boton": null,
+   "boton": "50 %",
+   "clave": "resp:MSG-0013",
+   "tarea_id": "T-010",
+   "restriccion_id": null,
    "respondida": false
   },
   {
    "id": "MSG-0015",
-   "persona_id": "PER-CAP-CIE",
-   "hora": "18:00",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
    "direccion": "saliente",
-   "persona": "Rodrigo Vera",
+   "persona": "Capataz de tabiquería",
    "canal": "bandeja",
-   "texto": "Rodrigo: la primera mano del estar 302 mañana miércoles depende del cielo del estar 302 (T-004), que sigue bloqueada. ¿Hay forma de destrabarla?",
-   "botones": [],
+   "texto": "Entendí: el tabique del dormitorio 301, avance parcial al 75 %; el tabique del baño 302, terminado; el tabique del dormitorio 302, avance parcial al 50 %. ¿Correcto?",
+   "botones": [
+    "Sí, correcto",
+    "Corregir"
+   ],
    "boton": null,
-   "respondida": false
+   "clave": "cierre:2026-12-15:PER-CAP-TAB:lectura",
+   "tarea_id": null,
+   "restriccion_id": null,
+   "respondida": true
   },
   {
    "id": "MSG-0016",
-   "persona_id": "PER-OT",
-   "hora": "18:00",
-   "direccion": "saliente",
-   "persona": "Tomás Herrera",
-   "canal": "bandeja",
-   "texto": "Tomás: el protocolo de instalaciones del dormitorio 401 sigue pendiente y mañana se cierra ese tabique. ¿Alcanza a aprobarse?",
+   "persona_id": "PER-CAP-TAB",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "direccion": "entrante",
+   "persona": "Capataz de tabiquería",
+   "canal": "entrante",
+   "texto": "Sí, correcto",
    "botones": [],
-   "boton": null,
+   "boton": "Sí, correcto",
+   "clave": "resp:MSG-0015",
+   "tarea_id": null,
+   "restriccion_id": null,
    "respondida": false
   },
   {
    "id": "MSG-0017",
-   "persona_id": "PER-CAP-CER",
-   "hora": "18:00",
-   "direccion": "saliente",
-   "persona": "Sergio Tapia",
-   "canal": "bandeja",
-   "texto": "Sergio: la cerámica del estar 201 va jueves y viernes. El jueves tengo 1 de 3 confirmados y del viernes no tengo dato. ¿Cuántos van cada día?",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0018",
-   "persona_id": "PER-JT",
-   "hora": "18:00",
-   "direccion": "saliente",
-   "persona": "Carla Muñoz",
-   "canal": "bandeja",
-   "texto": "Carla: el jueves no hay andamio de interior (los dos andamios están ocupados en la fachada) y el cielo del dormitorio 401 lo necesita. ¿Se puede liberar uno?",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0019",
-   "persona_id": "PER-BOD",
-   "hora": "18:00",
-   "direccion": "saliente",
-   "persona": "Luis Araya",
-   "canal": "bandeja",
-   "texto": "Luis: con el plan como está, esta semana se necesitan 60 sacos de pasta muro y hay 26. Faltan 34 de jueves a sábado y no veo pedido. ¿Hay algo en camino?",
-   "botones": [],
-   "boton": null,
-   "respondida": true
-  },
-  {
-   "id": "MSG-0020",
-   "persona_id": "PER-CAP-PIN",
-   "hora": "18:00",
-   "direccion": "saliente",
-   "persona": "Héctor Fuentes",
-   "canal": "bandeja",
-   "texto": "Héctor: mañana miércoles no puede partir la primera mano del estar 302: su tarea previa sigue bloqueada. Para que la cuadrilla no pierda el día, de reserva tienes la segunda mano del pasillo del piso 1 (TR-01). Tú decides si la tomas.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0021",
    "persona_id": "PER-CAP-TAB",
-   "hora": "18:00",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
    "direccion": "saliente",
-   "persona": "Juan Pérez",
+   "persona": "Capataz de tabiquería",
    "canal": "bandeja",
-   "texto": "Juan: mañana miércoles no puede partir el tabique del dormitorio 401: su protocolo sigue pendiente. Para que la cuadrilla no pierda el día, de reserva tienes la estructura del tabique del baño 501 (TR-09). Tú decides si la tomas.",
+   "texto": "Gracias, queda registrado. A las 19:30 te confirmo si mañana parte lo tuyo.",
    "botones": [],
    "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0022",
-   "persona_id": "PER-CAP-ELE",
-   "hora": "18:00",
-   "direccion": "saliente",
-   "persona": "Andrés Leiva",
-   "canal": "bandeja",
-   "texto": "Andrés: no tengo reporte de la canalización eléctrica del baño 402 de hoy. Mañana miércoles entra la red sanitaria. ¿Quedó lista?",
-   "botones": [],
-   "boton": null,
-   "respondida": true
-  },
-  {
-   "id": "MSG-0023",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "18:00",
-   "direccion": "saliente",
-   "persona": "Juan Pérez",
-   "canal": "bandeja",
-   "texto": "Juan: en la imagen de las 17:15 veo solo estructura en el dormitorio 302. ¿Quedó así, o ya lo cerraron?",
-   "botones": [
-    "Quedó en estructura",
-    "Ya está cerrado"
-   ],
-   "boton": null,
-   "respondida": true
-  },
-  {
-   "id": "MSG-0024",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "18:05",
-   "direccion": "saliente",
-   "persona": "Juan Pérez",
-   "canal": "bandeja",
-   "texto": "Juan: no tengo reporte del tabique del baño 302 de hoy. Mañana miércoles entra el cielo. ¿Quedó listo?",
-   "botones": [
-    "Cerrado",
-    "No todavía"
-   ],
-   "boton": null,
-   "respondida": true
-  },
-  {
-   "id": "MSG-0025",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "18:05",
-   "direccion": "entrante",
-   "persona": "Juan Pérez",
-   "canal": "entrante",
-   "texto": "Quedó en estructura",
-   "botones": [],
-   "boton": "Quedó en estructura",
-   "respondida": false
-  },
-  {
-   "id": "MSG-0026",
-   "persona_id": "PER-JO",
-   "hora": "18:05",
-   "direccion": "saliente",
-   "persona": "Marcela Rojas",
-   "canal": "bandeja",
-   "texto": "Marcela: el dormitorio 302 sigue en estructura. Juan lo declaró terminado a las 12:40 y la imagen de las 17:15 muestra estructura; Juan confirma que quedó así. Por eso bloqueo el cielo del dormitorio 302 de mañana miércoles (T-017). la primera mano del dormitorio 302 del sábado queda en riesgo.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0027",
-   "persona_id": "PER-CAP-CIE",
-   "hora": "18:05",
-   "direccion": "saliente",
-   "persona": "Rodrigo Vera",
-   "canal": "bandeja",
-   "texto": "Rodrigo: mañana miércoles no puede partir el cielo del dormitorio 302: el tabique del dormitorio 302 sigue en estructura. Para que la cuadrilla no pierda el día, de reserva tienes el cielo del pasillo del piso 4 (TR-05), que usa andamio y ese día hay disponible. Tú decides si la tomas.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0028",
-   "persona_id": "PER-CAP-ELE",
-   "hora": "18:10",
-   "direccion": "entrante",
-   "persona": "Andrés Leiva",
-   "canal": "entrante",
-   "texto": "Sí, quedó lista la canalización del baño 402.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0029",
-   "persona_id": "PER-CAP-ELE",
-   "hora": "18:10",
-   "direccion": "saliente",
-   "persona": "Andrés Leiva",
-   "canal": "bandeja",
-   "texto": "Andrés: anotado como declarado: canalización lista en el baño 402. Si me equivoqué, toca Corregir.",
-   "botones": [
-    "Corregir"
-   ],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0030",
-   "persona_id": "PER-CAP-ELE",
-   "hora": "18:10",
-   "direccion": "saliente",
-   "persona": "Andrés Leiva",
-   "canal": "bandeja",
-   "texto": "Gracias, Andrés. Anotado como declarado: la canalización eléctrica del baño 402 lista.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0031",
-   "persona_id": "PER-JO",
-   "hora": "18:15",
-   "direccion": "saliente",
-   "persona": "Marcela Rojas",
-   "canal": "bandeja",
-   "texto": "Marcela: esto es lo que hay que mirar, ordenado por impacto en el plan.\nPara mañana:\n• T-011 las puertas del dormitorio 201 (miércoles): subcontrato sin confirmar; sin reserva\n• T-012 las puertas del dormitorio 202 (miércoles): subcontrato sin confirmar; sin reserva\n• T-017 el cielo del dormitorio 302 (miércoles): su tarea previa no está lista; reserva TR-05\n• T-023 el tabique del dormitorio 401 (miércoles): protocolo pendiente; reserva TR-09\n• T-013 las ventanas del estar 202 (miércoles): subcontrato sin confirmar; sin reserva\n• T-020 la primera mano del estar 302 (miércoles): su tarea previa no está lista; reserva TR-01\nResto de la semana:\n• T-028 la cerámica del estar 201 (jueves): faltan trabajadores; sin reserva\n• T-042 la primera mano del dormitorio 302 (sábado): falta material; reserva TR-04\n• T-036 la primera mano del baño 302 (viernes): falta material; reserva TR-03\n• T-029 el cielo del dormitorio 401 (jueves): sin equipo; sin reserva\n• T-030 la primera mano del dormitorio 301 (jueves): falta material; reserva TR-02\nEn riesgo por arrastre (su tarea previa tiene una restricción): T-026, T-027, T-029, T-039, T-042.\nPor confirmar con el capataz: T-016.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0032",
-   "persona_id": "PER-BOD",
-   "hora": "18:15",
-   "direccion": "entrante",
-   "persona": "Luis Araya",
-   "canal": "entrante",
-   "texto": "No hay nada pedido.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0033",
-   "persona_id": "PER-JT",
-   "hora": "18:15",
-   "direccion": "saliente",
-   "persona": "Carla Muñoz",
-   "canal": "bandeja",
-   "texto": "Carla: faltan 34 sacos de pasta muro de jueves a sábado y bodega confirma que no hay pedido. Yo no compro: queda en tus manos.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0034",
-   "persona_id": "PER-CAP-PIN",
-   "hora": "18:15",
-   "direccion": "saliente",
-   "persona": "Héctor Fuentes",
-   "canal": "bandeja",
-   "texto": "Héctor: el jueves no hay pasta muro para la primera mano del dormitorio 301: de reserva tienes la segunda mano del estar 102 (TR-02); el viernes no hay pasta muro para la primera mano del baño 302: de reserva tienes la segunda mano del dormitorio 102 (TR-03); el sábado no hay pasta muro para la primera mano del dormitorio 302: de reserva tienes la segunda mano del baño 102 (TR-04). Tú decides si las tomas.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0035",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "18:15",
-   "direccion": "entrante",
-   "persona": "Juan Pérez",
-   "canal": "entrante",
-   "texto": "Cerrado",
-   "botones": [],
-   "boton": "Cerrado",
-   "respondida": false
-  },
-  {
-   "id": "MSG-0036",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "18:15",
-   "direccion": "saliente",
-   "persona": "Juan Pérez",
-   "canal": "bandeja",
-   "texto": "Juan: anotado como declarado: placa terminada en el baño 302. Si me equivoqué, toca Corregir.",
-   "botones": [
-    "Corregir"
-   ],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0037",
-   "persona_id": "PER-CAP-TAB",
-   "hora": "18:15",
-   "direccion": "saliente",
-   "persona": "Juan Pérez",
-   "canal": "bandeja",
-   "texto": "Gracias, Juan. Anotado como declarado: el tabique del baño 302 lista.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0038",
-   "persona_id": "PER-SUB-CAR",
-   "hora": "18:30",
-   "direccion": "saliente",
-   "persona": "Felipe Ortiz",
-   "canal": "bandeja",
-   "texto": "Felipe: Sigo sin su confirmación: para mañana miércoles el plan tiene puertas en los dormitorios 201 y 202 y ventanas en el estar 202. ¿Vienen?",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0039",
-   "persona_id": "PER-CAP-CIE",
-   "hora": "18:30",
-   "direccion": "saliente",
-   "persona": "Rodrigo Vera",
-   "canal": "bandeja",
-   "texto": "Rodrigo: la primera mano del estar 302 mañana miércoles depende del cielo del estar 302 (T-004), que sigue bloqueada. ¿Hay forma de destrabarla?",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0040",
-   "persona_id": "PER-OT",
-   "hora": "18:30",
-   "direccion": "saliente",
-   "persona": "Tomás Herrera",
-   "canal": "bandeja",
-   "texto": "Tomás: el protocolo de instalaciones del dormitorio 401 sigue pendiente y mañana se cierra ese tabique. ¿Alcanza a aprobarse?",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0041",
-   "persona_id": "PER-CAP-CER",
-   "hora": "18:30",
-   "direccion": "saliente",
-   "persona": "Sergio Tapia",
-   "canal": "bandeja",
-   "texto": "Sergio: la cerámica del estar 201 va jueves y viernes. El jueves tengo 1 de 3 confirmados y del viernes no tengo dato. ¿Cuántos van cada día?",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0042",
-   "persona_id": "PER-JT",
-   "hora": "18:30",
-   "direccion": "saliente",
-   "persona": "Carla Muñoz",
-   "canal": "bandeja",
-   "texto": "Carla: el jueves no hay andamio de interior (los dos andamios están ocupados en la fachada) y el cielo del dormitorio 401 lo necesita. ¿Se puede liberar uno?",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0043",
-   "persona_id": "PER-JT",
-   "hora": "19:00",
-   "direccion": "saliente",
-   "persona": "Carla Muñoz",
-   "canal": "bandeja",
-   "texto": "Carla: Felipe (Puertas y Ventanas Demo Ltda.) no confirmó mañana miércoles: puertas en los dormitorios 201 y 202 y ventanas en el estar 202. No hay tarea de reserva para esa cuadrilla.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0044",
-   "persona_id": "PER-JT",
-   "hora": "19:00",
-   "direccion": "saliente",
-   "persona": "Carla Muñoz",
-   "canal": "bandeja",
-   "texto": "Carla: Rodrigo no respondió sobre la primera mano del estar 302 (Depende de T-004 (Cielo falso de yeso cartón en P3-302-EST), que está bloqueada). De reserva: para la primera mano del estar 302, la segunda mano del pasillo del piso 1 (TR-01).",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0045",
-   "persona_id": "PER-JT",
-   "hora": "19:00",
-   "direccion": "saliente",
-   "persona": "Carla Muñoz",
-   "canal": "bandeja",
-   "texto": "Carla: Tomás no respondió sobre el tabique del dormitorio 401 (El protocolo de instalaciones en tabique no está aprobado: no se puede cerrar). De reserva: para el tabique del dormitorio 401, la estructura del tabique del baño 501 (TR-09).",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0046",
-   "persona_id": "PER-JT",
-   "hora": "19:00",
-   "direccion": "saliente",
-   "persona": "Carla Muñoz",
-   "canal": "bandeja",
-   "texto": "Carla: Sergio no respondió sobre la cerámica del estar 201 (La cuadrilla tiene 1 de 3 trabajadores confirmados para el jueves). No hay tarea de reserva para esa cuadrilla.",
-   "botones": [],
-   "boton": null,
-   "respondida": false
-  },
-  {
-   "id": "MSG-0047",
-   "persona_id": "PER-JO",
-   "hora": "19:00",
-   "direccion": "saliente",
-   "persona": "Marcela Rojas",
-   "canal": "bandeja",
-   "texto": "Marcela: Carla no respondió sobre el cielo del dormitorio 401 (No hay andamio de interior disponible el jueves). No hay tarea de reserva para esa cuadrilla.",
-   "botones": [],
-   "boton": null,
+   "clave": "cierre_gracias:2026-12-15:PER-CAP-TAB",
+   "tarea_id": null,
+   "restriccion_id": null,
    "respondida": false
   }
  ],
- "verificaciones": [
-  {
-   "tarea_id": "T-008",
-   "estado": "verificada",
-   "fuente": "prueba",
-   "imagen": "capturas/d2/P3-301-DOR.jpg",
-   "recorte": null,
-   "replica": null
-  },
-  {
-   "tarea_id": "T-010",
-   "estado": "con_diferencia",
-   "fuente": "prueba",
-   "imagen": "capturas/d2/P3-302-DOR.jpg",
-   "recorte": null,
-   "replica": "Quedó en estructura"
-  },
-  {
-   "tarea_id": "T-007",
-   "estado": "verificada",
-   "fuente": "prueba",
-   "imagen": "capturas/d2/P3-301-BAN.jpg",
-   "recorte": null,
-   "replica": null
-  }
- ],
+ "verificaciones": [],
  "lista": {
-  "manana": [
-   "T-011",
-   "T-012",
-   "T-017",
-   "T-023",
-   "T-013",
-   "T-020"
-  ],
-  "resto_semana": [
-   "T-028",
-   "T-042",
-   "T-036",
-   "T-029",
-   "T-030"
-  ],
-  "en_riesgo_por_arrastre": [
-   "T-026",
-   "T-027",
-   "T-029",
-   "T-039",
-   "T-042"
-  ],
-  "por_confirmar": []
+  "manana": [],
+  "resto_semana": [],
+  "en_riesgo_por_arrastre": [],
+  "por_confirmar": [],
+  "reprogramables": []
  },
  "cifras": {
-  "tareas_protegidas": 11,
-  "dias_cuadrilla": 4.3
- }
+  "tareas_protegidas": 0,
+  "dias_cuadrilla": 0
+ },
+ "jornada": {
+  "fecha": "2026-12-15",
+  "dia": "martes",
+  "tipo": "habil",
+  "tini": "08:00",
+  "tfin": "18:00",
+  "manana": "2026-12-16",
+  "manana_dia": "miércoles",
+  "silencio": false,
+  "horas_jornada": 8
+ },
+ "agenda": [
+  {
+   "clave": "plan_dia",
+   "hora": "07:00",
+   "fecha_hora": "2026-12-15 07:00",
+   "regla": "reloj",
+   "a_quien": "Cada capataz",
+   "que": "Plan del día, con la reserva si hace falta",
+   "estado": "hecho"
+  },
+  {
+   "clave": "recordatorio_dias",
+   "hora": "08:00",
+   "fecha_hora": "2026-12-15 08:00",
+   "regla": "plazo",
+   "a_quien": "Quien no respondió ayer",
+   "que": "Un recordatorio de lo que vence en días y quedó sin respuesta",
+   "estado": "hecho"
+  },
+  {
+   "clave": "partio",
+   "hora": "08:30",
+   "fecha_hora": "2026-12-15 08:30",
+   "regla": "reloj",
+   "a_quien": "Capataz que no contestó",
+   "que": "«¿Partió la cuadrilla?», solo si falta la respuesta",
+   "estado": "hecho"
+  },
+  {
+   "clave": "cierre",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "regla": "reloj",
+   "a_quien": "Capataces sin reporte",
+   "que": "Cierre de jornada: «¿Qué se hizo hoy?»",
+   "estado": "hecho"
+  },
+  {
+   "clave": "semana",
+   "hora": "17:00",
+   "fecha_hora": "2026-12-15 17:00",
+   "regla": "reloj",
+   "a_quien": "Jefe de obra y jefe de terreno",
+   "que": "PPC de la semana, causas y horas de cuadrilla protegidas",
+   "estado": "no_aplica"
+  },
+  {
+   "clave": "frescura",
+   "hora": "17:30",
+   "fecha_hora": "2026-12-15 17:30",
+   "regla": "plazo",
+   "a_quien": "—",
+   "que": "Foto del día: base semanal + lo que llegó hoy por WhatsApp. Si una carga semanal tiene más de 8 días, se pide en el mensaje de las 18:00",
+   "estado": "proximo"
+  },
+  {
+   "clave": "recordatorio_cierre",
+   "hora": "17:45",
+   "fecha_hora": "2026-12-15 17:45",
+   "regla": "plazo",
+   "a_quien": "Capataz sin cierre",
+   "que": "Un recordatorio del cierre",
+   "estado": "pendiente"
+  },
+  {
+   "clave": "revision",
+   "hora": "18:00",
+   "fecha_hora": "2026-12-15 18:00",
+   "regla": "reloj",
+   "a_quien": "Responsables",
+   "que": "Revisión de la tarde: receta de D…D+5, un mensaje por persona",
+   "estado": "pendiente"
+  },
+  {
+   "clave": "lista",
+   "hora": "18:15",
+   "fecha_hora": "2026-12-15 18:15",
+   "regla": "reloj",
+   "a_quien": "Jefe de terreno",
+   "que": "Lista corta ordenada por impacto",
+   "estado": "pendiente"
+  },
+  {
+   "clave": "recordatorio",
+   "hora": "18:30",
+   "fecha_hora": "2026-12-15 18:30",
+   "regla": "plazo",
+   "a_quien": "Quien no respondió",
+   "que": "Un recordatorio, como máximo",
+   "estado": "pendiente"
+  },
+  {
+   "clave": "escalamiento",
+   "hora": "19:00",
+   "fecha_hora": "2026-12-15 19:00",
+   "regla": "plazo",
+   "a_quien": "Jefe de terreno",
+   "que": "Escalamiento de lo no respondido, en un solo mensaje",
+   "estado": "pendiente"
+  },
+  {
+   "clave": "corte",
+   "hora": "19:30",
+   "fecha_hora": "2026-12-15 19:30",
+   "regla": "reloj",
+   "a_quien": "Cada capataz y el jefe de terreno",
+   "que": "Corte: si mañana parte y su reserva",
+   "estado": "pendiente"
+  },
+  {
+   "clave": "silencio",
+   "hora": "20:00",
+   "fecha_hora": "2026-12-15 20:00",
+   "regla": "silencio",
+   "a_quien": "—",
+   "que": "Silencio hasta las 07:00: lo pendiente sale en el plan del día",
+   "estado": "pendiente"
+  }
+ ],
+ "proximo_toque": {
+  "fecha_hora": "2026-12-15 17:30",
+  "hora": "17:30",
+  "que": "Foto del día: base semanal + lo que llegó hoy por WhatsApp. Si una carga semanal tiene más de 8 días, se pide en el mensaje de las 18:00",
+  "a_quien": "—",
+  "restriccion_id": null,
+  "regla": "plazo"
+ },
+ "tablero": {
+  "fecha": "2026-12-16",
+  "dia": "miércoles",
+  "columnas": {
+   "liberada": [],
+   "en_riesgo": [],
+   "bloqueada": [],
+   "por_confirmar": [
+    "T-011",
+    "T-012",
+    "T-013",
+    "T-014",
+    "T-015",
+    "T-016",
+    "T-017",
+    "T-018",
+    "T-019",
+    "T-020",
+    "T-021",
+    "T-022",
+    "T-023",
+    "T-024"
+   ]
+  },
+  "tareas": [
+   {
+    "id": "T-011",
+    "descripcion": "las puertas del dormitorio 201",
+    "recinto": "P2-201-DOR",
+    "partida": "PUE",
+    "partida_nombre": "Puertas: marco y hoja",
+    "cuadrilla": "Puertas y ventanas",
+    "capataz": "Capataz de carpintería",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 2,
+    "hh": 2.7,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "no_aplica",
+      "valor": "Sin tarea previa en el plan",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 14 en bodega = 14 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-PUE",
+        "requiere": 1,
+        "en_bodega": 14.0,
+        "llegan": 0,
+        "libres": 14.0,
+        "comprometido": [],
+        "texto": "14 en bodega = 14 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "2 de 2 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Sin confirmación",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-012",
+    "descripcion": "las puertas del dormitorio 202",
+    "recinto": "P2-202-DOR",
+    "partida": "PUE",
+    "partida_nombre": "Puertas: marco y hoja",
+    "cuadrilla": "Puertas y ventanas",
+    "capataz": "Capataz de carpintería",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 2,
+    "hh": 2.7,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "no_aplica",
+      "valor": "Sin tarea previa en el plan",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 14 en bodega − 1 para T-011 (mié) = 13 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-PUE",
+        "requiere": 1,
+        "en_bodega": 14.0,
+        "llegan": 0,
+        "libres": 13.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-011",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         }
+        ],
+        "texto": "14 en bodega − 1 para T-011 (mié) = 13 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "2 de 2 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Sin confirmación",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-013",
+    "descripcion": "las ventanas del estar 202",
+    "recinto": "P2-202-EST",
+    "partida": "VEN",
+    "partida_nombre": "Ventanas de aluminio",
+    "cuadrilla": "Puertas y ventanas",
+    "capataz": "Capataz de carpintería",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 3,
+    "sucesoras": 0,
+    "trabajadores": 2,
+    "hh": 6.4,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "no_aplica",
+      "valor": "Sin tarea previa en el plan",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 18 en bodega = 18 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-VEN",
+        "requiere": 2,
+        "en_bodega": 18.0,
+        "llegan": 0,
+        "libres": 18.0,
+        "comprometido": [],
+        "texto": "18 en bodega = 18 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "2 de 2 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Sin confirmación",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-014",
+    "descripcion": "la cerámica del baño 201",
+    "recinto": "P2-201-BAN",
+    "partida": "CER",
+    "partida_nombre": "Cerámica de piso",
+    "cuadrilla": "Cerámica",
+    "capataz": "Capataz de cerámica",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 3,
+    "hh": 4.7,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "no_aplica",
+      "valor": "Sin tarea previa en el plan",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 18 en bodega = 18 para el miércoles; 46 en bodega = 46 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-ADH",
+        "requiere": 1,
+        "en_bodega": 18.0,
+        "llegan": 0,
+        "libres": 18.0,
+        "comprometido": [],
+        "texto": "18 en bodega = 18 para el miércoles"
+       },
+       {
+        "material_id": "MAT-CERAM",
+        "requiere": 4,
+        "en_bodega": 46.0,
+        "llegan": 0,
+        "libres": 46.0,
+        "comprometido": [],
+        "texto": "46 en bodega = 46 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "3 de 3 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-015",
+    "descripcion": "el cielo del dormitorio 301",
+    "recinto": "P3-301-DOR",
+    "partida": "CIE",
+    "partida_nombre": "Cielo falso de yeso cartón",
+    "cuadrilla": "Cielos",
+    "capataz": "Capataz de cielos",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 3,
+    "hh": 8.4,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "ok",
+      "valor": "Tarea previa lista: el tabique del dormitorio 301",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 99 en bodega − 22 para T-004 (mar) = 77 para el miércoles; 25 en bodega − 1 para T-004 (mar) = 24 para el miércoles; 0 en bodega + 120 que llegan = 120 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-PCIE",
+        "requiere": 12,
+        "en_bodega": 99.0,
+        "llegan": 0,
+        "libres": 77.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-004",
+          "fecha": "2026-12-15",
+          "cantidad": 22,
+          "bloqueada": false
+         }
+        ],
+        "texto": "99 en bodega − 22 para T-004 (mar) = 77 para el miércoles"
+       },
+       {
+        "material_id": "MAT-TORN",
+        "requiere": 1,
+        "en_bodega": 25.0,
+        "llegan": 0,
+        "libres": 24.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-004",
+          "fecha": "2026-12-15",
+          "cantidad": 1,
+          "bloqueada": false
+         }
+        ],
+        "texto": "25 en bodega − 1 para T-004 (mar) = 24 para el miércoles"
+       },
+       {
+        "material_id": "MAT-YC",
+        "requiere": 4,
+        "en_bodega": 0.0,
+        "llegan": 120.0,
+        "libres": 120.0,
+        "comprometido": [],
+        "texto": "0 en bodega + 120 que llegan = 120 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "3 de 3 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "ok",
+      "valor": "andamio de interior: 2 disponibles",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-016",
+    "descripcion": "el cielo del baño 302",
+    "recinto": "P3-302-BAN",
+    "partida": "CIE",
+    "partida_nombre": "Cielo falso de yeso cartón",
+    "cuadrilla": "Cielos",
+    "capataz": "Capataz de cielos",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 3,
+    "hh": 2.8,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "ok",
+      "valor": "Tarea previa lista: el tabique del baño 302",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 99 en bodega − 22 para T-004 (mar) − 12 para T-015 (mié) = 65 para el miércoles; 25 en bodega − 1 para T-004 (mar) − 1 para T-015 (mié) = 23 para el miércoles; 0 en bodega + 120 que llegan − 4 para T-015 (mié) = 116 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-PCIE",
+        "requiere": 4,
+        "en_bodega": 99.0,
+        "llegan": 0,
+        "libres": 65.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-004",
+          "fecha": "2026-12-15",
+          "cantidad": 22,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 12,
+          "bloqueada": false
+         }
+        ],
+        "texto": "99 en bodega − 22 para T-004 (mar) − 12 para T-015 (mié) = 65 para el miércoles"
+       },
+       {
+        "material_id": "MAT-TORN",
+        "requiere": 1,
+        "en_bodega": 25.0,
+        "llegan": 0,
+        "libres": 23.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-004",
+          "fecha": "2026-12-15",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         }
+        ],
+        "texto": "25 en bodega − 1 para T-004 (mar) − 1 para T-015 (mié) = 23 para el miércoles"
+       },
+       {
+        "material_id": "MAT-YC",
+        "requiere": 2,
+        "en_bodega": 0.0,
+        "llegan": 120.0,
+        "libres": 116.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 4,
+          "bloqueada": false
+         }
+        ],
+        "texto": "0 en bodega + 120 que llegan − 4 para T-015 (mié) = 116 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "3 de 3 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "ok",
+      "valor": "andamio de interior: 2 disponibles",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-017",
+    "descripcion": "el cielo del dormitorio 302",
+    "recinto": "P3-302-DOR",
+    "partida": "CIE",
+    "partida_nombre": "Cielo falso de yeso cartón",
+    "cuadrilla": "Cielos",
+    "capataz": "Capataz de cielos",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 3,
+    "hh": 8.4,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "ok",
+      "valor": "Tarea previa lista: el tabique del dormitorio 302",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 99 en bodega − 22 para T-004 (mar) − 12 para T-015 (mié) − 4 para T-016 (mié) = 61 para el miércoles; 25 en bodega − 1 para T-004 (mar) − 1 para T-015 (mié) − 1 para T-016 (mié) = 22 para el miércoles; 0 en bodega + 120 que llegan − 4 para T-015 (mié) − 2 para T-016 (mié) = 114 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-PCIE",
+        "requiere": 12,
+        "en_bodega": 99.0,
+        "llegan": 0,
+        "libres": 61.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-004",
+          "fecha": "2026-12-15",
+          "cantidad": 22,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 12,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-016",
+          "fecha": "2026-12-16",
+          "cantidad": 4,
+          "bloqueada": false
+         }
+        ],
+        "texto": "99 en bodega − 22 para T-004 (mar) − 12 para T-015 (mié) − 4 para T-016 (mié) = 61 para el miércoles"
+       },
+       {
+        "material_id": "MAT-TORN",
+        "requiere": 1,
+        "en_bodega": 25.0,
+        "llegan": 0,
+        "libres": 22.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-004",
+          "fecha": "2026-12-15",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-016",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         }
+        ],
+        "texto": "25 en bodega − 1 para T-004 (mar) − 1 para T-015 (mié) − 1 para T-016 (mié) = 22 para el miércoles"
+       },
+       {
+        "material_id": "MAT-YC",
+        "requiere": 4,
+        "en_bodega": 0.0,
+        "llegan": 120.0,
+        "libres": 114.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 4,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-016",
+          "fecha": "2026-12-16",
+          "cantidad": 2,
+          "bloqueada": false
+         }
+        ],
+        "texto": "0 en bodega + 120 que llegan − 4 para T-015 (mié) − 2 para T-016 (mié) = 114 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "3 de 3 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "ok",
+      "valor": "andamio de interior: 2 disponibles",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-018",
+    "descripcion": "la primera mano del baño 202",
+    "recinto": "P2-202-BAN",
+    "partida": "PIN-1",
+    "partida_nombre": "Empaste de muros y primera mano de pintura",
+    "cuadrilla": "Pintura",
+    "capataz": "Capataz de pintura",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 3,
+    "hh": 4.9,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "no_aplica",
+      "valor": "Sin tarea previa en el plan",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 20 en bodega = 20 para el miércoles; 26 en bodega = 26 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-LATEX",
+        "requiere": 1,
+        "en_bodega": 20.0,
+        "llegan": 0,
+        "libres": 20.0,
+        "comprometido": [],
+        "texto": "20 en bodega = 20 para el miércoles"
+       },
+       {
+        "material_id": "MAT-PASTA",
+        "requiere": 8,
+        "en_bodega": 26.0,
+        "llegan": 0,
+        "libres": 26.0,
+        "comprometido": [],
+        "texto": "26 en bodega = 26 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "3 de 3 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-019",
+    "descripcion": "la segunda mano del baño 301",
+    "recinto": "P3-301-BAN",
+    "partida": "PIN-2",
+    "partida_nombre": "Pintura: segunda mano",
+    "cuadrilla": "Pintura",
+    "capataz": "Capataz de pintura",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 3,
+    "sucesoras": 0,
+    "trabajadores": 3,
+    "hh": 4.0,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "ok",
+      "valor": "Tarea previa lista: los artefactos del baño 301",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 20 en bodega − 1 para T-018 (mié) = 19 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-LATEX",
+        "requiere": 1,
+        "en_bodega": 20.0,
+        "llegan": 0,
+        "libres": 19.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-018",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         }
+        ],
+        "texto": "20 en bodega − 1 para T-018 (mié) = 19 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "3 de 3 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-020",
+    "descripcion": "la primera mano del estar 302",
+    "recinto": "P3-302-EST",
+    "partida": "PIN-1",
+    "partida_nombre": "Empaste de muros y primera mano de pintura",
+    "cuadrilla": "Pintura",
+    "capataz": "Capataz de pintura",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 3,
+    "sucesoras": 0,
+    "trabajadores": 3,
+    "hh": 11.5,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "ok",
+      "valor": "Tarea previa lista: el cielo del estar 302",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 20 en bodega − 1 para T-018 (mié) − 1 para T-019 (mié) = 18 para el miércoles; 26 en bodega − 8 para T-018 (mié) = 18 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-LATEX",
+        "requiere": 1,
+        "en_bodega": 20.0,
+        "llegan": 0,
+        "libres": 18.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-018",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-019",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         }
+        ],
+        "texto": "20 en bodega − 1 para T-018 (mié) − 1 para T-019 (mié) = 18 para el miércoles"
+       },
+       {
+        "material_id": "MAT-PASTA",
+        "requiere": 18,
+        "en_bodega": 26.0,
+        "llegan": 0,
+        "libres": 18.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-018",
+          "fecha": "2026-12-16",
+          "cantidad": 8,
+          "bloqueada": false
+         }
+        ],
+        "texto": "26 en bodega − 8 para T-018 (mié) = 18 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "3 de 3 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-021",
+    "descripcion": "la red sanitaria del baño 401",
+    "recinto": "P4-401-BAN",
+    "partida": "INS-SAN",
+    "partida_nombre": "Red sanitaria en tabique",
+    "cuadrilla": "Sanitaria",
+    "capataz": "Capataz sanitario",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 2,
+    "hh": 8.0,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "no_aplica",
+      "valor": "Sin tarea previa en el plan",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 39 en bodega = 39 para el miércoles; 22 en bodega = 22 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-FIT",
+        "requiere": 12,
+        "en_bodega": 39.0,
+        "llegan": 0,
+        "libres": 39.0,
+        "comprometido": [],
+        "texto": "39 en bodega = 39 para el miércoles"
+       },
+       {
+        "material_id": "MAT-PVC",
+        "requiere": 5,
+        "en_bodega": 22.0,
+        "llegan": 0,
+        "libres": 22.0,
+        "comprometido": [],
+        "texto": "22 en bodega = 22 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "2 de 2 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-022",
+    "descripcion": "la red sanitaria del baño 402",
+    "recinto": "P4-402-BAN",
+    "partida": "INS-SAN",
+    "partida_nombre": "Red sanitaria en tabique",
+    "cuadrilla": "Sanitaria",
+    "capataz": "Capataz sanitario",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 2,
+    "hh": 8.0,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "ok",
+      "valor": "Tarea previa lista: la canalización eléctrica del baño 402",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 39 en bodega − 12 para T-021 (mié) = 27 para el miércoles; 22 en bodega − 5 para T-021 (mié) = 17 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-FIT",
+        "requiere": 12,
+        "en_bodega": 39.0,
+        "llegan": 0,
+        "libres": 27.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-021",
+          "fecha": "2026-12-16",
+          "cantidad": 12,
+          "bloqueada": false
+         }
+        ],
+        "texto": "39 en bodega − 12 para T-021 (mié) = 27 para el miércoles"
+       },
+       {
+        "material_id": "MAT-PVC",
+        "requiere": 5,
+        "en_bodega": 22.0,
+        "llegan": 0,
+        "libres": 17.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-021",
+          "fecha": "2026-12-16",
+          "cantidad": 5,
+          "bloqueada": false
+         }
+        ],
+        "texto": "22 en bodega − 5 para T-021 (mié) = 17 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "2 de 2 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "no_aplica",
+      "valor": "La partida no pide protocolo",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "—"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-023",
+    "descripcion": "el tabique del dormitorio 401",
+    "recinto": "P4-401-DOR",
+    "partida": "TAB-PLA",
+    "partida_nombre": "Tabique: placa de yeso cartón",
+    "cuadrilla": "Tabiquería",
+    "capataz": "Capataz de tabiquería",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 4,
+    "hh": 11.1,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "no_aplica",
+      "valor": "Sin tarea previa en el plan",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 25 en bodega − 1 para T-004 (mar) − 1 para T-015 (mié) − 1 para T-016 (mié) − 1 para T-017 (mié) = 21 para el miércoles; 0 en bodega + 120 que llegan − 4 para T-015 (mié) − 2 para T-016 (mié) − 4 para T-017 (mié) = 110 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-TORN",
+        "requiere": 1,
+        "en_bodega": 25.0,
+        "llegan": 0,
+        "libres": 21.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-004",
+          "fecha": "2026-12-15",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-016",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-017",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         }
+        ],
+        "texto": "25 en bodega − 1 para T-004 (mar) − 1 para T-015 (mié) − 1 para T-016 (mié) − 1 para T-017 (mié) = 21 para el miércoles"
+       },
+       {
+        "material_id": "MAT-YC",
+        "requiere": 6,
+        "en_bodega": 0.0,
+        "llegan": 120.0,
+        "libres": 110.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 4,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-016",
+          "fecha": "2026-12-16",
+          "cantidad": 2,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-017",
+          "fecha": "2026-12-16",
+          "cantidad": 4,
+          "bloqueada": false
+         }
+        ],
+        "texto": "0 en bodega + 120 que llegan − 4 para T-015 (mié) − 2 para T-016 (mié) − 4 para T-017 (mié) = 110 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "4 de 4 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "ok",
+      "valor": "Protocolo PRO-20: pendiente",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   },
+   {
+    "id": "T-024",
+    "descripcion": "el tabique del estar 401",
+    "recinto": "P4-401-EST",
+    "partida": "TAB-PLA",
+    "partida_nombre": "Tabique: placa de yeso cartón",
+    "cuadrilla": "Tabiquería",
+    "capataz": "Capataz de tabiquería",
+    "fecha": "2026-12-16",
+    "fecha_fin": "2026-12-16",
+    "estado": "pendiente",
+    "estado_vista": "por_confirmar",
+    "holgura": 2,
+    "sucesoras": 1,
+    "trabajadores": 4,
+    "hh": 15.4,
+    "chequeos": [
+     {
+      "variable": "tarea_previa",
+      "nombre": "Tarea previa",
+      "estado": "no_aplica",
+      "valor": "Sin tarea previa en el plan",
+      "fuente": "Programa y cierre de jornada",
+      "hora": "2026-12-15 17:00",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "material",
+      "nombre": "Material",
+      "estado": "ok",
+      "valor": "Libres para esta tarea: 25 en bodega − 1 para T-004 (mar) − 1 para T-015 (mié) − 1 para T-016 (mié) − 1 para T-017 (mié) − 1 para T-023 (mié) = 20 para el miércoles; 0 en bodega + 120 que llegan − 4 para T-015 (mié) − 2 para T-016 (mié) − 4 para T-017 (mié) − 6 para T-023 (mié) = 104 para el miércoles",
+      "fuente": "Kárdex del ERP (carga semanal del miércoles 17:30)",
+      "hora": "2026-12-09 17:30",
+      "responsable": null,
+      "desglose": [
+       {
+        "material_id": "MAT-TORN",
+        "requiere": 1,
+        "en_bodega": 25.0,
+        "llegan": 0,
+        "libres": 20.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-004",
+          "fecha": "2026-12-15",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-016",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-017",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-023",
+          "fecha": "2026-12-16",
+          "cantidad": 1,
+          "bloqueada": false
+         }
+        ],
+        "texto": "25 en bodega − 1 para T-004 (mar) − 1 para T-015 (mié) − 1 para T-016 (mié) − 1 para T-017 (mié) − 1 para T-023 (mié) = 20 para el miércoles"
+       },
+       {
+        "material_id": "MAT-YC",
+        "requiere": 9,
+        "en_bodega": 0.0,
+        "llegan": 120.0,
+        "libres": 104.0,
+        "comprometido": [
+         {
+          "tarea_id": "T-015",
+          "fecha": "2026-12-16",
+          "cantidad": 4,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-016",
+          "fecha": "2026-12-16",
+          "cantidad": 2,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-017",
+          "fecha": "2026-12-16",
+          "cantidad": 4,
+          "bloqueada": false
+         },
+         {
+          "tarea_id": "T-023",
+          "fecha": "2026-12-16",
+          "cantidad": 6,
+          "bloqueada": false
+         }
+        ],
+        "texto": "0 en bodega + 120 que llegan − 4 para T-015 (mié) − 2 para T-016 (mié) − 4 para T-017 (mié) − 6 para T-023 (mié) = 104 para el miércoles"
+       }
+      ],
+      "stock_fuente": "erp",
+      "stock_hora": "2026-12-09 17:30",
+      "ficha": "✓"
+     },
+     {
+      "variable": "cuadrilla",
+      "nombre": "Cuadrilla",
+      "estado": "ok",
+      "valor": "4 de 4 confirmados",
+      "fuente": "Asistencia confirmada por el capataz",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "equipo",
+      "nombre": "Equipo",
+      "estado": "no_aplica",
+      "valor": "La partida no usa equipo",
+      "fuente": "Planilla de equipos",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "—"
+     },
+     {
+      "variable": "subcontrato",
+      "nombre": "Subcontrato",
+      "estado": "ok",
+      "valor": "Confirmó",
+      "fuente": "Confirmación del subcontrato",
+      "hora": "2026-12-15 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     },
+     {
+      "variable": "protocolo",
+      "nombre": "Protocolo",
+      "estado": "ok",
+      "valor": "Protocolo PRO-19: aprobado",
+      "fuente": "Planilla de protocolos (carga semanal del lunes 17:30) + lo que confirma la oficina técnica por WhatsApp",
+      "hora": "2026-12-14 17:30",
+      "responsable": null,
+      "ficha": "✓"
+     }
+    ],
+    "restricciones": [],
+    "reserva": null,
+    "arrastre": false
+   }
+  ]
+ },
+ "lista_corta": [],
+ "criterios_impacto": [
+  "Vence antes",
+  "Sin reserva antes",
+  "Menor holgura",
+  "Más sucesoras",
+  "Más horas-hombre",
+  "Código"
+ ],
+ "modelo": {
+  "encendido": true,
+  "texto": "Modelo: encendido",
+  "modo": "Primero las reglas; el modelo solo si las reglas no entienden, con tope de 4 s; si falla o no responde, repregunta con botones."
+ },
+ "persecucion": [],
+ "cierre": {
+  "fecha": "2026-12-15",
+  "hora_pregunta": "17:00",
+  "hora_recordatorio": "17:45",
+  "capataces": [
+   {
+    "persona_id": "PER-CAP-CIE",
+    "rol": "Capataz de cielos",
+    "estado": "preguntado",
+    "tareas": [
+     {
+      "tarea_id": "T-004",
+      "descripcion": "el cielo del estar 302",
+      "resultado": "sin_dato",
+      "avance_pct": null,
+      "causa": null,
+      "causa_nombre": null,
+      "hora": null,
+      "fuente": null,
+      "confirmado": false
+     }
+    ]
+   },
+   {
+    "persona_id": "PER-CAP-ELE",
+    "rol": "Capataz eléctrico",
+    "estado": "preguntado",
+    "tareas": [
+     {
+      "tarea_id": "T-005",
+      "descripcion": "la canalización eléctrica del baño 402",
+      "resultado": "sin_dato",
+      "avance_pct": null,
+      "causa": null,
+      "causa_nombre": null,
+      "hora": null,
+      "fuente": null,
+      "confirmado": false
+     }
+    ]
+   },
+   {
+    "persona_id": "PER-CAP-PIN",
+    "rol": "Capataz de pintura",
+    "estado": "preguntado",
+    "tareas": [
+     {
+      "tarea_id": "T-006",
+      "descripcion": "la segunda mano del estar 301",
+      "resultado": "sin_dato",
+      "avance_pct": null,
+      "causa": null,
+      "causa_nombre": null,
+      "hora": null,
+      "fuente": null,
+      "confirmado": false
+     }
+    ]
+   },
+   {
+    "persona_id": "PER-CAP-SAN",
+    "rol": "Capataz sanitario",
+    "estado": "preguntado",
+    "tareas": [
+     {
+      "tarea_id": "T-007",
+      "descripcion": "los artefactos del baño 301",
+      "resultado": "sin_dato",
+      "avance_pct": null,
+      "causa": null,
+      "causa_nombre": null,
+      "hora": null,
+      "fuente": null,
+      "confirmado": false
+     }
+    ]
+   },
+   {
+    "persona_id": "PER-CAP-TAB",
+    "rol": "Capataz de tabiquería",
+    "estado": "confirmado",
+    "tareas": [
+     {
+      "tarea_id": "T-008",
+      "descripcion": "el tabique del dormitorio 301",
+      "resultado": "parcial",
+      "avance_pct": 75,
+      "causa": null,
+      "causa_nombre": null,
+      "hora": "2026-12-15 17:00",
+      "fuente": "cierre",
+      "confirmado": true
+     },
+     {
+      "tarea_id": "T-009",
+      "descripcion": "el tabique del baño 302",
+      "resultado": "terminada",
+      "avance_pct": 100,
+      "causa": null,
+      "causa_nombre": null,
+      "hora": "2026-12-15 17:00",
+      "fuente": "cierre",
+      "confirmado": true
+     },
+     {
+      "tarea_id": "T-010",
+      "descripcion": "el tabique del dormitorio 302",
+      "resultado": "parcial",
+      "avance_pct": 50,
+      "causa": null,
+      "causa_nombre": null,
+      "hora": "2026-12-15 17:00",
+      "fuente": "cierre",
+      "confirmado": true
+     }
+    ]
+   }
+  ],
+  "resumen": {
+   "tareas": 7,
+   "terminadas": 1,
+   "parciales": 2,
+   "no_se_hizo": 0,
+   "sin_dato": 4
+  }
+ },
+ "causas": [
+  {
+   "id": "tarea_previa",
+   "nombre": "Tarea previa"
+  },
+  {
+   "id": "material",
+   "nombre": "Material"
+  },
+  {
+   "id": "mano_obra",
+   "nombre": "Cuadrilla"
+  },
+  {
+   "id": "equipo",
+   "nombre": "Equipo"
+  },
+  {
+   "id": "subcontrato",
+   "nombre": "Subcontrato"
+  },
+  {
+   "id": "protocolo",
+   "nombre": "Protocolo"
+  },
+  {
+   "id": "clima",
+   "nombre": "Clima"
+  },
+  {
+   "id": "otra",
+   "nombre": "Otra"
+  }
+ ],
+ "linea_de_tiempo": [
+  {
+   "fecha_hora": "2026-12-15 17:00",
+   "hora": "17:00",
+   "tipo": "cierre",
+   "titulo": "Cierre de jornada: pregunté a 5 capataces «¿Qué se hizo hoy?»",
+   "detalle": "Capataz de cielos, Capataz eléctrico, Capataz de pintura, Capataz sanitario, Capataz de tabiquería",
+   "por_que": "17:00, una hora antes del término: el capataz todavía está en la obra y recuerda lo que se hizo. Sin este dato no se sabe si mañana puede partir lo que depende de hoy.",
+   "personas": [
+    "Capataz de cielos",
+    "Capataz eléctrico",
+    "Capataz de pintura",
+    "Capataz sanitario",
+    "Capataz de tabiquería"
+   ],
+   "regla": "reloj",
+   "mensajes": [
+    "MSG-0001",
+    "MSG-0002",
+    "MSG-0003",
+    "MSG-0004",
+    "MSG-0005",
+    "MSG-0007",
+    "MSG-0009",
+    "MSG-0011",
+    "MSG-0013",
+    "MSG-0015",
+    "MSG-0017"
+   ],
+   "personas_id": [
+    "PER-CAP-CIE",
+    "PER-CAP-ELE",
+    "PER-CAP-PIN",
+    "PER-CAP-SAN",
+    "PER-CAP-TAB"
+   ]
+  }
+ ],
+ "receta": [
+  {
+   "partida_id": "ART",
+   "nombre": "Artefactos sanitarios",
+   "unidad": "un",
+   "rendimiento_dia": 6.0,
+   "materiales": [
+    {
+     "material_id": "MAT-ART",
+     "nombre": "Artefacto sanitario",
+     "por_unidad": 1.0,
+     "unidad": "un",
+     "plazo_entrega_dias": 3,
+     "critico": false
+    }
+   ],
+   "equipos": [],
+   "protocolos": []
+  },
+  {
+   "partida_id": "CER",
+   "nombre": "Cerámica de piso",
+   "unidad": "m2",
+   "rendimiento_dia": 18.0,
+   "materiales": [
+    {
+     "material_id": "MAT-ADH",
+     "nombre": "Adhesivo cerámico",
+     "por_unidad": 0.2,
+     "unidad": "saco",
+     "plazo_entrega_dias": 1,
+     "critico": false
+    },
+    {
+     "material_id": "MAT-CERAM",
+     "nombre": "Cerámica de piso 45 x 45",
+     "por_unidad": 1.08,
+     "unidad": "m2",
+     "plazo_entrega_dias": 3,
+     "critico": false
+    }
+   ],
+   "equipos": [],
+   "protocolos": []
+  },
+  {
+   "partida_id": "CIE",
+   "nombre": "Cielo falso de yeso cartón",
+   "unidad": "m2",
+   "rendimiento_dia": 30.0,
+   "materiales": [
+    {
+     "material_id": "MAT-PCIE",
+     "nombre": "Perfil para cielo",
+     "por_unidad": 1.1,
+     "unidad": "tira",
+     "plazo_entrega_dias": 2,
+     "critico": false
+    },
+    {
+     "material_id": "MAT-TORN",
+     "nombre": "Tornillos para yeso cartón",
+     "por_unidad": 0.03,
+     "unidad": "caja",
+     "plazo_entrega_dias": 1,
+     "critico": false
+    },
+    {
+     "material_id": "MAT-YC",
+     "nombre": "Plancha de yeso cartón",
+     "por_unidad": 0.38,
+     "unidad": "plancha",
+     "plazo_entrega_dias": 2,
+     "critico": false
+    }
+   ],
+   "equipos": [
+    "Andamio de interior"
+   ],
+   "protocolos": []
+  },
+  {
+   "partida_id": "INS-ELE",
+   "nombre": "Canalización eléctrica en tabique",
+   "unidad": "pto",
+   "rendimiento_dia": 20.0,
+   "materiales": [
+    {
+     "material_id": "MAT-CAJA",
+     "nombre": "Caja eléctrica",
+     "por_unidad": 1.0,
+     "unidad": "un",
+     "plazo_entrega_dias": 2,
+     "critico": false
+    },
+    {
+     "material_id": "MAT-COND",
+     "nombre": "Conduit eléctrico",
+     "por_unidad": 1.5,
+     "unidad": "tira",
+     "plazo_entrega_dias": 2,
+     "critico": false
+    }
+   ],
+   "equipos": [],
+   "protocolos": []
+  },
+  {
+   "partida_id": "INS-SAN",
+   "nombre": "Red sanitaria en tabique",
+   "unidad": "pto",
+   "rendimiento_dia": 8.0,
+   "materiales": [
+    {
+     "material_id": "MAT-FIT",
+     "nombre": "Fitting sanitario",
+     "por_unidad": 3.0,
+     "unidad": "un",
+     "plazo_entrega_dias": 2,
+     "critico": false
+    },
+    {
+     "material_id": "MAT-PVC",
+     "nombre": "Tubería sanitaria PVC",
+     "por_unidad": 1.2,
+     "unidad": "tira",
+     "plazo_entrega_dias": 2,
+     "critico": false
+    }
+   ],
+   "equipos": [],
+   "protocolos": []
+  },
+  {
+   "partida_id": "PIN-1",
+   "nombre": "Empaste de muros y primera mano de pintura",
+   "unidad": "m2",
+   "rendimiento_dia": 90.0,
+   "materiales": [
+    {
+     "material_id": "MAT-LATEX",
+     "nombre": "Látex (tineta de 4 galones)",
+     "por_unidad": 0.01,
+     "unidad": "tineta",
+     "plazo_entrega_dias": 1,
+     "critico": false
+    },
+    {
+     "material_id": "MAT-PASTA",
+     "nombre": "Pasta muro (saco de 25 kg)",
+     "por_unidad": 0.4,
+     "unidad": "saco",
+     "plazo_entrega_dias": 1,
+     "critico": true
+    }
+   ],
+   "equipos": [],
+   "protocolos": []
+  },
+  {
+   "partida_id": "PIN-2",
+   "nombre": "Pintura: segunda mano",
+   "unidad": "m2",
+   "rendimiento_dia": 110.0,
+   "materiales": [
+    {
+     "material_id": "MAT-LATEX",
+     "nombre": "Látex (tineta de 4 galones)",
+     "por_unidad": 0.01,
+     "unidad": "tineta",
+     "plazo_entrega_dias": 1,
+     "critico": false
+    }
+   ],
+   "equipos": [],
+   "protocolos": []
+  },
+  {
+   "partida_id": "PUE",
+   "nombre": "Puertas: marco y hoja",
+   "unidad": "un",
+   "rendimiento_dia": 6.0,
+   "materiales": [
+    {
+     "material_id": "MAT-PUE",
+     "nombre": "Puerta con marco",
+     "por_unidad": 1.0,
+     "unidad": "un",
+     "plazo_entrega_dias": 5,
+     "critico": false
+    }
+   ],
+   "equipos": [],
+   "protocolos": []
+  },
+  {
+   "partida_id": "TAB-EST",
+   "nombre": "Tabique: estructura metálica",
+   "unidad": "m2",
+   "rendimiento_dia": 40.0,
+   "materiales": [
+    {
+     "material_id": "MAT-MONT",
+     "nombre": "Montante y canal metálico",
+     "por_unidad": 0.9,
+     "unidad": "tira",
+     "plazo_entrega_dias": 2,
+     "critico": false
+    },
+    {
+     "material_id": "MAT-TORN",
+     "nombre": "Tornillos para yeso cartón",
+     "por_unidad": 0.02,
+     "unidad": "caja",
+     "plazo_entrega_dias": 1,
+     "critico": false
+    }
+   ],
+   "equipos": [],
+   "protocolos": []
+  },
+  {
+   "partida_id": "TAB-PLA",
+   "nombre": "Tabique: placa de yeso cartón",
+   "unidad": "m2",
+   "rendimiento_dia": 45.0,
+   "materiales": [
+    {
+     "material_id": "MAT-TORN",
+     "nombre": "Tornillos para yeso cartón",
+     "por_unidad": 0.03,
+     "unidad": "caja",
+     "plazo_entrega_dias": 1,
+     "critico": false
+    },
+    {
+     "material_id": "MAT-YC",
+     "nombre": "Plancha de yeso cartón",
+     "por_unidad": 0.38,
+     "unidad": "plancha",
+     "plazo_entrega_dias": 2,
+     "critico": false
+    }
+   ],
+   "equipos": [],
+   "protocolos": [
+    "instalaciones_en_tabique"
+   ]
+  },
+  {
+   "partida_id": "VEN",
+   "nombre": "Ventanas de aluminio",
+   "unidad": "un",
+   "rendimiento_dia": 5.0,
+   "materiales": [
+    {
+     "material_id": "MAT-VEN",
+     "nombre": "Ventana de aluminio",
+     "por_unidad": 1.0,
+     "unidad": "un",
+     "plazo_entrega_dias": 5,
+     "critico": false
+    }
+   ],
+   "equipos": [],
+   "protocolos": []
+  }
+ ],
+ "reglas_tiempo": {
+  "formula": "plazo = corte de las 19:30 del día hábil (inicio de la tarea − días de reacción); lo que nadie respondió se escala a las 19:00 de ese día",
+  "vence_hoy": "pregunta 18:00 · recordatorio 18:30 · escalamiento 19:00",
+  "vence_en_dias": "pregunta hoy 18:00 · recordatorio 08:00 del día hábil siguiente · escalamiento 19:00 del día hábil anterior al plazo",
+  "silencio": "de 20:00 a 07:00 no se escribe; lo pendiente sale a las 07:00",
+  "reaccion": [
+   {
+    "variable": "tarea_previa",
+    "dias": 1,
+    "texto": "la tarde anterior (se resuelve en el cierre de las 17:00)"
+   },
+   {
+    "variable": "material",
+    "dias": 1,
+    "texto": "la tarde anterior si está en bodega; si hay que comprar, el plazo de entrega del proveedor + 1"
+   },
+   {
+    "variable": "mano_obra",
+    "dias": 1,
+    "texto": "la tarde anterior"
+   },
+   {
+    "variable": "equipo",
+    "dias": 1,
+    "texto": "la tarde anterior si es propio; 2 días si es arrendado"
+   },
+   {
+    "variable": "subcontrato",
+    "dias": 1,
+    "texto": "la tarde anterior (confirma con un botón)"
+   },
+   {
+    "variable": "protocolo",
+    "dias": 1,
+    "texto": "la tarde anterior (oficina técnica aprueba antes de las 08:00)"
+   }
+  ]
+ },
+ "stock": [
+  {
+   "material_id": "MAT-ADH",
+   "nombre": "Adhesivo cerámico",
+   "unidad": "saco",
+   "usado": 18.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 18.0,
+   "conteo": 18.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 18.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 1,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-ART",
+   "nombre": "Artefacto sanitario",
+   "unidad": "un",
+   "usado": 10.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 10.0,
+   "conteo": 13.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 10.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 3,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-CAJA",
+   "nombre": "Caja eléctrica",
+   "unidad": "un",
+   "usado": 10.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 10.0,
+   "conteo": 26.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 10.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 2,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-CERAM",
+   "nombre": "Cerámica de piso 45 x 45",
+   "unidad": "m2",
+   "usado": 46.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 46.0,
+   "conteo": 46.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 46.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 3,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-COND",
+   "nombre": "Conduit eléctrico",
+   "unidad": "tira",
+   "usado": 10.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 10.0,
+   "conteo": 35.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 10.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 2,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-FIT",
+   "nombre": "Fitting sanitario",
+   "unidad": "un",
+   "usado": 39.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 39.0,
+   "conteo": 39.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 39.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 2,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-LATEX",
+   "nombre": "Látex (tineta de 4 galones)",
+   "unidad": "tineta",
+   "usado": 20.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 20.0,
+   "conteo": 22.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 20.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 1,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-MONT",
+   "nombre": "Montante y canal metálico",
+   "unidad": "tira",
+   "usado": 10.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 10.0,
+   "conteo": 10.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 10.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 2,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-PASTA",
+   "nombre": "Pasta muro (saco de 25 kg)",
+   "unidad": "saco",
+   "usado": 26.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 26.0,
+   "conteo": 49.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 26.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 1,
+   "critico": true,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-PCIE",
+   "nombre": "Perfil para cielo",
+   "unidad": "tira",
+   "usado": 99.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 99.0,
+   "conteo": 99.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 99.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 2,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-PUE",
+   "nombre": "Puerta con marco",
+   "unidad": "un",
+   "usado": 14.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 14.0,
+   "conteo": 14.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 14.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 5,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-PVC",
+   "nombre": "Tubería sanitaria PVC",
+   "unidad": "tira",
+   "usado": 22.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 22.0,
+   "conteo": 22.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 22.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 2,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-TORN",
+   "nombre": "Tornillos para yeso cartón",
+   "unidad": "caja",
+   "usado": 25.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 25.0,
+   "conteo": 23.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 25.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 1,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-VEN",
+   "nombre": "Ventana de aluminio",
+   "unidad": "un",
+   "usado": 18.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 18.0,
+   "conteo": 20.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 18.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 5,
+   "critico": false,
+   "sospechoso": null
+  },
+  {
+   "material_id": "MAT-YC",
+   "nombre": "Plancha de yeso cartón",
+   "unidad": "plancha",
+   "usado": 0.0,
+   "fuente": "erp",
+   "hora": "2026-12-09 17:30",
+   "erp": 0.0,
+   "conteo": 10.0,
+   "conteo_hora": "2026-12-11 17:00",
+   "por_regularizar": 0,
+   "dato": 0.0,
+   "consumo_cerrado": [],
+   "conteo_pedido": false,
+   "plazo_entrega_dias": 2,
+   "critico": false,
+   "sospechoso": null
+  }
+ ],
+ "reservas": {
+  "fecha": "2026-12-16",
+  "tareas": [],
+  "embudos": [],
+  "por_tarea": [],
+  "bolsa": {
+   "fecha": "2026-12-16",
+   "reservas": [
+    {
+     "id": "TR-01",
+     "descripcion": "la segunda mano del pasillo del piso 1",
+     "cuadrilla_id": "CUA-PIN",
+     "jornadas": 0.502,
+     "pasa": true,
+     "fallas": [],
+     "valores": {}
+    },
+    {
+     "id": "TR-02",
+     "descripcion": "la segunda mano del estar 102",
+     "cuadrilla_id": "CUA-PIN",
+     "jornadas": 0.393,
+     "pasa": false,
+     "fallas": [
+      "tamano"
+     ],
+     "valores": {
+      "tamano": "43,2 m2 ÷ 110 por día = 0,39 jornada"
+     }
+    },
+    {
+     "id": "TR-03",
+     "descripcion": "la segunda mano del dormitorio 102",
+     "cuadrilla_id": "CUA-PIN",
+     "jornadas": 0.284,
+     "pasa": false,
+     "fallas": [
+      "tamano"
+     ],
+     "valores": {
+      "tamano": "31,2 m2 ÷ 110 por día = 0,28 jornada"
+     }
+    },
+    {
+     "id": "TR-04",
+     "descripcion": "la segunda mano del baño 102",
+     "cuadrilla_id": "CUA-PIN",
+     "jornadas": 0.165,
+     "pasa": false,
+     "fallas": [
+      "tamano"
+     ],
+     "valores": {
+      "tamano": "18,2 m2 ÷ 110 por día = 0,17 jornada"
+     }
+    },
+    {
+     "id": "TR-05",
+     "descripcion": "el cielo del pasillo del piso 4",
+     "cuadrilla_id": "CUA-CIE",
+     "jornadas": 0.5,
+     "pasa": true,
+     "fallas": [],
+     "valores": {}
+    },
+    {
+     "id": "TR-06",
+     "descripcion": "el cielo del pasillo del piso 5",
+     "cuadrilla_id": "CUA-CIE",
+     "jornadas": 0.5,
+     "pasa": true,
+     "fallas": [],
+     "valores": {}
+    },
+    {
+     "id": "TR-07",
+     "descripcion": "la estructura del tabique del estar 501",
+     "cuadrilla_id": "CUA-TAB",
+     "jornadas": 0.54,
+     "pasa": false,
+     "fallas": [
+      "material"
+     ],
+     "valores": {
+      "material": "montante y canal metálico: pide 20 tiras y quedan 10 después de asignar el plan (no alcanza); tornillos para yeso cartón: pide 1 caja y quedan 13 después de asignar el plan"
+     }
+    },
+    {
+     "id": "TR-08",
+     "descripcion": "la estructura del tabique del dormitorio 501",
+     "cuadrilla_id": "CUA-TAB",
+     "jornadas": 0.39,
+     "pasa": false,
+     "fallas": [
+      "material",
+      "tamano"
+     ],
+     "valores": {
+      "material": "montante y canal metálico: pide 15 tiras y quedan 10 después de asignar el plan (no alcanza); tornillos para yeso cartón: pide 1 caja y quedan 13 después de asignar el plan",
+      "tamano": "15,6 m2 ÷ 40 por día = 0,39 jornada"
+     }
+    },
+    {
+     "id": "TR-09",
+     "descripcion": "la estructura del tabique del baño 501",
+     "cuadrilla_id": "CUA-TAB",
+     "jornadas": 0.227,
+     "pasa": false,
+     "fallas": [
+      "tamano"
+     ],
+     "valores": {
+      "tamano": "9,1 m2 ÷ 40 por día = 0,23 jornada"
+     }
+    },
+    {
+     "id": "TR-10",
+     "descripcion": "la estructura del tabique del estar 502",
+     "cuadrilla_id": "CUA-TAB",
+     "jornadas": 0.54,
+     "pasa": false,
+     "fallas": [
+      "material"
+     ],
+     "valores": {
+      "material": "montante y canal metálico: pide 20 tiras y quedan 10 después de asignar el plan (no alcanza); tornillos para yeso cartón: pide 1 caja y quedan 13 después de asignar el plan"
+     }
+    },
+    {
+     "id": "TR-11",
+     "descripcion": "la estructura del tabique del dormitorio 502",
+     "cuadrilla_id": "CUA-TAB",
+     "jornadas": 0.39,
+     "pasa": false,
+     "fallas": [
+      "material",
+      "tamano"
+     ],
+     "valores": {
+      "material": "montante y canal metálico: pide 15 tiras y quedan 10 después de asignar el plan (no alcanza); tornillos para yeso cartón: pide 1 caja y quedan 13 después de asignar el plan",
+      "tamano": "15,6 m2 ÷ 40 por día = 0,39 jornada"
+     }
+    },
+    {
+     "id": "TR-12",
+     "descripcion": "la estructura del tabique del baño 502",
+     "cuadrilla_id": "CUA-TAB",
+     "jornadas": 0.227,
+     "pasa": false,
+     "fallas": [
+      "tamano"
+     ],
+     "valores": {
+      "tamano": "9,1 m2 ÷ 40 por día = 0,23 jornada"
+     }
+    }
+   ],
+   "pasan": [
+    "TR-01",
+    "TR-05",
+    "TR-06"
+   ],
+   "total": 12
+  },
+  "propuestas": [],
+  "criterios": [
+   {
+    "criterio": "origen",
+    "nombre": "Del propio plan antes que de la bolsa"
+   },
+   {
+    "criterio": "destraba",
+    "nombre": "Más sucesoras desbloqueadas; a igualdad, menor holgura"
+   },
+   {
+    "criterio": "cercania",
+    "nombre": "Más cerca: menos pisos y luego el mismo departamento"
+   },
+   {
+    "criterio": "llenado",
+    "nombre": "Mejor llenado de la jornada: menor |1 − cantidad/rendimiento|"
+   },
+   {
+    "criterio": "codigo",
+    "nombre": "Código de la tarea, para que sea reproducible"
+   }
+  ],
+  "filtros": [
+   {
+    "filtro": "material",
+    "nombre": "Solidez · material"
+   },
+   {
+    "filtro": "cuadrilla",
+    "nombre": "Solidez · cuadrilla"
+   },
+   {
+    "filtro": "equipo",
+    "nombre": "Solidez · equipo"
+   },
+   {
+    "filtro": "subcontrato",
+    "nombre": "Solidez · subcontrato"
+   },
+   {
+    "filtro": "protocolo",
+    "nombre": "Solidez · protocolo"
+   },
+   {
+    "filtro": "recinto_libre",
+    "nombre": "Espacio · recinto libre"
+   },
+   {
+    "filtro": "tarea_previa",
+    "nombre": "Secuencia · predecesoras terminadas"
+   },
+   {
+    "filtro": "tamano",
+    "nombre": "Tamaño · al menos media jornada"
+   }
+  ],
+  "media_jornada": 0.5,
+  "ventana_dias": 14,
+  "horas_jornada": 8
+ },
+ "cambios_programa": {
+  "filas": [],
+  "propuestas": [],
+  "pendientes": [],
+  "aceptados": [],
+  "rechazados": [],
+  "vencidos": [],
+  "exportables": 0,
+  "quien_decide": {
+   "reserva": "Capataz de la cuadrilla; el jefe de terreno puede cambiarla",
+   "reprogramacion": "Jefe de terreno",
+   "otro": "Jefe de terreno"
+  },
+  "se_refleja_en": [
+   "Plan de mañana de Cancha Lista",
+   "Registro del Last Planner (PPC)",
+   "Paquete para el programa (CSV y XML de MS Project)",
+   "Bitácora de la tarea"
+  ],
+  "nunca": [
+   "Escribir en el ERP (compras, stock, pagos)",
+   "Escribir en el programa oficial (MS Project, Primavera)",
+   "Reasignar cuadrillas por su cuenta"
+  ]
+ },
+ "semana": {
+  "ppc": {
+   "desde": "2026-12-14",
+   "hasta": "2026-12-19",
+   "ahora": "2026-12-15 17:00",
+   "regla": "Compromisos del plan semanal cumplidos / compromisos del plan semanal. Una tarea del plan adelantada como reserva cuenta en el día en que se hizo; las reservas de la bolsa no entran al PPC y se informan aparte (trabajo de reserva y horas protegidas). Una tarea con diferencia en la imagen sin resolver no cuenta como cumplida.",
+   "semana": {
+    "comprometidas": 6,
+    "cumplidas": 4,
+    "ppc": 67,
+    "por_cerrar": 4,
+    "completa": false
+   },
+   "por_dia": [
+    {
+     "fecha": "2026-12-14",
+     "dia": "lun 14",
+     "comprometidas": 3,
+     "cumplidas": 3,
+     "no_cumplidas": 0,
+     "por_cerrar": 0,
+     "anticipadas": 0,
+     "ppc": 100,
+     "adelantadas": 0,
+     "reservas_bolsa": 0,
+     "reservas_bolsa_hechas": 0,
+     "reservas": 0
+    },
+    {
+     "fecha": "2026-12-15",
+     "dia": "mar 15",
+     "comprometidas": 7,
+     "cumplidas": 1,
+     "no_cumplidas": 2,
+     "por_cerrar": 4,
+     "anticipadas": 0,
+     "ppc": 33,
+     "adelantadas": 0,
+     "reservas_bolsa": 0,
+     "reservas_bolsa_hechas": 0,
+     "reservas": 0
+    },
+    {
+     "fecha": "2026-12-16",
+     "dia": "mié 16",
+     "comprometidas": 14,
+     "cumplidas": 0,
+     "no_cumplidas": 0,
+     "por_cerrar": 14,
+     "anticipadas": 0,
+     "ppc": null,
+     "adelantadas": 0,
+     "reservas_bolsa": 0,
+     "reservas_bolsa_hechas": 0,
+     "reservas": 0
+    },
+    {
+     "fecha": "2026-12-17",
+     "dia": "jue 17",
+     "comprometidas": 8,
+     "cumplidas": 0,
+     "no_cumplidas": 0,
+     "por_cerrar": 8,
+     "anticipadas": 0,
+     "ppc": null,
+     "adelantadas": 0,
+     "reservas_bolsa": 0,
+     "reservas_bolsa_hechas": 0,
+     "reservas": 0
+    },
+    {
+     "fecha": "2026-12-18",
+     "dia": "vie 18",
+     "comprometidas": 6,
+     "cumplidas": 0,
+     "no_cumplidas": 0,
+     "por_cerrar": 6,
+     "anticipadas": 0,
+     "ppc": null,
+     "adelantadas": 0,
+     "reservas_bolsa": 0,
+     "reservas_bolsa_hechas": 0,
+     "reservas": 0
+    },
+    {
+     "fecha": "2026-12-19",
+     "dia": "sáb 19",
+     "comprometidas": 4,
+     "cumplidas": 0,
+     "no_cumplidas": 0,
+     "por_cerrar": 4,
+     "anticipadas": 0,
+     "ppc": null,
+     "adelantadas": 0,
+     "reservas_bolsa": 0,
+     "reservas_bolsa_hechas": 0,
+     "reservas": 0
+    }
+   ],
+   "pareto": [
+    {
+     "causa": "otra",
+     "nombre": "Otra",
+     "n": 2,
+     "pct": 100,
+     "acumulado_pct": 100
+    }
+   ],
+   "no_cumplidas": [
+    {
+     "fecha": "2026-12-15",
+     "tarea_id": "T-008",
+     "causa": "otra",
+     "detalle": "Sin cierre de jornada: se le pregunta al capataz.",
+     "confirmada": false,
+     "origen_causa": "sin_cierre",
+     "origen_causa_texto": "Sin cierre del capataz: se le pregunta",
+     "origen": "plan_semanal",
+     "causa_raiz": "otra",
+     "cadena_raiz": []
+    },
+    {
+     "fecha": "2026-12-15",
+     "tarea_id": "T-010",
+     "causa": "otra",
+     "detalle": "Sin cierre de jornada: se le pregunta al capataz.",
+     "confirmada": false,
+     "origen_causa": "sin_cierre",
+     "origen_causa_texto": "Sin cierre del capataz: se le pregunta",
+     "origen": "plan_semanal",
+     "causa_raiz": "otra",
+     "cadena_raiz": []
+    }
+   ],
+   "pareto_raiz": [
+    {
+     "causa": "otra",
+     "nombre": "Otra",
+     "n": 2,
+     "pct": 100,
+     "acumulado_pct": 100
+    }
+   ],
+   "pareto_raiz_nota": "Cuando la causa inmediata es «tarea previa», se sigue la cadena de dependencias hasta la previa que tuvo un problema propio (su compromiso no cumplido o su restricción sin liberar) y se cuenta esa causa.",
+   "causas_por_origen": [
+    {
+     "origen": "sin_cierre",
+     "texto": "Sin cierre del capataz: se le pregunta",
+     "n": 2
+    }
+   ],
+   "causas_sin_confirmar": 2,
+   "trabajo_de_reserva": {
+    "nota": "Aparte del PPC: las tareas de la bolsa no son compromisos del plan semanal.",
+    "bolsa": {
+     "comprometidas": 0,
+     "cerradas": 0,
+     "por_cerrar": 0,
+     "ejecutadas": 0,
+     "tareas": []
+    },
+    "adelantadas": {
+     "n": 0,
+     "cumplidas": 0,
+     "tareas": [],
+     "nota": "Son del plan semanal: cuentan en el PPC el día en que se hicieron."
+    }
+   },
+   "si_se_contaran_las_reservas_de_la_bolsa": {
+    "cumplidas": 4,
+    "comprometidas": 6,
+    "ppc": 67
+   }
+  },
+  "regla": "Compromisos del plan semanal cumplidos / compromisos del plan semanal. Una tarea del plan adelantada como reserva cuenta en el día en que se hizo; las reservas de la bolsa no entran al PPC y se informan aparte (trabajo de reserva y horas protegidas). Una tarea con diferencia en la imagen sin resolver no cuenta como cumplida.",
+  "hh_protegidas": {
+   "reservas_aceptadas": 0,
+   "cubrieron_bloqueada": 0,
+   "sin_carga": [],
+   "hh": 0.0,
+   "detalle": [],
+   "regla": "Trabajadores × 8 h × min(1, jornadas cubiertas), con jornadas cubiertas = lo menor entre lo que deja de hacer la tarea bloqueada y lo que llena la reserva (ESPEC §17.6).",
+   "nota": "Una tarea del plan adelantada como reserva reordena la semana: las horas protegidas cuentan el día que se habría perdido; el hueco que la adelantada deja en su día original se llena con la bolsa de reservas en el corte de las 19:30 (ESPEC §17.7)."
+  },
+  "hh_destrabadas": {
+   "tareas": 0,
+   "hh": 0.0,
+   "detalle": [],
+   "regla": "Tareas que partieron gracias a una respuesta (liberadas por una respuesta antes de partir) × trabajadores × 8 h × min(1, jornadas) (ESPEC §16.4 y §17.6)."
+  },
+  "anteriores": [
+   {
+    "semana_inicio": "2026-11-23",
+    "comprometidas": 52,
+    "cumplidas": 30,
+    "ppc": 58,
+    "causas": {
+     "material": 8,
+     "tarea_previa": 6,
+     "subcontrato": 4,
+     "cuadrilla": 2,
+     "equipo": 1,
+     "protocolo": 1
+    },
+    "regla": "plan semanal (sin reservas de la bolsa)"
+   },
+   {
+    "semana_inicio": "2026-11-30",
+    "comprometidas": 48,
+    "cumplidas": 29,
+    "ppc": 60,
+    "causas": {
+     "material": 7,
+     "tarea_previa": 5,
+     "subcontrato": 3,
+     "protocolo": 2,
+     "clima": 1,
+     "otra": 1
+    },
+    "regla": "plan semanal (sin reservas de la bolsa)"
+   },
+   {
+    "semana_inicio": "2026-12-07",
+    "comprometidas": 45,
+    "cumplidas": 28,
+    "ppc": 62,
+    "causas": {
+     "material": 6,
+     "tarea_previa": 5,
+     "subcontrato": 3,
+     "equipo": 2,
+     "otra": 1
+    },
+    "regla": "plan semanal (sin reservas de la bolsa)"
+   }
+  ],
+  "causas": [
+   {
+    "causa": "tarea_previa",
+    "nombre": "Tarea previa"
+   },
+   {
+    "causa": "material",
+    "nombre": "Material"
+   },
+   {
+    "causa": "cuadrilla",
+    "nombre": "Cuadrilla"
+   },
+   {
+    "causa": "equipo",
+    "nombre": "Equipo"
+   },
+   {
+    "causa": "subcontrato",
+    "nombre": "Subcontrato"
+   },
+   {
+    "causa": "protocolo",
+    "nombre": "Protocolo"
+   },
+   {
+    "causa": "clima",
+    "nombre": "Clima"
+   },
+   {
+    "causa": "otra",
+    "nombre": "Otra"
+   }
+  ],
+  "origenes_de_causa": [
+   {
+    "origen": "cierre",
+    "texto": "La dio el capataz en su cierre de jornada"
+   },
+   {
+    "origen": "reporte",
+    "texto": "La escribió el capataz en su reporte"
+   },
+   {
+    "origen": "confirmada",
+    "texto": "La confirmó el capataz"
+   },
+   {
+    "origen": "restriccion",
+    "texto": "Deducida de la restricción registrada"
+   },
+   {
+    "origen": "imagen",
+    "texto": "Imagen del recinto y respuesta del capataz"
+   },
+   {
+    "origen": "sin_cierre",
+    "texto": "Sin cierre del capataz: se le pregunta"
+   }
+  ],
+  "trabajo_de_reserva": {
+   "nota": "Aparte del PPC: las tareas de la bolsa no son compromisos del plan semanal.",
+   "bolsa": {
+    "comprometidas": 0,
+    "cerradas": 0,
+    "por_cerrar": 0,
+    "ejecutadas": 0,
+    "tareas": []
+   },
+   "adelantadas": {
+    "n": 0,
+    "cumplidas": 0,
+    "tareas": [],
+    "nota": "Son del plan semanal: cuentan en el PPC el día en que se hicieron."
+   }
+  },
+  "compromisos": [
+   {
+    "fecha": "2026-12-14",
+    "tarea_id": "T-001",
+    "cuadrilla_id": "CUA-ELE",
+    "origen": "plan_semanal",
+    "estado": "cumplida",
+    "causa": null,
+    "detalle": "Cierre de jornada del lunes: terminada",
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-14",
+    "tarea_id": "T-002",
+    "cuadrilla_id": "CUA-ELE",
+    "origen": "plan_semanal",
+    "estado": "cumplida",
+    "causa": null,
+    "detalle": "Cierre de jornada del lunes: terminada",
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-14",
+    "tarea_id": "T-003",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "cumplida",
+    "causa": null,
+    "detalle": "Cierre de jornada del lunes: terminada",
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-15",
+    "tarea_id": "T-004",
+    "cuadrilla_id": "CUA-CIE",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-15",
+    "tarea_id": "T-005",
+    "cuadrilla_id": "CUA-ELE",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-15",
+    "tarea_id": "T-006",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-15",
+    "tarea_id": "T-007",
+    "cuadrilla_id": "CUA-SAN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-15",
+    "tarea_id": "T-008",
+    "cuadrilla_id": "CUA-TAB",
+    "origen": "plan_semanal",
+    "estado": "no_cumplida",
+    "causa": "otra",
+    "detalle": "Sin cierre de jornada: se le pregunta al capataz.",
+    "causa_confirmada": null,
+    "origen_causa": "sin_cierre",
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-15",
+    "tarea_id": "T-009",
+    "cuadrilla_id": "CUA-TAB",
+    "origen": "plan_semanal",
+    "estado": "cumplida",
+    "causa": null,
+    "detalle": "Cierre de jornada: terminada",
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-15",
+    "tarea_id": "T-010",
+    "cuadrilla_id": "CUA-TAB",
+    "origen": "plan_semanal",
+    "estado": "no_cumplida",
+    "causa": "otra",
+    "detalle": "Sin cierre de jornada: se le pregunta al capataz.",
+    "causa_confirmada": null,
+    "origen_causa": "sin_cierre",
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-011",
+    "cuadrilla_id": "CUA-CAR",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-012",
+    "cuadrilla_id": "CUA-CAR",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-013",
+    "cuadrilla_id": "CUA-CAR",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-014",
+    "cuadrilla_id": "CUA-CER",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-015",
+    "cuadrilla_id": "CUA-CIE",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-016",
+    "cuadrilla_id": "CUA-CIE",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-017",
+    "cuadrilla_id": "CUA-CIE",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-018",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-019",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-020",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-021",
+    "cuadrilla_id": "CUA-SAN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-022",
+    "cuadrilla_id": "CUA-SAN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-023",
+    "cuadrilla_id": "CUA-TAB",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-024",
+    "cuadrilla_id": "CUA-TAB",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-025",
+    "cuadrilla_id": "CUA-CAR",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-026",
+    "cuadrilla_id": "CUA-CAR",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-027",
+    "cuadrilla_id": "CUA-CAR",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-029",
+    "cuadrilla_id": "CUA-CIE",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-030",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-031",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-032",
+    "cuadrilla_id": "CUA-TAB",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-033",
+    "cuadrilla_id": "CUA-TAB",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-18",
+    "tarea_id": "T-028",
+    "cuadrilla_id": "CUA-CER",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-18",
+    "tarea_id": "T-034",
+    "cuadrilla_id": "CUA-CIE",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-18",
+    "tarea_id": "T-035",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-18",
+    "tarea_id": "T-036",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-18",
+    "tarea_id": "T-037",
+    "cuadrilla_id": "CUA-TAB",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-18",
+    "tarea_id": "T-038",
+    "cuadrilla_id": "CUA-TAB",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-19",
+    "tarea_id": "T-039",
+    "cuadrilla_id": "CUA-CAR",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-19",
+    "tarea_id": "T-040",
+    "cuadrilla_id": "CUA-CER",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-19",
+    "tarea_id": "T-041",
+    "cuadrilla_id": "CUA-CIE",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   },
+   {
+    "fecha": "2026-12-19",
+    "tarea_id": "T-042",
+    "cuadrilla_id": "CUA-PIN",
+    "origen": "plan_semanal",
+    "estado": "comprometida",
+    "causa": null,
+    "detalle": null,
+    "causa_confirmada": null,
+    "origen_causa": null,
+    "cambio_id": null,
+    "cuenta_en_ppc": true
+   }
+  ]
+ },
+ "fuentes": {
+  "frescura": [
+   {
+    "fuente": "programa",
+    "nombre": "Programa (MS Project, Primavera o Excel)",
+    "estado": "al_dia",
+    "ultima": "2026-12-12 13:05",
+    "edad": "hace 3 días",
+    "origen": "EMI-PLA-PRG-0001-R8_Programa_maestro_actualizacion_08_diciembre.xml (MS Project, MSPDI; 42 tareas del plan semanal)",
+    "nivel": 1,
+    "filas": 42,
+    "en_cuarentena": 0,
+    "motivo_cuarentena": null,
+    "cuando_se_lee": "Carga semanal, después de la reunión semanal (obra simulada: sábado 12, 13:05), y cada vez que planificación sube una versión. En la semana: los cambios que acepta el jefe de terreno.",
+    "si_no_llega": "Si tiene más de 8 días, sigue con la versión vigente y se la pide a oficina técnica en su mensaje de las 18:00.",
+    "regla": "carga semanal: al día si tiene 8 días o menos (vence el domingo 20)",
+    "frecuencia": "semanal",
+    "vence": "2026-12-20 13:05"
+   },
+   {
+    "fuente": "receta",
+    "nombre": "Receta (APU del presupuesto)",
+    "estado": "al_dia",
+    "ultima": "2026-11-30 09:00",
+    "edad": "hace 15 días",
+    "origen": "EMI-COS-APU-0001_Analisis_de_precios_unitarios.xlsx (APU del contrato)",
+    "nivel": 1,
+    "filas": 21,
+    "en_cuarentena": 0,
+    "motivo_cuarentena": null,
+    "cuando_se_lee": "Una vez al partir, y cuando cambia el presupuesto.",
+    "si_no_llega": "Sin receta no hay chequeo de material: se pide a oficina técnica.",
+    "regla": "basta una carga vigente"
+   },
+   {
+    "fuente": "stock",
+    "nombre": "Stock de bodega",
+    "estado": "al_dia",
+    "ultima": "2026-12-09 17:30",
+    "edad": "hace 5 días",
+    "origen": "EXIST_EMI_2026-12-09.csv (existencias del ERP · carga semanal; el martes 8 fue feriado)",
+    "nivel": 1,
+    "filas": 15,
+    "en_cuarentena": 0,
+    "motivo_cuarentena": null,
+    "cuando_se_lee": "Carga semanal del kárdex (obra simulada: martes 17:30). En la semana: llegadas y conteos por WhatsApp. Si la obra exporta a diario o tiene API, se aprovecha, pero no es requisito.",
+    "si_no_llega": "Si la carga tiene más de 8 días, se la pide al bodeguero en su mensaje de las 18:00. Mientras, sigue con la última carga más las llegadas y conteos por WhatsApp.",
+    "regla": "carga semanal: al día si tiene 8 días o menos (vence el jueves 17)",
+    "frecuencia": "semanal",
+    "vence": "2026-12-17 17:30"
+   },
+   {
+    "fuente": "ordenes_compra",
+    "nombre": "Órdenes de compra",
+    "estado": "al_dia",
+    "ultima": "2026-12-09 17:30",
+    "edad": "hace 5 días",
+    "origen": "ordenes_pendientes_de_entrega.json (ERP, órdenes abiertas · carga semanal)",
+    "nivel": 1,
+    "filas": 2,
+    "en_cuarentena": 0,
+    "motivo_cuarentena": null,
+    "cuando_se_lee": "Carga semanal, junto con el kárdex. En la semana: el bodeguero confirma lo que llegó.",
+    "si_no_llega": "Si la carga tiene más de 8 días, se la pide al bodeguero en su mensaje de las 18:00.",
+    "regla": "carga semanal: al día si tiene 8 días o menos (vence el jueves 17)",
+    "frecuencia": "semanal",
+    "vence": "2026-12-17 17:30"
+   },
+   {
+    "fuente": "protocolos",
+    "nombre": "Protocolos de calidad",
+    "estado": "al_dia",
+    "ultima": "2026-12-14 17:30",
+    "edad": "hace 23 h",
+    "origen": "Registro_de_protocolos_2026.xlsx (planilla semanal de calidad)",
+    "nivel": 1,
+    "filas": 24,
+    "en_cuarentena": 0,
+    "motivo_cuarentena": null,
+    "cuando_se_lee": "Planilla semanal de calidad (obra simulada: lunes 17:30). En la semana: la oficina técnica confirma o libera al responder la revisión de las 18:00.",
+    "si_no_llega": "Si la planilla tiene más de 8 días, se la pide a oficina técnica en su mensaje de las 18:00.",
+    "regla": "carga semanal: al día si tiene 8 días o menos (vence el martes 22)",
+    "frecuencia": "semanal",
+    "vence": "2026-12-22 17:30"
+   },
+   {
+    "fuente": "avance",
+    "nombre": "Avance (cierre de jornada)",
+    "estado": "al_dia",
+    "ultima": "2026-12-15 17:00",
+    "edad": "hace 0 min",
+    "origen": "WhatsApp · cierre de jornada",
+    "nivel": 0,
+    "filas": 3,
+    "en_cuarentena": 0,
+    "motivo_cuarentena": null,
+    "cuando_se_lee": "Cierre de jornada, de 17:00 a 17:45.",
+    "si_no_llega": "La tarea previa queda «por confirmar» y se le pregunta al capataz en la revisión.",
+    "regla": "cierre de jornada del día (17:00 a 17:45)"
+   },
+   {
+    "fuente": "cuadrillas",
+    "nombre": "Cuadrillas (asistencia)",
+    "estado": "al_dia",
+    "ultima": "2026-12-14 17:45",
+    "edad": "hace 23 h",
+    "origen": "WhatsApp · cierre de jornada",
+    "nivel": 0,
+    "filas": 18,
+    "en_cuarentena": 0,
+    "motivo_cuarentena": null,
+    "cuando_se_lee": "Confirmación del capataz en el cierre, y otra vez a las 07:00.",
+    "si_no_llega": "Pregunta al capataz.",
+    "regla": "6 de 6 con dato para mañana",
+    "manana": "2026-12-16",
+    "con_dato": 6,
+    "pedidas": 6,
+    "faltan": []
+   },
+   {
+    "fuente": "subcontratos",
+    "nombre": "Subcontratos (confirmación)",
+    "estado": "al_dia",
+    "ultima": "2026-12-14 18:40",
+    "edad": "hace 22 h",
+    "origen": "WhatsApp · revisión de la tarde",
+    "nivel": 0,
+    "filas": 15,
+    "en_cuarentena": 0,
+    "motivo_cuarentena": null,
+    "cuando_se_lee": "Se pregunta en la revisión de las 18:00.",
+    "si_no_llega": "Escala al jefe de terreno.",
+    "regla": "4 de 5 con dato para mañana (se pregunta a las 18:00)",
+    "manana": "2026-12-16",
+    "con_dato": 4,
+    "pedidas": 5,
+    "faltan": [
+     "EMP-CAR"
+    ]
+   }
+  ],
+  "preguntas_1730": [],
+  "homologacion": {
+   "filas": [
+    {
+     "id": "HOM-001",
+     "tipo": "material",
+     "codigo_apu": "MAT-MONT",
+     "codigo_erp": "40-101",
+     "nombre_bodega": "MONTANTE Y CANAL GALV 60X38X0,5MM 3M",
+     "unidad_origen": "tira",
+     "unidad_destino": "tira",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "modelo",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-002",
+     "tipo": "material",
+     "codigo_apu": "MAT-TORN",
+     "codigo_erp": "40-102",
+     "nombre_bodega": "TORNILLO PUNTA FINA YESO CARTON 6X1 CAJA 1000",
+     "unidad_origen": "caja",
+     "unidad_destino": "caja",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-003",
+     "tipo": "material",
+     "codigo_apu": "MAT-YC",
+     "codigo_erp": "40-103",
+     "nombre_bodega": "PLANCHA YESO CARTON ST 15MM 1,2X2,4",
+     "unidad_origen": "plancha",
+     "unidad_destino": "plancha",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "modelo",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-004",
+     "tipo": "material",
+     "codigo_apu": "MAT-PCIE",
+     "codigo_erp": "40-104",
+     "nombre_bodega": "PERFIL OMEGA PARA CIELO GALV 3M",
+     "unidad_origen": "tira",
+     "unidad_destino": "tira",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "modelo",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-005",
+     "tipo": "material",
+     "codigo_apu": "MAT-PASTA",
+     "codigo_erp": "40-105",
+     "nombre_bodega": "PASTA MURO INTERIOR SACO 25KG",
+     "unidad_origen": "saco",
+     "unidad_destino": "saco",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "modelo",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-006",
+     "tipo": "material",
+     "codigo_apu": "MAT-LATEX",
+     "codigo_erp": "40-106",
+     "nombre_bodega": "LATEX VINILICO BLANCO TINETA 4GL",
+     "unidad_origen": "tineta",
+     "unidad_destino": "tineta",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "modelo",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-007",
+     "tipo": "material",
+     "codigo_apu": "MAT-CERAM",
+     "codigo_erp": "40-107",
+     "nombre_bodega": "CERAMICA PISO 45X45 GRIS CLARO",
+     "unidad_origen": "m2",
+     "unidad_destino": "m2",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-008",
+     "tipo": "material",
+     "codigo_apu": "MAT-ADH",
+     "codigo_erp": "40-108",
+     "nombre_bodega": "ADHESIVO CERAMICO SACO 25KG",
+     "unidad_origen": "saco",
+     "unidad_destino": "saco",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-009",
+     "tipo": "material",
+     "codigo_apu": "MAT-PUE",
+     "codigo_erp": "40-109",
+     "nombre_bodega": "PUERTA MDF 70CM CON MARCO",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-010",
+     "tipo": "material",
+     "codigo_apu": "MAT-VEN",
+     "codigo_erp": "40-110",
+     "nombre_bodega": "VENTANA ALUMINIO CORREDERA 120X100",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-011",
+     "tipo": "material",
+     "codigo_apu": "MAT-ART",
+     "codigo_erp": "40-111",
+     "nombre_bodega": "ARTEFACTO SANITARIO WC Y LAVAMANOS",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "modelo",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-012",
+     "tipo": "material",
+     "codigo_apu": "MAT-COND",
+     "codigo_erp": "40-112",
+     "nombre_bodega": "CONDUIT PVC 20MM TIRA 3M",
+     "unidad_origen": "tira",
+     "unidad_destino": "tira",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "modelo",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-013",
+     "tipo": "material",
+     "codigo_apu": "MAT-CAJA",
+     "codigo_erp": "40-113",
+     "nombre_bodega": "CAJA DERIVACION ELECTRICA PVC",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-014",
+     "tipo": "material",
+     "codigo_apu": "MAT-PVC",
+     "codigo_erp": "40-114",
+     "nombre_bodega": "TUBERIA PVC SANITARIA 110MM TIRA 6M",
+     "unidad_origen": "tira",
+     "unidad_destino": "tira",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "modelo",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-015",
+     "tipo": "material",
+     "codigo_apu": "MAT-FIT",
+     "codigo_erp": "40-115",
+     "nombre_bodega": "FITTING PVC SANITARIO SURTIDO",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-029",
+     "tipo": "material",
+     "codigo_apu": "MAT-MONT",
+     "codigo_erp": "INS-2101",
+     "nombre_bodega": "Perfil montante 60 x 38 x 0,5 mm y canal 61 x 20 x 0,5 mm, galvanizado",
+     "unidad_origen": "ml",
+     "unidad_destino": "tira",
+     "factor": 3.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-030",
+     "tipo": "material",
+     "codigo_apu": "MAT-TORN",
+     "codigo_erp": "INS-2301",
+     "nombre_bodega": "Tornillo punta fina 6 x 1\" para placa",
+     "unidad_origen": "un",
+     "unidad_destino": "caja",
+     "factor": 1000.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-031",
+     "tipo": "material",
+     "codigo_apu": "MAT-YC",
+     "codigo_erp": "INS-2201",
+     "nombre_bodega": "Placa de yeso-cartón ST 15 mm, 1,20 x 2,40 m",
+     "unidad_origen": "m2",
+     "unidad_destino": "plancha",
+     "factor": 2.88,
+     "similitud": 0.86,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-032",
+     "tipo": "material",
+     "codigo_apu": "MAT-PCIE",
+     "codigo_erp": "INS-2102",
+     "nombre_bodega": "Perfil omega para cielo 35 x 0,5 mm, galvanizado",
+     "unidad_origen": "ml",
+     "unidad_destino": "tira",
+     "factor": 3.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-033",
+     "tipo": "material",
+     "codigo_apu": "MAT-PASTA",
+     "codigo_erp": "INS-2401",
+     "nombre_bodega": "Pasta muro interior, saco 25 kg",
+     "unidad_origen": "saco",
+     "unidad_destino": "saco",
+     "factor": 1.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-034",
+     "tipo": "material",
+     "codigo_apu": "MAT-LATEX",
+     "codigo_erp": "INS-2402",
+     "nombre_bodega": "Látex vinílico interior, color blanco invierno",
+     "unidad_origen": "gl",
+     "unidad_destino": "tineta",
+     "factor": 4.0,
+     "similitud": 0.74,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-035",
+     "tipo": "material",
+     "codigo_apu": "MAT-CERAM",
+     "codigo_erp": "INS-2501",
+     "nombre_bodega": "Cerámica esmaltada de piso 45 x 45 cm, calidad primera",
+     "unidad_origen": "m2",
+     "unidad_destino": "m2",
+     "factor": 1.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-036",
+     "tipo": "material",
+     "codigo_apu": "MAT-ADH",
+     "codigo_erp": "INS-2502",
+     "nombre_bodega": "Adhesivo cementicio para cerámica",
+     "unidad_origen": "kg",
+     "unidad_destino": "saco",
+     "factor": 25.0,
+     "similitud": 0.81,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-037",
+     "tipo": "material",
+     "codigo_apu": "MAT-PUE",
+     "codigo_erp": "INS-2601",
+     "nombre_bodega": "Puerta MDF 70 x 200 cm con marco y tres bisagras",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-038",
+     "tipo": "material",
+     "codigo_apu": "MAT-VEN",
+     "codigo_erp": "INS-2602",
+     "nombre_bodega": "Ventana de aluminio corredera con vidrio simple",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-039",
+     "tipo": "material",
+     "codigo_apu": "MAT-ART",
+     "codigo_erp": "INS-2701",
+     "nombre_bodega": "Artefacto sanitario con fijaciones y sellos",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-040",
+     "tipo": "material",
+     "codigo_apu": "MAT-COND",
+     "codigo_erp": "INS-2801",
+     "nombre_bodega": "Tubo conduit PVC 20 mm",
+     "unidad_origen": "ml",
+     "unidad_destino": "tira",
+     "factor": 3.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-041",
+     "tipo": "material",
+     "codigo_apu": "MAT-CAJA",
+     "codigo_erp": "INS-2802",
+     "nombre_bodega": "Caja de embutir para interruptor o enchufe",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-042",
+     "tipo": "material",
+     "codigo_apu": "MAT-PVC",
+     "codigo_erp": "INS-2702",
+     "nombre_bodega": "Tubería PVC sanitario",
+     "unidad_origen": "ml",
+     "unidad_destino": "tira",
+     "factor": 6.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-043",
+     "tipo": "material",
+     "codigo_apu": "MAT-FIT",
+     "codigo_erp": "INS-2703",
+     "nombre_bodega": "Fitting PVC sanitario",
+     "unidad_origen": "un",
+     "unidad_destino": "un",
+     "factor": 1.0,
+     "similitud": 0.9,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-016",
+     "tipo": "tarea",
+     "codigo_apu": "TAB-EST",
+     "codigo_erp": "EDT 3.1.1",
+     "nombre_bodega": "Tabiquería: estructura metálica",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-017",
+     "tipo": "tarea",
+     "codigo_apu": "INS-ELE",
+     "codigo_erp": "EDT 3.2.1",
+     "nombre_bodega": "Instalación eléctrica: canalización en tabiques",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-018",
+     "tipo": "tarea",
+     "codigo_apu": "INS-SAN",
+     "codigo_erp": "EDT 3.2.2",
+     "nombre_bodega": "Instalación sanitaria: red en tabiques",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-019",
+     "tipo": "tarea",
+     "codigo_apu": "TAB-PLA",
+     "codigo_erp": "EDT 3.1.2",
+     "nombre_bodega": "Tabiquería: forro de yeso cartón",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-020",
+     "tipo": "tarea",
+     "codigo_apu": "CIE",
+     "codigo_erp": "EDT 3.3.1",
+     "nombre_bodega": "Cielos falsos de yeso cartón",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-021",
+     "tipo": "tarea",
+     "codigo_apu": "PIN-1",
+     "codigo_erp": "EDT 3.4.1",
+     "nombre_bodega": "Pintura: empaste y primera mano",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-022",
+     "tipo": "tarea",
+     "codigo_apu": "CER",
+     "codigo_erp": "EDT 3.5.1",
+     "nombre_bodega": "Revestimiento de piso cerámico",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-023",
+     "tipo": "tarea",
+     "codigo_apu": "PUE",
+     "codigo_erp": "EDT 3.6.1",
+     "nombre_bodega": "Carpintería: puertas",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-024",
+     "tipo": "tarea",
+     "codigo_apu": "VEN",
+     "codigo_erp": "EDT 3.6.2",
+     "nombre_bodega": "Carpintería: ventanas de aluminio",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-025",
+     "tipo": "tarea",
+     "codigo_apu": "ART",
+     "codigo_erp": "EDT 3.7.1",
+     "nombre_bodega": "Artefactos sanitarios",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-026",
+     "tipo": "tarea",
+     "codigo_apu": "PIN-2",
+     "codigo_erp": "EDT 3.4.2",
+     "nombre_bodega": "Pintura: segunda mano",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-11-30 09:10",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-01 10:00",
+     "preguntado_en": "2026-11-30 18:00",
+     "estado": "confirmada"
+    },
+    {
+     "id": "HOM-027",
+     "tipo": "tarea",
+     "codigo_apu": null,
+     "codigo_erp": "EDT 3.4.3",
+     "nombre_bodega": "Retape y empaste de cielos",
+     "unidad_origen": null,
+     "unidad_destino": null,
+     "factor": 1.0,
+     "similitud": null,
+     "propuesto_por": "regla",
+     "propuesto_en": "2026-12-11 17:05",
+     "confirmado_por": "Oficina técnica",
+     "confirmado_en": "2026-12-11 18:20",
+     "preguntado_en": "2026-12-11 18:00",
+     "estado": "rechazada"
+    }
+   ],
+   "confirmadas": 41,
+   "propuestas": 0,
+   "rechazadas": 1
+  },
+  "stock_sospechoso": {
+   "desde": "2026-12-14",
+   "hasta": "2026-12-15",
+   "dias": [
+    "2026-12-14"
+   ],
+   "umbral_pct": 15,
+   "materiales": [
+    {
+     "fecha": "2026-12-14",
+     "material_id": "MAT-CAJA",
+     "nombre": "Caja eléctrica",
+     "unidad": "un",
+     "teorico": 13.0,
+     "salidas": 13.0,
+     "diferencia_pct": 0,
+     "alerta": false,
+     "tareas": [
+      [
+       "T-001",
+       5.0
+      ],
+      [
+       "T-002",
+       8.0
+      ]
+     ]
+    },
+    {
+     "fecha": "2026-12-14",
+     "material_id": "MAT-COND",
+     "nombre": "Conduit eléctrico",
+     "unidad": "tira",
+     "teorico": 19.5,
+     "salidas": 20.0,
+     "diferencia_pct": 3,
+     "alerta": false,
+     "tareas": [
+      [
+       "T-001",
+       7.5
+      ],
+      [
+       "T-002",
+       12.0
+      ]
+     ]
+    },
+    {
+     "fecha": "2026-12-14",
+     "material_id": "MAT-LATEX",
+     "nombre": "Látex (tineta de 4 galones)",
+     "unidad": "tineta",
+     "teorico": 0.6,
+     "salidas": 1.0,
+     "diferencia_pct": 81,
+     "alerta": false,
+     "tareas": [
+      [
+       "T-003",
+       0.55
+      ]
+     ]
+    },
+    {
+     "fecha": "2026-12-14",
+     "material_id": "MAT-PASTA",
+     "nombre": "Pasta muro (saco de 25 kg)",
+     "unidad": "saco",
+     "teorico": 22.1,
+     "salidas": 23.0,
+     "diferencia_pct": 4,
+     "alerta": false,
+     "tareas": [
+      [
+       "T-003",
+       22.08
+      ]
+     ]
+    }
+   ],
+   "alertas": [],
+   "destinatarios": []
+  },
+  "escalera": [
+   {
+    "nivel": 0,
+    "fuentes": "Solo WhatsApp",
+    "etapa": "—"
+   },
+   {
+    "nivel": 1,
+    "fuentes": "Archivos manuales",
+    "etapa": "Piloto, semana 1"
+   },
+   {
+    "nivel": 2,
+    "fuentes": "Exportaciones automáticas a correo o carpeta",
+    "etapa": "Desde la semana 2"
+   },
+   {
+    "nivel": 3,
+    "fuentes": "API de solo lectura",
+    "etapa": "Escala"
+   }
+  ]
+ },
+ "escenarios_rapidos": [
+  {
+   "id": "bodega_no",
+   "titulo": "Bodega responde «No hay nada pedido»",
+   "persona": "PER-BOD"
+  },
+  {
+   "id": "bodega_no_sabe",
+   "titulo": "Bodega responde «No sé» (escala al tiro, sin decir que no hay)",
+   "persona": "PER-BOD"
+  },
+  {
+   "id": "llega_a_las_10",
+   "titulo": "Bodega responde «Llega mañana a las 10» (pregunta solo cuántos)",
+   "persona": "PER-BOD"
+  },
+  {
+   "id": "salida_sin_registrar",
+   "titulo": "A bodega le falta un vale de salida (después de las 17:00)",
+   "persona": "PER-BOD"
+  },
+  {
+   "id": "conteo_no",
+   "titulo": "Bodega cuenta menos de lo que dice el ERP («No, hay 20»)",
+   "persona": "PER-BOD"
+  },
+  {
+   "id": "llegada",
+   "titulo": "Bodega avisa «Llegaron 40 sacos de pasta muro» (ERP sin regularizar)",
+   "persona": "PER-BOD"
+  },
+  {
+   "id": "stock_repone",
+   "titulo": "Bodega repone pasta muro en el ERP (60 sacos)",
+   "persona": "PER-BOD"
+  },
+  {
+   "id": "oc_atrasada",
+   "titulo": "El proveedor atrasa la orden de yeso cartón dos días",
+   "persona": "PER-BOD"
+  },
+  {
+   "id": "falta_cuadrilla",
+   "titulo": "La cuadrilla de cielos de mañana llega con 1 persona menos",
+   "persona": "PER-CAP-CIE"
+  },
+  {
+   "id": "subcontrato_si",
+   "titulo": "El subcontrato de carpintería confirma «Sí, vamos»",
+   "persona": "PER-SUB-CAR"
+  },
+  {
+   "id": "subcontrato_no",
+   "titulo": "El subcontrato de carpintería dice «No vamos»",
+   "persona": "PER-SUB-CAR"
+  },
+  {
+   "id": "protocolo_ok",
+   "titulo": "Oficina técnica aprueba el protocolo del dormitorio 401",
+   "persona": "PER-OT"
+  },
+  {
+   "id": "cierre_todo",
+   "titulo": "Un capataz cierra la jornada: «todo listo»",
+   "persona": "PER-CAP-ELE"
+  }
+ ]
 }

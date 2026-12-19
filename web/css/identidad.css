@@ -1,0 +1,106 @@
+/* Cancha Lista · capa de identidad (SISTEMA_VISUAL.md §5). Va después de app.css o sim.css y solo usa tokens
+   (var(--…)): no cambia la estructura ni el comportamiento, solo cómo se ve. Lo propio de la dirección está en
+   tokens.css. Reglas: sin cajas ni sombras, sin pills de color, sin rótulos en mayúscula espaciada,
+   cifras grandes en números de caja alta, estado = color apagado + signo + texto. */
+
+/* ---------- tipografía */
+body { font-feature-settings: "lnum" 1; }
+h1, h2, h3, h4, .barra h1 { font-family: var(--font-display); font-stretch: var(--titulo-ancho, 100%); font-weight: var(--titulo-peso, 650); letter-spacing: var(--titulo-tracking, -.01em); }
+.barra h1 { font-size: 2rem; line-height: 1.05; }
+.barra h1 .ico { display: none; }
+.barra .bajada { font-size: .95rem; margin-top: .3rem; }
+.eyebrow, .tabla th, .datos-t span, .decide b, .frase small, .msg-capataz .quien, .extras-lista .extras-t, .saltos > .rot {
+  text-transform: none; letter-spacing: 0; }
+
+/* ---------- lateral */
+.lateral { background: var(--lateral-bg); color: var(--lateral-ink); border-right: 1px solid var(--lateral-line); }
+.marca .nombre { color: var(--lateral-ink); font-family: var(--font-display); font-stretch: var(--titulo-ancho, 100%); font-size: 1.25rem; }
+.marca .lema { color: var(--lateral-muted); }
+.marca .logo { border-radius: 0; }
+.obra { background: transparent; border: 0; border-bottom: 1px solid var(--lateral-line); border-radius: 0; margin: 0 1.1rem .4rem; padding: .5rem 0 .9rem; color: var(--lateral-muted); }
+.obra b { color: var(--lateral-ink); }
+.nav { padding: .25rem 0 1rem; }
+.nav .grupo { color: var(--lateral-muted); text-transform: none; letter-spacing: 0; font-weight: 600; font-size: max(var(--fs-min), calc(.92rem * var(--fs-k))); padding: 1rem 1.1rem .35rem; }
+.nav a { color: var(--lateral-ink); border-radius: 0; padding: .55rem 1.1rem; font-family: var(--nav-font, var(--font)); font-style: var(--nav-estilo, normal); font-weight: var(--nav-peso, 560); font-size: 1rem; }
+.nav a .ico { display: none; }
+.nav a:hover { background: var(--lateral-hover); color: var(--lateral-ink); }
+.nav a.on { background: var(--lateral-on-bg); color: var(--lateral-on-ink, var(--lateral-ink)); box-shadow: inset 4px 0 0 var(--lateral-on-bar); }
+/* contadores: el número solo, en gris; sin pills de color */
+.nav a .n, .nav a .n.agente, .nav a .n.bad, .nav a .n.warn { background: transparent; color: var(--lateral-muted); font-style: normal; font-weight: 600; padding: 0; font-variant-numeric: lining-nums tabular-nums;
+  font-size: max(var(--fs-min), calc(.84rem * var(--fs-k))); }
+.nav a .estrella { display: inline-block; background: transparent; border: 0; padding: 0; color: var(--lateral-muted); font-style: normal; font-weight: 600; letter-spacing: 0;
+  text-transform: lowercase; font-size: max(var(--fs-min), calc(.84rem * var(--fs-k))); }
+.nav a .estrella::first-letter { text-transform: uppercase; }
+.nav a .estrella::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; background: var(--ok-dot); vertical-align: .08em; }
+.pie { border-top: 1px solid var(--lateral-line); color: var(--lateral-muted); }
+.lateral .muted, .lateral .faint { color: var(--lateral-muted); }
+.pie .regla b { color: var(--lateral-ink); }
+.lateral .btn { background: transparent; color: var(--lateral-ink); border-color: var(--lateral-line); box-shadow: none; }
+.lateral .btn:hover { background: var(--lateral-hover); }
+
+/* ---------- cabecera: sin cajas ni desenfoque; la hora grande */
+.barra { background: var(--bg); backdrop-filter: none; border-bottom: 0; padding: 1.1rem 1.5rem .6rem; }
+.reloj { border: 0; background: transparent; box-shadow: none; padding: 0; }
+.reloj .hora { font-size: 2.6rem; font-stretch: var(--cifra-ancho, 100%); font-weight: var(--cifra-peso, 700); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+.reloj > .ico { display: none; }
+/* «Agente activo»: texto con un cuadrado de 10 px, sin caja ni latido */
+.estado-agente, .sim-barra .estado-agente { background: transparent; border: 0; padding: 0; height: auto; color: var(--ink); }
+.estado-agente .pulso, .sim-barra .estado-agente .pulso { width: 10px; height: 10px; border-radius: var(--punto-radio, 0); animation: none; }
+.estado-agente.silencio, .sim-barra .estado-agente.silencio { background: transparent; color: var(--muted); }
+
+/* ---------- cifras: celdas planas bajo una regla fuerte */
+.cifras { gap: 0; border-top: var(--regla-fuerte); border-bottom: 1px solid var(--line); }
+.cifra { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: .9rem 1.1rem 1rem; }
+.cifra + .cifra { border-left: 1px solid var(--line); }
+.cifra .marca-color { display: none; }
+.cifra .k .ico { display: none; }
+.cifra .v { font-size: 2.6rem; font-stretch: var(--cifra-ancho, 100%); font-weight: var(--cifra-peso, 700); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---------- etiquetas: texto con filete, sin relleno de color */
+.tag, .tag.agente, .tag.reloj, .tag.evento, .tag.silencio { background: transparent; color: var(--ink-2); border-color: var(--line); }
+.tag.plazo { background: transparent; }
+
+/* ---------- tarjetas y secciones */
+.card { box-shadow: var(--shadow-1); }
+.card-h h3 { font-size: 1.1rem; }
+.frase { border-radius: var(--radius); }
+
+/* ---------- tablero de Mañana */
+.columna { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.columna-h { border-bottom: var(--regla-fuerte); padding: .2rem 0 .55rem; margin-bottom: .75rem; font-family: var(--font-display); font-stretch: var(--titulo-ancho, 100%); font-size: 1.1rem; }
+.columna-h .bola { border-radius: var(--punto-radio, 50%); }
+.columna-h .n { background: transparent; border: 0; color: var(--ink); font-size: 1.05rem; font-variant-numeric: lining-nums tabular-nums; }
+.tarjeta { border-radius: var(--radius); box-shadow: var(--shadow-1); }
+.tarjeta:hover { transform: none; box-shadow: var(--shadow-2); }
+.tarjeta h4 { font-size: 1.08rem; }
+.columna.bloqueada .tarjeta { box-shadow: inset 4px 0 0 var(--bad-dot), var(--shadow-1); }
+.columna.en_riesgo .tarjeta { box-shadow: inset 4px 0 0 var(--warn-dot), var(--shadow-1); }
+
+/* ---------- fichas de los seis chequeos: signo y texto, sin caja */
+.ficha { background: transparent !important; border-color: transparent !important; padding: 0 .55rem 0 0; height: 1.45rem; font-size: max(var(--fs-min), calc(.84rem * var(--fs-k))); }
+.ficha.na { color: var(--faint); }
+
+/* ---------- tablas */
+.tabla th { background: transparent; border-bottom: var(--regla-fuerte); }
+
+/* ---------- simulador */
+.sim-reloj { border: 0; background: transparent; padding: 0; }
+.sim-reloj .hora { font-stretch: var(--cifra-ancho, 100%); font-weight: var(--cifra-peso, 700); font-variant-numeric: lining-nums tabular-nums; }
+.sim-marca b { font-stretch: var(--titulo-ancho, 100%); }
+
+/* ---------- proyector: títulos de tarjeta de 21–22 px a 1920 */
+html[data-proyector] .tarjeta h4 { font-size: 1.2rem; }
+html[data-proyector] .cifra .v, html[data-proyector] .reloj .hora { font-size: 2.8rem; }
+
+/* ---------- pantallas bajas (1366 × 768): la barra lateral entera se desplaza y el menú se ve completo */
+@media (max-height: 860px) {
+  .lateral { overflow-y: auto; }
+  .nav { flex: none; overflow: visible; padding-bottom: .6rem; }
+  .nav .grupo { padding: .65rem 1.1rem .2rem; }
+  .nav a { padding: .38rem 1.1rem; }
+  .obra { padding: .35rem 0 .65rem; }
+}
+html[data-proyector] .lateral { overflow-y: auto; }
+html[data-proyector] .nav { flex: none; overflow: visible; padding-bottom: .6rem; }
+html[data-proyector] .nav .grupo { padding: .65rem 1.1rem .2rem; }
+html[data-proyector] .nav a { padding: .38rem 1.1rem; }

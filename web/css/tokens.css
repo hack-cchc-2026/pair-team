@@ -1,0 +1,209 @@
+/* Cancha Lista · tokens visuales · Dirección A «Señalética de obra» (superficie clara para la interfaz).
+   ÚNICO archivo con colores, fuentes, radios y sombras: el resto de la hoja de estilos y el JavaScript solo usan var(--…).
+   Paleta y tipografía del sistema visual (DISENO/A_tokens.css, SISTEMA_VISUAL.md §5). Bahnschrift viene con
+   Windows 10/11: se usa con local(), sin archivos de fuente en el repositorio. */
+@font-face {
+  font-family: "CL Bahnschrift";
+  src: local("Bahnschrift");
+  font-weight: 300 700;
+  font-stretch: 75% 100%;
+}
+
+:root {
+  /* ---------- paleta del sistema visual */
+  --cl-asfalto: #171716;   --cl-asfalto-2: #232220;  --cl-linea-osc: #3A3935;
+  --cl-hormigon: #E6E4DE;  --cl-hormigon-2: #F4F3EF; --cl-linea-clara: #C4C0B6;
+  --cl-tinta: #141413;     --cl-blanco-obra: #F2F0EA;
+  --cl-gris-osc: #A6A39A;  --cl-gris-clr: #57554F;
+  --cl-amarillo: #F5C000;
+  --cl-liberada: #2E6A46;  --cl-bloqueada: #A3372A;  --cl-riesgo: #8A6100;
+  --cl-liberada-osc: #7FAF88; --cl-bloqueada-osc: #DB8170; --cl-riesgo-osc: #D2A54A;
+  --cl-neutro: #75726A;
+
+  /* ---------- tipografía: una sola familia */
+  --font: "CL Bahnschrift", "Bahnschrift", "DIN Alternate", "Arial Narrow", Arial, sans-serif;
+  --font-display: var(--font);
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --fs-base: 1rem;
+  --fs-sm: .9rem;
+  --fs-xs: .82rem;
+  --fs-k: 1.06;
+  --fs-min: 0px;            /* piso de la letra chica; el modo proyector lo sube a 15–16 px */
+
+  /* ---------- superficies y tinta (hormigón) */
+  --bg: var(--cl-hormigon);
+  --surface: var(--cl-hormigon-2);
+  --surface-2: #F8F7F4;
+  --sunken: #DCD9D1;
+  --line: var(--cl-linea-clara);
+  --line-2: #D5D1C8;
+  --ink: var(--cl-tinta);
+  --ink-2: #2E2D2A;
+  --muted: var(--cl-gris-clr);
+  --faint: var(--cl-neutro);
+  --on-accent: var(--cl-blanco-obra);
+  --scrim: rgba(23, 23, 22, .42);
+
+  /* ---------- acento: el amarillo solo marca el ítem activo, el logo y el foco.
+     Lo del agente va en tinta sobre un gris cálido (nunca amarillo sobre hormigón como texto). */
+  --accent: var(--cl-tinta);
+  --accent-2: #2E2D2A;
+  --accent-soft: #DEDBD3;
+  --accent-line: var(--cl-linea-clara);
+  --accent-ink: var(--cl-tinta);
+
+  /* ---------- estados (nunca decorativos; siempre con signo y texto) */
+  --ok: var(--cl-liberada);   --ok-bg: #DDE8DF;   --ok-line: #9DB9A5;   --ok-dot: var(--cl-liberada);
+  --warn: var(--cl-riesgo);   --warn-bg: #EFE5CC; --warn-line: #CDB47A; --warn-dot: #B98300;
+  --bad: var(--cl-bloqueada); --bad-bg: #F0DCD7;  --bad-line: #D7A499;  --bad-dot: var(--cl-bloqueada);
+  --gray: var(--cl-gris-clr); --gray-bg: #DCD9D1; --gray-line: #BDB8AD; --gray-dot: var(--cl-neutro);
+
+  /* ---------- radios: canto vivo (0–2 px) */
+  --radius-tail: 0;
+  --radius-2xs: 2px;
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius: 0;
+  --radius-lg: 2px;
+  --radius-phone: 26px;
+  --radius-pill: 2px;
+
+  /* ---------- sin sombras: la jerarquía la dan el filete y la placa */
+  --shadow-1: none;
+  --shadow-2: 0 0 0 1px var(--line);
+  --shadow-3: 0 0 0 2px var(--cl-tinta);
+  --shadow-accent: none;
+  --ring: 0 0 0 3px var(--cl-amarillo);
+  --halo: 4px;
+  --halo-sm: 2px;
+  --t: 140ms cubic-bezier(.2, .7, .2, 1);
+
+  /* ---------- teléfono simulado: neutros del sistema (sin el verde de WhatsApp) */
+  --wa-head: #F7F6F2;      --wa-head-ink: var(--cl-tinta);
+  --wa-chat: #E8E5DE;      --wa-chat-dots: transparent;
+  --wa-in: #FFFFFF;        --wa-out: #DCD9D1;        --wa-ink: var(--cl-tinta);
+  --wa-meta: var(--cl-gris-clr); --wa-tick: var(--cl-gris-clr); --wa-label: var(--cl-gris-clr);
+  --wa-btn: var(--cl-tinta); --wa-btn-hover: var(--cl-hormigon-2); --wa-btn-off: var(--cl-neutro);
+  --wa-sys-bg: #F7F6F2;    --wa-sys-ink: var(--cl-gris-clr);
+  --wa-date-bg: #F7F6F2;   --wa-date-ink: var(--cl-gris-clr);
+  --wa-bar: #F7F6F2;       --wa-field: #FFFFFF;
+  --wa-send: var(--cl-tinta); --wa-focus: rgba(245, 192, 0, .55);
+  --wa-badge: var(--cl-tinta); --wa-avatar-bg: transparent;
+  --wa-frame: var(--cl-asfalto); --wa-frame-line: var(--cl-linea-osc);
+  --wa-shadow: 0 0 0 1px rgba(20, 20, 19, .06);
+  --wa-shadow-soft: 0 0 0 1px rgba(20, 20, 19, .05);
+  --wa-radius: 6px;        --wa-radius-tail: 0;      --wa-radius-xs: 2px;      --wa-radius-field: 2px;
+  --wa-font: var(--font);
+
+  /* ---------- componentes (capa identidad.css) */
+  --lateral-bg: var(--cl-asfalto);
+  --lateral-ink: var(--cl-blanco-obra);
+  --lateral-muted: var(--cl-gris-osc);
+  --lateral-line: var(--cl-linea-osc);
+  --lateral-hover: var(--cl-asfalto-2);
+  --lateral-on-bg: var(--cl-asfalto-2);
+  --lateral-on-bar: var(--cl-amarillo);
+  --lateral-alerta: var(--cl-gris-osc);
+  --nav-font: var(--font);
+  --nav-estilo: normal;
+  --nav-peso: 600;
+  --punto-radio: 0;
+  --regla-fuerte: 2px solid var(--ink);
+  --cifra-ancho: 75%;
+  --cifra-peso: 700;
+  --titulo-ancho: 87.5%;
+  --titulo-peso: 600;
+  --titulo-tracking: 0;
+
+  color-scheme: light;
+}
+
+/* Oscuro: asfalto. El amarillo puede ser texto sobre asfalto. */
+[data-tema="oscuro"] {
+  --bg: var(--cl-asfalto);
+  --surface: var(--cl-asfalto-2);
+  --surface-2: #2A2926;
+  --sunken: #1D1C1B;
+  --line: var(--cl-linea-osc);
+  --line-2: #2C2B28;
+  --ink: var(--cl-blanco-obra);
+  --ink-2: #D8D5CD;
+  --muted: var(--cl-gris-osc);
+  --faint: #8E8B83;
+  --on-accent: var(--cl-tinta);
+  --scrim: rgba(0, 0, 0, .55);
+  --accent: var(--cl-amarillo);
+  --accent-2: #FFD23F;
+  --accent-soft: #2E2D2A;
+  --accent-line: var(--cl-linea-osc);
+  --accent-ink: var(--cl-blanco-obra);
+  --ok: var(--cl-liberada-osc);   --ok-bg: #1E2B22;  --ok-line: #355A40;  --ok-dot: var(--cl-liberada-osc);
+  --warn: var(--cl-riesgo-osc);   --warn-bg: #2E2614; --warn-line: #5E4A1E; --warn-dot: var(--cl-riesgo-osc);
+  --bad: var(--cl-bloqueada-osc); --bad-bg: #321D19; --bad-line: #6A3329; --bad-dot: var(--cl-bloqueada-osc);
+  --gray: var(--cl-gris-osc);     --gray-bg: #262522; --gray-line: #3A3935; --gray-dot: #8E8B83;
+  --shadow-3: 0 0 0 2px var(--cl-amarillo);
+  --lateral-bg: #111110; --lateral-hover: var(--cl-asfalto-2); --lateral-on-bg: var(--cl-asfalto-2);
+
+  --wa-head: var(--cl-asfalto-2); --wa-head-ink: var(--cl-blanco-obra);
+  --wa-chat: #1D1C1B;      --wa-in: #2A2926;         --wa-out: #3A3935;        --wa-ink: var(--cl-blanco-obra);
+  --wa-meta: var(--cl-gris-osc); --wa-tick: var(--cl-gris-osc); --wa-label: var(--cl-gris-osc);
+  --wa-btn: var(--cl-amarillo); --wa-btn-hover: #2E2D2A; --wa-btn-off: #8E8B83;
+  --wa-sys-bg: var(--cl-asfalto-2); --wa-sys-ink: var(--cl-gris-osc);
+  --wa-date-bg: var(--cl-asfalto-2); --wa-date-ink: var(--cl-gris-osc);
+  --wa-bar: var(--cl-asfalto-2); --wa-field: #2A2926;
+  --wa-send: var(--cl-amarillo); --wa-badge: var(--cl-amarillo);
+  --wa-shadow: none; --wa-shadow-soft: none;
+
+  color-scheme: dark;
+}
+
+/* Dentro del celular simulado: señas de WhatsApp para que se reconozca el canal (fondo beige, burbujas con colita,
+   saliente verde claro, ✓✓ azul, botones de respuesta rápida). Sin el logo de WhatsApp ni su verde oscuro corporativo;
+   fuera del celular (incluida la vista previa de Reservas) sigue el sistema A. */
+.tel-marco {
+  --wa-head: #FFFFFF;      --wa-head-ink: #111B21;   --wa-head-line: #E9EDEF;
+  --wa-chat: #EFEAE2;      --wa-chat-dots: rgba(0, 0, 0, .035);
+  --wa-in: #FFFFFF;        --wa-out: #D9FDD3;        --wa-ink: #111B21;
+  --wa-meta: #667781;      --wa-tick: #53BDEB;       --wa-label: #54656F;
+  --wa-btn: #027EB5;       --wa-btn-hover: #F5F6F6;  --wa-btn-off: #8696A0;
+  --wa-sys-bg: #FFF3C4;    --wa-sys-ink: #54656F;
+  --wa-date-bg: #FFFFFF;   --wa-date-ink: #54656F;
+  --wa-bar: #EFEAE2;       --wa-field: #FFFFFF;      --wa-field-ink: #8696A0;
+  --wa-send: var(--cl-tinta); --wa-send-ink: #FFFFFF; --wa-focus: rgba(2, 126, 181, .3);
+  --wa-shadow: 0 1px .5px rgba(11, 20, 26, .13);
+  --wa-shadow-soft: 0 1px .5px rgba(11, 20, 26, .1);
+  --wa-radius: 8px;        --wa-radius-tail: 0;      --wa-radius-xs: 7px;      --wa-radius-field: 22px;
+  --wa-font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+[data-tema="oscuro"] .tel-marco {
+  --wa-head: #202C33;      --wa-head-ink: #E9EDEF;   --wa-head-line: #2A3942;
+  --wa-chat: #0B141A;      --wa-chat-dots: rgba(255, 255, 255, .03);
+  --wa-in: #202C33;        --wa-out: #005C4B;        --wa-ink: #E9EDEF;
+  --wa-meta: #8696A0;      --wa-btn: #53BDEB;        --wa-btn-hover: #2A3942;
+  --wa-sys-bg: #182229;    --wa-sys-ink: #FFD279;
+  --wa-date-bg: #182229;   --wa-date-ink: #8696A0;
+  --wa-bar: #0B141A;       --wa-field: #2A3942;      --wa-field-ink: #8696A0;
+  --wa-send: var(--cl-amarillo); --wa-send-ink: var(--cl-tinta);
+}
+
+/* Escenario (/escenario): fondo de asfalto, placa amarilla en el hito actual. Las líneas que entran al agente van
+   en blanco de obra; las que salen, en amarillo de señalética; el hilo de origen (horas antes), en gris punteado. */
+.esc {
+  --esc-fondo: var(--cl-asfalto);        --esc-fondo-2: var(--cl-asfalto-2);   --esc-fondo-3: #2A2926;
+  --esc-linea: var(--cl-linea-osc);      --esc-tinta: var(--cl-blanco-obra);   --esc-tenue: var(--cl-gris-osc);
+  --esc-placa: var(--cl-amarillo);       --esc-placa-tinta: var(--cl-tinta);
+  --esc-entra: var(--cl-blanco-obra);    --esc-sale: var(--cl-amarillo);       --esc-raiz: #8E8B83;
+  --esc-ok: var(--cl-liberada-osc);      --esc-riesgo: var(--cl-riesgo-osc);   --esc-bloq: var(--cl-bloqueada-osc);
+  --esc-panel: #0E0E0D;                  --esc-panel-linea: #3A3935;
+  --esc-onda: #8696A0;                   --esc-onda-on: #53BDEB;
+}
+
+/* Proyector: base de 16 px (18 px desde 1600 de ancho) y nada bajo 15–16 px. */
+html[data-proyector] {
+  --fs-sm: .95rem;
+  --fs-xs: .9rem;
+  --fs-k: 1.15;
+  --fs-min: 15px;
+}
+@media (min-width: 1600px) { html[data-proyector] { --fs-min: 16px; } }

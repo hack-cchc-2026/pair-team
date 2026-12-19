@@ -69,6 +69,14 @@ def _ejecutar(e):
     global _DIRECTAS
     _DIRECTAS = []
     r = demo.entrante(quien, None, cont) if canal == "whatsapp_boton" else demo.entrante(quien, cont)
+    if isinstance(r, dict) and r.get("accion") == "por_confirmar" and en.get("confirma", True):
+        # D1 (ESPEC §20): lo leído de un texto o audio se registra con el «Sí, correcto» del capataz. La batería lo
+        # contesta como lo haría el capataz del guion (el simulador hace lo mismo con las personas sin teléfono);
+        # un escenario que quiera probar la lectura sin confirmar lo marca con "confirma": false.
+        with abrir() as c:
+            m = c.execute("SELECT id FROM mensajes WHERE persona_id=? AND direccion='saliente' AND clave LIKE 'confirmar:%' "
+                          "ORDER BY rowid DESC LIMIT 1", (quien,)).fetchone()
+        demo.entrante(quien, None, "Sí, correcto", m[0] if m else None)
     if isinstance(r, dict) and r.get("respuesta"):
         _DIRECTAS.append((quien, r["respuesta"].lower()))      # un número desconocido no tiene bandeja: se responde directo
     return None

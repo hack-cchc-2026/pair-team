@@ -1,0 +1,114 @@
+/* Cancha Lista · Configuración de la obra (/obra). Usa la misma carcasa que el panel (base, app, identidad) y el
+   sistema A: hormigón, canto vivo, sin sombras ni pills. Colores solo desde tokens.css. */
+
+/* ---------- selector «Entro como» */
+.obra-quien { display: flex; align-items: center; gap: 0; flex: none; }
+.obra-quien .k { font-size: max(var(--fs-min), calc(.78rem * var(--fs-k))); color: var(--muted); font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; margin-right: .7rem; }
+.obra-rol {
+  font: inherit; font-weight: 600; font-size: .92rem; height: 2.3rem; padding: 0 .95rem; cursor: pointer;
+  background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); border-radius: 0; margin-left: -1px;
+}
+.obra-rol:first-of-type { margin-left: 0; }
+.obra-rol:hover { background: var(--surface-2); }
+.obra-rol.on { background: var(--ink); color: var(--surface); border-color: var(--ink); position: relative; }
+.obra-rol.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--cl-amarillo); }
+.obra-rol:focus-visible { outline: none; box-shadow: var(--ring); }
+.obra-sinlogin { color: var(--lateral-muted); margin: 0 0 .6rem; line-height: 1.35; }
+
+/* ---------- línea de permiso de cada sección */
+.obra-permiso { margin: 0; padding: .45rem .75rem; border-left: 3px solid var(--line); color: var(--muted); font-size: .9rem; background: var(--surface); }
+.obra-permiso.edita { border-left-color: var(--cl-amarillo); color: var(--ink-2); }
+
+/* ---------- estado con punto apagado (sin pills) */
+.obra-estado { display: inline-flex; align-items: baseline; gap: .45rem; line-height: 1.3; }
+.obra-estado i { width: .55rem; height: .55rem; flex: none; background: var(--gray-dot); transform: translateY(-.05rem); }
+.obra-estado.ok i { background: var(--ok-dot); }
+.obra-estado.warn i { background: var(--warn-dot); }
+.obra-estado.bad i { background: var(--bad-dot); }
+.obra-estado.ok { color: var(--ok); } .obra-estado.warn { color: var(--warn); } .obra-estado.bad { color: var(--bad); }
+.obra-estado.gris { color: var(--muted); }
+
+/* ---------- resumen arriba de una tabla */
+.obra-resumen { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+.obra-resumen > div:not(.obra-nota) { display: flex; align-items: baseline; gap: .4rem; }
+.obra-resumen b { font-size: 1.7rem; font-weight: var(--cifra-peso); font-variant-numeric: tabular-nums; line-height: 1; }
+.obra-resumen span { color: var(--muted); font-size: .9rem; }
+.obra-nota { color: var(--muted); font-size: .88rem; flex: 1; min-width: 16rem; }
+
+/* ---------- tablas */
+.obra-tabla td { vertical-align: middle; }
+/* la cabecera queda pegada al hacer scroll: con fondo propio para no montarse sobre la primera fila */
+.obra-tabla th { background: var(--surface); z-index: 2; }
+.obra-tabla .obra-grupo td { background: var(--sunken); font-size: max(var(--fs-min), calc(.76rem * var(--fs-k))); font-weight: 650; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); padding: .35rem .75rem; }
+.obra-tabla tr.inactiva td { color: var(--faint); }
+.obra-tabla tr.inactiva td b { font-weight: 500; text-decoration: line-through; text-decoration-color: var(--line); }
+.obra-tabla.compacta td { padding: .45rem .75rem; }
+.obra-tabla.errores td { color: var(--bad); }
+.obra-acciones { white-space: nowrap; }
+.obra-acciones .btn { margin-left: .25rem; }
+.obra-campo {
+  font: inherit; font-size: .95rem; height: 2.1rem; padding: 0 .5rem; color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: var(--radius-xs); min-width: 0;
+}
+.obra-campo.num { width: 6.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.obra-campo:focus { outline: none; box-shadow: var(--ring); }
+.obra-campo[disabled] { background: transparent; border-color: transparent; color: var(--ink-2); opacity: 1; }
+select.obra-campo[disabled] { appearance: none; padding-left: 0; }
+
+/* ---------- carga semanal */
+.obra-cargas { display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 1rem; align-items: start; }
+.obra-fuente { border-top: 3px solid var(--ink); }
+.obra-dl { display: grid; grid-template-columns: 8rem 1fr; gap: .35rem .9rem; margin: 0 0 .9rem; font-size: .93rem; }
+.obra-dl dt { color: var(--muted); }
+.obra-dl dd { margin: 0; overflow-wrap: anywhere; }
+.obra-botones { gap: .5rem; margin-top: .6rem; align-items: center; }
+label.btn { cursor: pointer; }
+label.btn.off { opacity: .45; cursor: not-allowed; }
+.obra-previa { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .8rem; display: grid; gap: .6rem; }
+.obra-previa-h { font-size: .92rem; color: var(--ink-2); }
+.obra-cambiado { font-family: var(--font); font-size: .8rem; color: var(--warn); margin-left: .3rem; }
+.obra-ok { margin: 0; color: var(--ok); }
+.obra-mal { margin: 0; color: var(--bad); }
+
+/* ---------- receta */
+.obra-recetas { display: grid; gap: .6rem; }
+.obra-receta > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; padding: .85rem 1.15rem; }
+.obra-receta > summary::-webkit-details-marker { display: none; }
+.obra-receta > summary::before { content: "+"; font-weight: 700; width: 1rem; color: var(--muted); }
+.obra-receta[open] > summary::before { content: "–"; }
+.obra-receta[open] > summary { border-bottom: 1px solid var(--line-2); }
+.obra-req { margin-top: .7rem; display: flex; gap: .6rem; flex-wrap: wrap; align-items: baseline; font-size: .92rem; }
+.obra-req-i { border-left: 3px solid var(--line); padding: .1rem .5rem; }
+
+/* ---------- modal */
+.obra-modal-fondo { position: fixed; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity var(--t); z-index: 60; }
+.obra-modal-fondo.on { opacity: 1; pointer-events: auto; }
+.obra-modal {
+  position: fixed; left: 50%; top: 12vh; translate: -50% 0; width: min(34rem, 92vw); z-index: 61;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--cl-amarillo);
+  display: none;
+}
+.obra-modal.on { display: block; }
+.obra-form { padding: 1.2rem 1.3rem 1.1rem; display: grid; gap: .85rem; }
+.obra-form h2 { font-size: 1.2rem; font-weight: 700; margin: 0; }
+.obra-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; color: var(--ink-2); }
+.obra-form input, .obra-form select {
+  font: inherit; font-weight: 400; font-size: 1rem; height: 2.4rem; padding: 0 .6rem; color: var(--ink);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-xs);
+}
+.obra-form input:focus, .obra-form select:focus { outline: none; box-shadow: var(--ring); }
+.obra-form small { font-weight: 400; color: var(--muted); font-size: .82rem; }
+.obra-form .obra-botones { justify-content: flex-end; margin-top: .3rem; }
+.obra-pregunta { margin: 0; font-size: 1.02rem; line-height: 1.4; }
+
+/* ---------- proyector: letra mínima más alta */
+[data-proyector="1"] .obra-tabla td, [data-proyector="1"] .obra-dl, [data-proyector="1"] .obra-permiso { font-size: max(16px, .95rem); }
+[data-proyector="1"] .obra-campo { font-size: max(16px, .95rem); height: 2.4rem; }
+
+@media (max-width: 1400px) {
+  .obra-acciones { white-space: normal; }
+  .obra-acciones .btn { margin: .15rem 0 .15rem .25rem; }
+  .obra-cargas { grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr)); }
+}

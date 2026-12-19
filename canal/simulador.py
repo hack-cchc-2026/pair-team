@@ -68,6 +68,24 @@ def responder_simulado(persona_id, clave, orden=1, con=None):
         return dict(f) if f else None
 
 
+# Caso en vivo (demo.preparar_caso): la persona que en el escenario contesta el presentador (o el operador desde el
+# panel) no la contesta el simulador, aunque no tenga teléfono real en esta base.
+EN_VIVO = " AND NOT EXISTS (SELECT 1 FROM ajustes a WHERE a.clave='en_vivo:'||p.id AND a.valor!='')"
+
+
+def _registrar(persona_id, texto, boton, mensaje_id, intencion, con):
+    """registrar_entrante, dejando ligado a la respuesta simulada lo que salió por ella (mensajes.causa_id)."""
+    from agente.herramientas import ligar_desde, ultimo_rowid
+    from canal.entrantes import registrar_entrante
+    with abrir(con) as c:
+        desde = ultimo_rowid(c)
+    r = registrar_entrante(persona_id, texto, boton, mensaje_id, intencion, con=con)
+    if isinstance(r, dict) and r.get("mensaje_id"):
+        with abrir(con) as c:
+            ligar_desde(c, desde, r["mensaje_id"])
+    return r
+
+
 def avanzar(con=None):
     """Contesta lo que ya venció: se llama cada vez que corre el reloj simulado."""
     from canal.entrantes import registrar_entrante
@@ -76,8 +94,8 @@ def avanzar(con=None):
         if not c.execute("SELECT 1 FROM respuestas_simuladas LIMIT 1").fetchone():
             return contestadas
         pendientes = [dict(m) for m in c.execute(
-            """SELECT m.*, p.chat_id FROM mensajes m JOIN personas p ON p.id=m.persona_id
-                WHERE m.direccion='saliente' AND m.canal IN ('bandeja') AND p.chat_id IS NULL
+            f"""SELECT m.*, p.chat_id FROM mensajes m JOIN personas p ON p.id=m.persona_id
+                WHERE m.direccion='saliente' AND m.canal IN ('bandeja') AND p.chat_id IS NULL{EN_VIVO}
                   AND NOT EXISTS (SELECT 1 FROM mensajes r WHERE r.direccion='entrante' AND r.clave='resp:'||m.id)
                 ORDER BY m.id""")]
         listos = []
@@ -91,9 +109,68 @@ def avanzar(con=None):
             if fila and ahora_dt(c) >= ahora_dt_de(m["fecha_hora"]) + timedelta(minutes=fila["demora_min"]):
                 listos.append((m, fila))
     for m, fila in listos:
-        registrar_entrante(m["persona_id"], fila["texto"], fila["boton"], m["id"], fila["intencion"], con=con)
+        _registrar(m["persona_id"], fila["texto"], fila["boton"], m["id"], fila["intencion"], con)
         contestadas.append((m["id"], fila["texto"] or fila["boton"]))
+    contestadas += _confirmar_lecturas(con)
     return contestadas
+
+
+def _lecturas_sin_contestar(c):
+    """Las lecturas de vuelta que la persona simulada confirma en el mismo paso. Una lectura que quedó vieja (el reloj
+    pasó y a esa persona ya le llegó otro mensaje después, p. ej. la pregunta del cierre) no se confirma sola: en el chat
+    no aparece un «Sí, correcto» que nadie tocó (PRESENTACION, plan B, 15:59)."""
+    return [dict(m) for m in c.execute(
+        f"""SELECT m.* FROM mensajes m JOIN personas p ON p.id=m.persona_id
+            WHERE m.direccion='saliente' AND m.canal IN ('bandeja') AND p.chat_id IS NULL{EN_VIVO} AND m.clave LIKE 'confirmar:%'
+              AND NOT EXISTS (SELECT 1 FROM mensajes r WHERE r.direccion='entrante' AND r.clave='resp:'||m.id)
+              AND NOT EXISTS (SELECT 1 FROM mensajes s WHERE s.persona_id=m.persona_id AND s.direccion='saliente'
+                                AND s.canal!='cola' AND s.rowid>m.rowid
+                                AND substr(s.fecha_hora,1,16)>substr(m.fecha_hora,1,16))
+            ORDER BY m.id""")]
+
+
+def _confirmar_lecturas(con=None):
+    """ESPEC §20 (D1): una persona simulada confirma su propia lectura de vuelta («Entendí: … ¿Correcto?») en el
+    mismo paso: lo que dijo es lo que se leyó. Una persona con teléfono real la contesta ella."""
+    from canal.entrantes import registrar_entrante
+    hechas = []
+    for _ in range(3):                      # una confirmación puede traer otra lectura (otro reporte en cola)
+        with abrir(con) as c:
+            if not c.execute("SELECT 1 FROM respuestas_simuladas LIMIT 1").fetchone():
+                return hechas
+            lecturas = _lecturas_sin_contestar(c)
+        if not lecturas:
+            break
+        for m in lecturas:
+            _registrar(m["persona_id"], None, "Sí, correcto", m["id"], None, con)
+            hechas.append((m["id"], "Sí, correcto"))
+    return hechas
+
+
+def proxima(con=None):
+    """La hora de la próxima respuesta simulada que vence (mensaje + demora), o None. La usa demo.saltar para no
+    llegar a un hito (18:15) con respuestas de las 18:03 o 18:12 todavía sin procesar."""
+    mejor = None
+    with abrir(con) as c:
+        if not c.execute("SELECT 1 FROM respuestas_simuladas LIMIT 1").fetchone():
+            return None
+        if _lecturas_sin_contestar(c):
+            return ahora_dt(c)
+        for m in c.execute(f"""SELECT m.* FROM mensajes m JOIN personas p ON p.id=m.persona_id
+                               WHERE m.direccion='saliente' AND m.canal IN ('bandeja') AND p.chat_id IS NULL{EN_VIVO}
+                                 AND NOT EXISTS (SELECT 1 FROM mensajes r WHERE r.direccion='entrante' AND r.clave='resp:'||m.id)
+                               ORDER BY m.id""").fetchall():
+            m = dict(m)
+            clave = clave_de_contrato(c, m)
+            if not clave:
+                continue
+            previas = c.execute("SELECT count(*) FROM mensajes WHERE persona_id=? AND direccion='entrante' AND clave LIKE 'resp:%' "
+                                "AND tarea_id IS ? AND restriccion_id IS ?", (m["persona_id"], m["tarea_id"], m["restriccion_id"])).fetchone()[0]
+            fila = responder_simulado(m["persona_id"], clave, previas + 1, c)
+            if fila:
+                vence = ahora_dt_de(m["fecha_hora"]) + timedelta(minutes=fila["demora_min"])
+                mejor = vence if mejor is None or vence < mejor else mejor
+    return mejor
 
 
 def ahora_dt_de(texto):

@@ -15,6 +15,7 @@ import json
 import logging
 import os
 import re
+import threading
 import time
 from urllib.parse import urlsplit
 
@@ -47,7 +48,31 @@ def configuracion(env=None):
             "secreto": (env.get("WHATSAPP_APP_SECRET") or "").strip(), "verificar": (env.get("WHATSAPP_VERIFY_TOKEN") or "").strip(),
             "graph": "https://graph.facebook.com/" + version,
             "plantilla": env.get("WHATSAPP_PLANTILLA_APERTURA") or "hello_world",
-            "idioma": env.get("WHATSAPP_IDIOMA_APERTURA") or "en_US"}
+            "idioma": env.get("WHATSAPP_IDIOMA_APERTURA") or "en_US",
+            "permitidos": permitidos(env)}
+
+
+def permitidos(env=None):
+    """Los únicos números a los que se puede escribir: los de TELEFONOS_REALES. Cualquier otro destino se rechaza
+    (el número de prueba de Meta puede estar compartido con otra app: no se contesta a contactos ajenos)."""
+    env = env if env is not None else os.environ
+    salida = set()
+    for par in (env.get("TELEFONOS_REALES") or "").split(","):
+        if ":" in par:
+            digitos = re.sub(r"\D", "", par.split(":", 1)[1])
+            if digitos:
+                salida.add(digitos)
+    if env.get("CANCHA_EN_VIVO") == "1":   # ESPEC §24.4: más los autorizados en /obra, y solo en vivo
+        try:                               # lectura sin transacción: nunca espera a otra escritura en curso
+            from agente.db import autorizados_en_obra, conectar
+            c = conectar()
+            try:
+                salida |= {re.sub(r"\D", "", n) for _, n in autorizados_en_obra(c) if re.sub(r"\D", "", n)}
+            finally:
+                c.close()
+        except Exception:
+            pass
+    return salida
 
 
 def numero(valor):
@@ -95,6 +120,8 @@ def enviar(mensaje, cliente=None, env=None):
     y quien despacha lo deja en la bandeja (nunca se pierde)."""
     cfg = configuracion(env)
     destino = numero(mensaje["chat_id"])
+    if destino not in cfg["permitidos"]:
+        raise WhatsAppError("Destino fuera de TELEFONOS_REALES: no se escribe por WhatsApp.")
     cuerpo = carga_de(mensaje, destino)
     _espaciar(destino)
     propio = cliente is None
@@ -106,9 +133,12 @@ def enviar(mensaje, cliente=None, env=None):
             return "whatsapp"
         codigo = _codigo(r)
         if codigo == 131047:       # ventana de 24 h cerrada: se abre con una plantilla y el mensaje queda en la bandeja
-            cliente.post(f"{cfg['graph']}/{cfg['telefono']}/messages", headers={"Authorization": "Bearer " + cfg["token"]},
-                         json={"messaging_product": "whatsapp", "to": destino, "type": "template",
-                               "template": {"name": cfg["plantilla"], "language": {"code": cfg["idioma"]}}})
+            with abrir() as c:     # una sola plantilla por teléfono y día, aunque fallen varios mensajes seguidos
+                ya = visto(c, f"plantilla:{destino}:{time.strftime('%Y-%m-%d')}")
+            if not ya:
+                cliente.post(f"{cfg['graph']}/{cfg['telefono']}/messages", headers={"Authorization": "Bearer " + cfg["token"]},
+                             json={"messaging_product": "whatsapp", "to": destino, "type": "template",
+                                   "template": {"name": cfg["plantilla"], "language": {"code": cfg["idioma"]}}})
             raise WhatsAppError("Ventana de 24 h cerrada: la persona tiene que escribir «hola».", codigo)
         if codigo == 190:
             raise WhatsAppError("El token de WhatsApp venció. Usa el token permanente del usuario del sistema.", codigo)
@@ -117,6 +147,28 @@ def enviar(mensaje, cliente=None, env=None):
         raise WhatsAppError(f"No se pudo llamar a WhatsApp ({type(exc).__name__}).") from exc
     finally:
         if propio:
+            cliente.close()
+
+
+def escribiendo(ident, cliente=None, env=None):
+    """Marca el mensaje como leído y muestra «escribiendo…» en el teléfono mientras el agente transcribe y lee
+    (Meta lo quita al llegar la respuesta o a los 25 s). Solo en vivo; es cosmético: nunca lanza ni frena nada."""
+    if os.environ.get("CANCHA_EN_VIVO") != "1" and cliente is None:
+        return False
+    if not re.fullmatch(r"[A-Za-z0-9._=:+/\-]{6,200}", str(ident or "")):
+        return False
+    propio = cliente is None
+    try:
+        cfg = configuracion(env)
+        cliente = cliente or httpx.Client(timeout=4, follow_redirects=False)
+        r = cliente.post(f"{cfg['graph']}/{cfg['telefono']}/messages", headers={"Authorization": "Bearer " + cfg["token"]},
+                         json={"messaging_product": "whatsapp", "status": "read", "message_id": ident,
+                               "typing_indicator": {"type": "text"}})
+        return r.is_success
+    except Exception:
+        return False
+    finally:
+        if propio and cliente is not None:
             cliente.close()
 
 
@@ -199,16 +251,10 @@ def eventos(carga):
                 yield ("estado", s)
 
 
-def _responder_desconocido(telefono, env=None):
-    """Un número que no está en la obra recibe una frase fija, una vez por día. No entra a ninguna conversación."""
-    try:
-        with abrir() as c:
-            if visto(c, f"desconocido:{telefono}:{time.strftime('%Y-%m-%d')}"):
-                return
-        enviar({"id": "-", "texto": "Este número no está registrado en la obra. Pide que te agreguen para poder ayudarte.",
-                "botones": None, "chat_id": telefono}, env=env)
-    except WhatsAppError:
-        pass
+def _ignorar_desconocido():
+    """Un número que no está en la obra no recibe respuesta ni entra a ninguna conversación: el número de prueba de
+    Meta puede estar compartido con otra app y no le contestamos a contactos ajenos. Solo queda en el registro."""
+    LOG.info("WhatsApp: llegó un mensaje de un número que no está en TELEFONOS_REALES; se ignora.")
 
 
 def procesar(carga, env=None):
@@ -225,28 +271,159 @@ def procesar(carga, env=None):
             if visto(c, e.get("id", "")):
                 continue
             persona = persona_de(c, e.get("from"))
+        if persona and re.sub(r"\D", "", e.get("from") or "") not in permitidos(env):
+            persona = None             # un chat_id viejo en la base no basta: el número tiene que estar en TELEFONOS_REALES
         if not persona:
             salida.append(("desconocido", e.get("from")))
-            _responder_desconocido(e.get("from"), env)
+            _ignorar_desconocido()
             continue
         kind = e.get("type")
-        if kind == "text":
-            registrar_entrante(persona, e["text"]["body"])
-        elif kind == "interactive":
-            r = (e["interactive"].get("button_reply") or e["interactive"].get("list_reply") or {})
-            ident, _, boton = (r.get("id") or "").partition("|")
-            registrar_entrante(persona, None, boton or r.get("title"), ident if ident.startswith("MSG-") else None)
-        elif kind == "button":
-            registrar_entrante(persona, None, e["button"].get("text"))
-        elif kind == "audio":
-            try:
-                audio, mime = descargar_audio(e["audio"], env=env)
-                texto = transcribir(audio, mime)
-            except WhatsAppError:
-                texto = None
-            registrar_entrante(persona, texto or "")
+        if kind in ("text", "audio", "interactive", "button"):
+            threading.Thread(target=escribiendo, args=(e.get("id"),), kwargs={"env": env}, daemon=True).start()
+        try:
+            _repartir(persona, kind, e, env, registrar_entrante, transcribir)
+        except Exception as exc:       # red de seguridad: un error interno nunca deja al teléfono en silencio
+            LOG.exception("Error al procesar un mensaje de WhatsApp (%s): %s", kind, type(exc).__name__)
+            _sin_silencio(persona)
         salida.append((kind, persona))
     return salida
+
+
+def _repartir(persona, kind, e, env, registrar_entrante, transcribir):
+    if kind == "text":
+        registrar_entrante(persona, e["text"]["body"])
+    elif kind == "interactive":
+        r = (e["interactive"].get("button_reply") or e["interactive"].get("list_reply") or {})
+        ident, _, boton = (r.get("id") or "").partition("|")
+        registrar_entrante(persona, None, boton or r.get("title"), ident if ident.startswith("MSG-") else None)
+    elif kind == "button":
+        registrar_entrante(persona, None, e["button"].get("text"))
+    elif kind == "audio":
+        seg = 0
+        try:
+            audio, mime = descargar_audio(e["audio"], env=env)
+            seg = duracion_ogg(audio)
+            texto = transcribir(audio, mime)
+        except WhatsAppError:
+            texto = None
+        if not texto:                  # R9: sin voz clara (silencio, ruido) o sin descarga: se pide de nuevo, nada se anota
+            _audio_sin_voz(persona)
+            return
+        antes = _ultimo_rowid()
+        registrar_entrante(persona, texto)
+        _marcar_voz(persona, seg, antes)
+    elif kind == "reaction":
+        pass                           # un emoji puesto sobre un mensaje no es una respuesta
+    else:                              # foto, documento, video, sticker, ubicación, contacto: nunca silencio
+        medio = e.get(kind) if isinstance(e.get(kind), dict) else {}
+        leyenda = (medio.get("caption") or "").strip()
+        if leyenda:
+            registrar_entrante(persona, leyenda)
+        else:
+            _adjunto_sin_texto(persona, kind)
+
+
+def duracion_ogg(datos):
+    """Segundos de una nota de voz Ogg/Opus: última posición de muestra (48 kHz) menos el pre-skip. 0 si no se puede."""
+    try:
+        i, muestras, pre = 0, 0, 0
+        while i + 27 <= len(datos) and datos[i:i + 4] == b"OggS":
+            pos = int.from_bytes(datos[i + 6:i + 14], "little")
+            n = datos[i + 26]
+            cuerpo = i + 27 + n
+            if datos[cuerpo:cuerpo + 8] == b"OpusHead":
+                pre = int.from_bytes(datos[cuerpo + 10:cuerpo + 12], "little")
+            if pos != 0xFFFFFFFFFFFFFFFF:
+                muestras = max(muestras, pos)
+            i = cuerpo + sum(datos[i + 27:cuerpo])
+        seg = (muestras - pre) / 48000
+        return int(round(seg)) if 0 < seg < 3600 else 0
+    except Exception:
+        return 0
+
+
+def _ultimo_rowid():
+    try:
+        with abrir() as c:
+            return c.execute("SELECT COALESCE(max(rowid), 0) FROM mensajes").fetchone()[0]
+    except Exception:
+        return None
+
+
+def _marcar_voz(persona, seg, antes):
+    """Marca el entrante de una nota de voz real para que /escenario la muestre como burbuja de audio."""
+    if antes is None:
+        return
+    try:
+        with abrir() as c:
+            f = c.execute("SELECT id FROM mensajes WHERE persona_id=? AND direccion='entrante' AND rowid>? "
+                          "ORDER BY rowid LIMIT 1", (persona, antes)).fetchone()
+            if f:
+                c.execute("INSERT OR REPLACE INTO ajustes(clave, valor) VALUES(?, ?)",
+                          (f"voz:{f[0]}", json.dumps({"seg": seg})))
+    except Exception as exc:          # la marca es solo para la vista: nunca frena la respuesta
+        LOG.warning("No se pudo marcar la nota de voz: %s", type(exc).__name__)
+
+
+def _sin_silencio(persona):
+    """Respuesta fija cuando algo interno falla: la persona siempre recibe algo y no se toca el estado."""
+    from agente import herramientas
+    from agente.db import ahora
+    from canal import despachar
+    anterior = herramientas.RESPONDIENDO_A
+    herramientas.RESPONDIENDO_A = persona
+    try:
+        with abrir() as c:
+            clave = f"sin_silencio:{ahora(c)}:{c.execute('SELECT count(*) FROM mensajes').fetchone()[0]}"
+            herramientas.notificar(persona, "No alcancé a leer bien tu mensaje. ¿Me lo repites en una línea o en un audio "
+                                            "corto? No anoté nada todavía.", clave=clave, con=c)
+        despachar()
+    except Exception as exc:          # si ni eso se puede, queda en el registro del servidor
+        LOG.exception("Tampoco se pudo enviar la respuesta de resguardo: %s", type(exc).__name__)
+    finally:
+        herramientas.RESPONDIENDO_A = anterior
+
+
+AUDIO_SIN_VOZ = "No alcancé a escuchar bien tu audio. ¿Me lo repites o me lo escribes?"
+
+
+def _audio_sin_voz(persona):
+    """Nota de voz sin voz clara (o que no se pudo bajar): respuesta fija, no se anota nada (R9, IA-VIVO)."""
+    from agente import herramientas
+    from agente.db import ahora
+    from canal import despachar
+    anterior = herramientas.RESPONDIENDO_A
+    herramientas.RESPONDIENDO_A = persona          # de noche se le contesta a quien escribe
+    try:
+        with abrir() as c:
+            clave = f"audio_sin_voz:{ahora(c)}:{c.execute('SELECT count(*) FROM mensajes').fetchone()[0]}"
+            herramientas.notificar(persona, AUDIO_SIN_VOZ, clave=clave, con=c)
+    finally:
+        herramientas.RESPONDIENDO_A = anterior
+    despachar()
+
+
+ADJUNTOS = {"image": "foto", "document": "documento", "video": "video", "sticker": "sticker",
+            "location": "ubicación", "contacts": "contacto"}
+
+
+def _adjunto_sin_texto(persona, tipo):
+    """Un adjunto sin texto recibe una respuesta fija: por WhatsApp el agente lee texto y notas de voz."""
+    from agente import herramientas
+    from agente.db import ahora
+    from canal import despachar
+    nombre = ADJUNTOS.get(tipo, "mensaje")
+    anterior = herramientas.RESPONDIENDO_A
+    herramientas.RESPONDIENDO_A = persona          # de noche se le contesta a quien escribe
+    try:
+        with abrir() as c:
+            clave = f"adjunto:{ahora(c)}:{c.execute('SELECT count(*) FROM mensajes').fetchone()[0]}"
+            herramientas.notificar(persona, f"Recibí tu {nombre}. Por WhatsApp leo texto y notas de voz: cuéntame en una "
+                                            "línea o en un audio qué muestra (por ejemplo, «llegaron 40 sacos de pasta muro» "
+                                            "o «el tabique del 302 quedó cerrado»).", clave=clave, con=c)
+    finally:
+        herramientas.RESPONDIENDO_A = anterior
+    despachar()
 
 
 def crear_webhook(env=None):
@@ -328,6 +505,9 @@ def apertura(env=None, cliente=None):
             except WhatsAppError:
                 resultado.append((f["id"], "teléfono inválido en TELEFONOS_REALES"))
                 continue
+            if destino not in cfg["permitidos"]:
+                resultado.append((f["id"], "fuera de TELEFONOS_REALES: no se escribe"))
+                continue
             _espaciar(destino)
             r = cliente.post(f"{cfg['graph']}/{cfg['telefono']}/messages", headers={"Authorization": "Bearer " + cfg["token"]},
                              json={"messaging_product": "whatsapp", "to": destino, "type": "template",
@@ -364,6 +544,11 @@ def main(argv=None):
     import uvicorn
     from agente.db import aplicar_telefonos
     aplicar_telefonos()
+    try:                               # abre la conexión con el modelo antes de la primera nota de voz (sin gastar tokens)
+        from ia import llamar
+        llamar.calentar()
+    except Exception:
+        pass
     puerto = int(os.environ.get("WHATSAPP_PUERTO") or os.environ.get("PUERTO") or "8766")
     uvicorn.run(crear_webhook(), host="127.0.0.1", port=puerto, log_level="info")
     return 0

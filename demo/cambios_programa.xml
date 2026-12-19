@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <SaveVersion>14</SaveVersion>
+  <Name>cancha_lista_cambios.xml</Name>
+  <Title>Cancha Lista · cambios aceptados al programa</Title>
+  <Subject>UID según EMI-PLA-PRG-0001-R8_Programa_maestro_actualizacion_08_diciembre.xml; las tareas nuevas (reserva) van sobre el máximo del programa</Subject>
+  <Author>Cancha Lista (propuestas aprobadas en obra)</Author>
+  <CreationDate>2026-12-18T17:05:00</CreationDate>
+  <ExtendedAttributes>
+    <ExtendedAttribute>
+      <FieldID>188743734</FieldID>
+      <FieldName>Text2</FieldName>
+      <Alias>Código del plan semanal</Alias>
+    </ExtendedAttribute>
+  </ExtendedAttributes>
+  <Tasks>
+    <Task>
+      <UID>139</UID>
+      <ID>139</ID>
+      <Name>Pintura: segunda mano · Pasillo común</Name>
+      <WBS>9.1.2.3</WBS>
+      <Start>2026-12-18T08:00:00</Start>
+      <Finish>2026-12-18T16:30:00</Finish>
+      <Notes>Reserva: en el programa comenzaba el lunes 21; se adelanta al viernes 18. Tarea: la segunda mano del pasillo del piso 1 (TR-01). CP-0005 · reserva · Inicio (entra al plan semanal desde la bolsa de reservas): 2026-12-21 (bolsa de reservas; fecha del programa) → 2026-12-18. Motivo: Reserva para T-036 (la primera mano del baño 302), que no puede partir el viernes 18. Se propuso la segunda mano del pasillo del piso 1 (TR-01) porque es de la bolsa de reservas, está a 2 pisos, tiene material y ese día tiene todo listo (recinto libre, tarea previa terminada, cuadrilla y equipo). Aprobó: Capataz de pintura el 2026-12-17 19:32.</Notes>
+      <ExtendedAttribute>
+        <FieldID>188743734</FieldID>
+        <Value>TR-01</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>204</UID>
+      <ID>204</ID>
+      <Name>Pintura: segunda mano · Pasillo común</Name>
+      <WBS>9.2.2.3</WBS>
+      <Start>2026-12-16T08:00:00</Start>
+      <Finish>2026-12-16T16:30:00</Finish>
+      <Notes>Reserva: en el programa comenzaba el viernes 18; se adelanta al miércoles 16. Tarea: la segunda mano del pasillo del piso 2 (T-035). CP-0001 · reserva · Inicio: 2026-12-18 → 2026-12-16. Motivo: Reserva para T-020 (la primera mano del estar 302), que no puede partir el miércoles 16. Se propuso la segunda mano del pasillo del piso 2 (T-035) porque es del plan de la cuadrilla (se adelanta la del viernes) y es la que tiene menos holgura (1 día). Aprobó: Capataz de pintura el 2026-12-15 19:32.</Notes>
+      <ExtendedAttribute>
+        <FieldID>188743734</FieldID>
+        <Value>T-035</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>332</UID>
+      <ID>332</ID>
+      <Name>Cielo falso de yeso cartón · Pasillo común</Name>
+      <WBS>9.4.2.1</WBS>
+      <Start>2026-12-16T08:00:00</Start>
+      <Finish>2026-12-16T16:30:00</Finish>
+      <Notes>Reserva: en el programa comenzaba el lunes 21; se adelanta al miércoles 16. Tarea: el cielo del pasillo del piso 4 (TR-05). CP-0003 · reserva · Inicio (entra al plan semanal desde la bolsa de reservas): 2026-12-21 (bolsa de reservas; fecha del programa) → 2026-12-16. Motivo: Reserva para T-017 (el cielo del dormitorio 302), que no puede partir el miércoles 16. Se propuso el cielo del pasillo del piso 4 (TR-05) porque es de la bolsa de reservas, está a 1 piso, tiene material y ese día tiene todo listo (recinto libre, tarea previa terminada, cuadrilla y equipo). Aprobó: Capataz de cielos el 2026-12-15 19:32.</Notes>
+      <ExtendedAttribute>
+        <FieldID>188743734</FieldID>
+        <Value>TR-05</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>339</UID>
+      <ID>339</ID>
+      <Name>Cielo falso de yeso cartón · Estar-comedor 401</Name>
+      <WBS>9.4.3.4</WBS>
+      <Start>2026-12-17T08:00:00</Start>
+      <Finish>2026-12-17T16:30:00</Finish>
+      <Notes>Reserva: en el programa comenzaba el viernes 18; se adelanta al jueves 17. Tarea: el cielo del estar 401 (T-034). CP-0004 · reserva · Inicio: 2026-12-18 → 2026-12-17. Motivo: Reserva para T-029 (el cielo del dormitorio 401), que no puede partir el jueves 17. Se propuso el cielo del estar 401 (T-034) porque es del plan de la cuadrilla (se adelanta la del viernes). Aprobó: Capataz de cielos el 2026-12-16 19:32.</Notes>
+      <ExtendedAttribute>
+        <FieldID>188743734</FieldID>
+        <Value>T-034</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>397</UID>
+      <ID>397</ID>
+      <Name>Cielo falso de yeso cartón · Pasillo común</Name>
+      <WBS>9.5.2.1</WBS>
+      <Start>2026-12-18T08:00:00</Start>
+      <Finish>2026-12-18T16:30:00</Finish>
+      <Notes>Reserva: en el programa comenzaba el jueves 31; se adelanta al viernes 18. Tarea: el cielo del pasillo del piso 5 (TR-06). CP-0006 · reserva · Inicio (entra al plan semanal desde la bolsa de reservas): 2026-12-31 (bolsa de reservas; fecha del programa) → 2026-12-18. Motivo: La cuadrilla de cielos no tiene carga el viernes 18 (menos de media jornada). Se propuso el cielo del pasillo del piso 5 (TR-06) porque es de la bolsa de reservas, está a 1 piso, tiene material y ese día tiene todo listo (recinto libre, tarea previa terminada, cuadrilla y equipo). Aprobó: Capataz de cielos el 2026-12-17 19:32.</Notes>
+      <ExtendedAttribute>
+        <FieldID>188743734</FieldID>
+        <Value>TR-06</Value>
+      </ExtendedAttribute>
+    </Task>
+  </Tasks>
+</Project>

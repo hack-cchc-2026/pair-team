@@ -40,6 +40,10 @@ def test_telegram_recibe_texto_y_boton(obra):
     with abrir() as c:
         pregunta = c.execute("SELECT id FROM mensajes WHERE botones IS NOT NULL").fetchone()[0]
     telegram.procesar({"update_id": 2, "callback_query": {"data": f"{pregunta}|Dormitorio", "message": {"chat": {"id": 777}}}})
+    with abrir() as c:       # D1 (ESPEC §20): queda por confirmar hasta el «Sí, correcto»
+        assert not c.execute("SELECT 1 FROM reporte_tarea WHERE reporte_id='REP-002'").fetchone()
+        lectura = c.execute("SELECT id FROM mensajes WHERE clave LIKE 'confirmar:REP-002%'").fetchone()[0]
+    telegram.procesar({"update_id": 3, "callback_query": {"data": f"{lectura}|Sí, correcto", "message": {"chat": {"id": 777}}}})
     with abrir() as c:
         assert [tuple(r) for r in c.execute("SELECT tarea_id FROM reporte_tarea WHERE reporte_id='REP-002' ORDER BY 1")] == \
             [("T-008",), ("T-010",)]
@@ -51,11 +55,11 @@ def test_personas_simuladas_contestan_despues_de_su_demora(obra, tmp_path):
                    "PER-BOD,restriccion:material:MAT-PASTA,1,No hay nada pedido.,,niega,12\n", encoding="utf-8")
     assert simulador.cargar(csv) == 1
     obra.avanzar("18:00")
-    with abrir() as c:
-        assert c.execute("SELECT estado FROM restricciones WHERE tarea_id='T-030'").fetchone()[0] == "abierta"
+    with abrir() as c:     # ESPEC §17.3: preguntada = en seguimiento, esperando la respuesta
+        assert c.execute("SELECT estado FROM restricciones WHERE tarea_id='T-030'").fetchone()[0] == "en_seguimiento"
     obra.avanzar("18:11")
     with abrir() as c:
-        assert c.execute("SELECT estado FROM restricciones WHERE tarea_id='T-030'").fetchone()[0] == "abierta"
+        assert c.execute("SELECT estado FROM restricciones WHERE tarea_id='T-030'").fetchone()[0] == "en_seguimiento"
     obra.avanzar("18:12")
     with abrir() as c:
         assert [r[0] for r in c.execute("SELECT estado FROM restricciones WHERE tipo='material' AND tarea_id IN "

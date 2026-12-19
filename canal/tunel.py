@@ -27,9 +27,10 @@ def ejecutable():
     instalado = shutil.which("cloudflared")
     if instalado:
         return instalado
-    local = RAIZ / ".local" / "bin" / "cloudflared"
-    if local.is_file() and os.access(local, os.X_OK):
-        return str(local)
+    for nombre in ("cloudflared", "cloudflared.exe"):     # .exe en Windows
+        local = RAIZ / ".local" / "bin" / nombre
+        if local.is_file() and os.access(local, os.X_OK):
+            return str(local)
     raise SystemExit("No encuentro cloudflared. Instálalo desde Cloudflare (o déjalo en .local/bin/) y repite el comando.")
 
 

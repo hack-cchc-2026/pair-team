@@ -1,4 +1,4 @@
--- Testigo de Obra · esquema de la base de datos simulada
+-- Cancha Lista · esquema de la base de datos simulada
 -- Portable: solo usa TEXT, INTEGER y REAL. Probado en SQLite.
 -- Los ids son TEXT (códigos legibles); en las tablas de ejecución los genera la aplicación.
 -- Fechas como TEXT ISO: 'AAAA-MM-DD' y 'AAAA-MM-DD HH:MM'.
@@ -75,7 +75,9 @@ CREATE TABLE materiales (
   id TEXT PRIMARY KEY,
   nombre TEXT NOT NULL,
   unidad TEXT NOT NULL,
-  stock REAL NOT NULL                    -- stock en bodega en el momento simulado
+  stock REAL NOT NULL,                   -- stock del ERP (kárdex) en el momento simulado
+  plazo_entrega_dias INTEGER NOT NULL DEFAULT 2,   -- días hábiles que tarda el proveedor desde la orden
+  critico INTEGER NOT NULL DEFAULT 0     -- 1: se pide conteo físico en cada revisión
 );
 
 CREATE TABLE pedidos (
@@ -83,7 +85,8 @@ CREATE TABLE pedidos (
   material_id TEXT NOT NULL REFERENCES materiales (id),
   cantidad REAL NOT NULL,
   fecha_llegada TEXT NOT NULL,
-  estado TEXT NOT NULL CHECK (estado IN ('solicitado', 'confirmado', 'atrasado', 'recibido'))
+  estado TEXT NOT NULL CHECK (estado IN ('solicitado', 'confirmado', 'atrasado', 'recibido')),
+  hora_llegada TEXT                       -- HH:MM si el proveedor la dio; después de las 07:30 no sirve para ese día
 );
 
 CREATE TABLE receta_material (            -- material que consume una unidad de partida
@@ -146,7 +149,7 @@ CREATE TABLE tareas (
   cantidad REAL NOT NULL,
   fecha_inicio TEXT NOT NULL,
   fecha_fin TEXT NOT NULL,
-  estado TEXT NOT NULL CHECK (estado IN ('pendiente', 'verificando', 'liberada', 'bloqueada', 'en_ejecucion', 'cumplida', 'desviada')),
+  estado TEXT NOT NULL CHECK (estado IN ('pendiente', 'verificando', 'liberada', 'en_riesgo', 'bloqueada', 'en_ejecucion', 'cumplida', 'desviada')),
   holgura_dias INTEGER NOT NULL,         -- 0 = crítica dentro del plan semanal
   sucesoras INTEGER NOT NULL             -- tareas del plan que dependen de esta, directa o indirectamente
 );
@@ -178,7 +181,7 @@ CREATE TABLE reporte_tarea (              -- lo que el agente extrajo de cada re
   reporte_id TEXT NOT NULL REFERENCES reportes (id),
   tarea_id TEXT NOT NULL REFERENCES tareas (id),
   avance_declarado_pct INTEGER NOT NULL,
-  causa TEXT CHECK (causa IN ('material', 'mano_obra', 'equipo', 'subcontrato')),
+  causa TEXT CHECK (causa IN ('tarea_previa', 'material', 'mano_obra', 'equipo', 'subcontrato', 'protocolo', 'clima', 'otra')),
   PRIMARY KEY (reporte_id, tarea_id)
 );
 
@@ -221,11 +224,16 @@ CREATE TABLE restricciones (
   tarea_id TEXT NOT NULL REFERENCES tareas (id),
   tipo TEXT NOT NULL CHECK (tipo IN ('material', 'mano_obra', 'equipo', 'subcontrato', 'protocolo', 'tarea_previa')),
   detalle TEXT NOT NULL,
-  origen TEXT NOT NULL CHECK (origen IN ('revision_plan', 'reporte')),
+  origen TEXT NOT NULL CHECK (origen IN ('revision_plan', 'reporte', 'verificacion')),
   responsable_id TEXT REFERENCES personas (id),
-  estado TEXT NOT NULL CHECK (estado IN ('abierta', 'en_seguimiento', 'escalada', 'liberada')),
+  -- vencida: pasó el día de la tarea sin resolverse (la tarea no partió por esa causa; la causa queda en el PPC)
+  estado TEXT NOT NULL CHECK (estado IN ('abierta', 'en_seguimiento', 'escalada', 'liberada', 'vencida')),
   creada TEXT NOT NULL,
-  actualizada TEXT NOT NULL
+  actualizada TEXT NOT NULL,
+  liberada_por TEXT,                     -- persona que respondió o dio la orden; «agente» si fue un dato
+  liberada_en TEXT,
+  liberada_como TEXT CHECK (liberada_como IN ('respuesta', 'dato', 'orden')),
+  vencida_en TEXT
 );
 
 CREATE TABLE mensajes (
@@ -255,5 +263,50 @@ CREATE TABLE eventos_tarea (              -- bitácora de cambios de estado
   estado_anterior TEXT NOT NULL,
   estado_nuevo TEXT NOT NULL,
   motivo TEXT NOT NULL,
-  actor TEXT NOT NULL                    -- 'agente' o id de persona
+  actor TEXT NOT NULL,                   -- 'agente' o id de persona
+  tipo TEXT NOT NULL DEFAULT 'estado' CHECK (tipo IN ('estado', 'reserva', 'cambio', 'cierre')),
+  detalle TEXT                           -- JSON opcional: reserva elegida, cambio aprobado…
+);
+
+-- ---------------------------------------------------------------- cierre de jornada, bitácora del agente y stock confiable
+CREATE TABLE cierre_tarea (              -- lo que cada capataz dijo al cierre de la jornada (pilar 1)
+  fecha TEXT NOT NULL,
+  tarea_id TEXT NOT NULL REFERENCES tareas (id),
+  persona_id TEXT NOT NULL REFERENCES personas (id),
+  resultado TEXT NOT NULL CHECK (resultado IN ('terminada', 'parcial', 'no_se_hizo')),
+  avance_pct INTEGER NOT NULL,
+  cantidad REAL,
+  causa TEXT CHECK (causa IN ('tarea_previa', 'material', 'mano_obra', 'equipo', 'subcontrato', 'protocolo', 'clima', 'otra')),
+  causa_texto TEXT,
+  hora TEXT NOT NULL,
+  confirmado INTEGER NOT NULL DEFAULT 0,  -- 1: el capataz dijo «Sí, correcto» a la lectura de vuelta
+  reporte_id TEXT,
+  PRIMARY KEY (fecha, tarea_id)
+);
+
+CREATE TABLE acciones_agente (           -- línea de tiempo: lo que hizo el agente y por qué
+  id TEXT PRIMARY KEY,
+  fecha_hora TEXT NOT NULL,
+  tipo TEXT NOT NULL,
+  titulo TEXT NOT NULL,
+  detalle TEXT,
+  por_que TEXT,
+  personas TEXT                          -- JSON: ids de las personas a las que escribió
+);
+
+CREATE TABLE conteos (                   -- conteo físico confirmado por bodega; manda sobre el ERP por 24 horas
+  id TEXT PRIMARY KEY,
+  material_id TEXT NOT NULL REFERENCES materiales (id),
+  cantidad REAL NOT NULL,
+  fecha_hora TEXT NOT NULL,
+  persona_id TEXT REFERENCES personas (id)
+);
+
+CREATE TABLE recepciones (               -- llegadas avisadas por WhatsApp que el ERP todavía no registra
+  id TEXT PRIMARY KEY,
+  material_id TEXT NOT NULL REFERENCES materiales (id),
+  cantidad REAL NOT NULL,
+  fecha_hora TEXT NOT NULL,
+  persona_id TEXT REFERENCES personas (id),
+  estado TEXT NOT NULL DEFAULT 'por_regularizar' CHECK (estado IN ('por_regularizar', 'regularizada'))
 );

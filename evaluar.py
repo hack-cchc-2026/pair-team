@@ -71,7 +71,7 @@ def imprimir(res):
     print(f"Problemas sembrados encontrados: {ok} de {len(sembrados)} (meta {len(sembrados)})")
     for f in res["filas"]:
         marca = "sí" if f["encontrado"] else "NO"
-        extra = " (esperado por código: la semilla aún no trae esta fila)" if f.get("por_codigo") else ""
+        extra = " (lo encuentra la verificación con imagen, no la revisión de las 18:00)" if f.get("por_codigo") else ""
         print(f"  {f['id']}  {f['tarea_id']:6} {f['tipo']:12} {marca:2}  {f['restriccion'] or '-':9} {f['estado'] or '-'}{extra}")
     ps11 = next(f for f in res["filas"] if f["id"] == "PS-11")
     print(f"PS-11 (T-017, tras la verificación): {'encontrado' if ps11['encontrado'] else 'NO encontrado'}")

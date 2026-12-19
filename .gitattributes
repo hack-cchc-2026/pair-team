@@ -1,0 +1,4 @@
+# Los .bat de Windows necesitan CRLF: cmd no ejecuta bien un .bat con LF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf

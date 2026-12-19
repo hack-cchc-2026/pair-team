@@ -1,0 +1,1520 @@
+{
+ "generado": "2026-12-19 20:18",
+ "base": "D:\\AGENTE CCHC\\producto_final\\.local\\ensayo.db",
+ "martes": {
+  "fecha": "2026-12-15",
+  "ventana": [
+   "2026-12-15",
+   "2026-12-21"
+  ],
+  "tareas_revisadas": 32,
+  "por_estado": {
+   "bloqueada": 6,
+   "en_riesgo": 1,
+   "liberada": 25
+  },
+  "liberadas": 25,
+  "en_riesgo": 1,
+  "bloqueadas": 6,
+  "por_confirmar": 0,
+  "restricciones": {
+   "total": 12,
+   "abiertas": 6,
+   "liberadas": 5,
+   "vencidas": 1,
+   "por_variable": {
+    "material": 4,
+    "subcontrato": 3,
+    "tarea_previa": 2,
+    "protocolo": 1,
+    "mano_obra": 1,
+    "equipo": 1
+   }
+  },
+  "mensajes_por_persona": {
+   "Capataz de tabiquería": 9,
+   "Jefe de terreno": 9,
+   "Capataz de pintura": 6,
+   "Capataz de cielos": 5,
+   "Bodeguero": 4,
+   "Capataz eléctrico": 4,
+   "Capataz sanitario": 3,
+   "Subcontrato de carpintería (puertas y ventanas)": 3,
+   "Oficina técnica": 3,
+   "Capataz de cerámica": 3,
+   "Capataz de carpintería": 2
+  },
+  "mensajes_hasta_las_19_30": 47,
+  "mensajes_del_dia": 51
+ },
+ "viernes": {
+  "fecha": "2026-12-18",
+  "ventana": [
+   "2026-12-18",
+   "2026-12-24"
+  ],
+  "tareas_revisadas": 4,
+  "por_estado": {
+   "bloqueada": 1,
+   "liberada": 3
+  },
+  "liberadas": 3,
+  "en_riesgo": 0,
+  "bloqueadas": 1,
+  "por_confirmar": 0,
+  "restricciones": {
+   "total": 14,
+   "abiertas": 2,
+   "liberadas": 6,
+   "vencidas": 6,
+   "por_variable": {
+    "material": 4,
+    "subcontrato": 3,
+    "tarea_previa": 4,
+    "protocolo": 1,
+    "mano_obra": 1,
+    "equipo": 1
+   }
+  },
+  "mensajes_del_dia": 6,
+  "mensajes_por_persona": {
+   "Capataz de cerámica": 1,
+   "Capataz de cielos": 1,
+   "Capataz de pintura": 1,
+   "Capataz de tabiquería": 1,
+   "Jefe de obra": 1,
+   "Jefe de terreno": 1
+  }
+ },
+ "mensajes": {
+  "nota": "Solo mensajes que la persona ya vio: una pregunta en espera (cola) o retenida por la noche cuenta cuando sale, con su hora real.",
+  "salientes": 108,
+  "entrantes": 33,
+  "por_persona": {
+   "Capataz de cielos": 20,
+   "Jefe de terreno": 17,
+   "Capataz de tabiquería": 16,
+   "Capataz de pintura": 15,
+   "Capataz de cerámica": 10,
+   "Capataz de carpintería": 7,
+   "Bodeguero": 6,
+   "Capataz sanitario": 6,
+   "Capataz eléctrico": 4,
+   "Subcontrato de carpintería (puertas y ventanas)": 3,
+   "Oficina técnica": 3,
+   "Jefe de obra": 1
+  },
+  "por_dia": {
+   "2026-12-15": 51,
+   "2026-12-16": 35,
+   "2026-12-17": 16,
+   "2026-12-18": 6
+  },
+  "martes": 51,
+  "martes_ultima_hora": "19:32",
+  "martes_por_persona": {
+   "Capataz de tabiquería": 9,
+   "Jefe de terreno": 9,
+   "Capataz de pintura": 6,
+   "Capataz de cielos": 5,
+   "Bodeguero": 4,
+   "Capataz eléctrico": 4,
+   "Capataz sanitario": 3,
+   "Subcontrato de carpintería (puertas y ventanas)": 3,
+   "Oficina técnica": 3,
+   "Capataz de cerámica": 3,
+   "Capataz de carpintería": 2
+  }
+ },
+ "acciones_agente": {
+  "reporte": 4,
+  "cierre": 3,
+  "frescura": 3,
+  "recordatorio_cierre": 1,
+  "revision": 3,
+  "reevaluacion": 4,
+  "escalamiento": 2,
+  "respuesta": 1,
+  "conteo": 2,
+  "lista": 3,
+  "recordatorio": 1,
+  "corte": 3,
+  "reserva": 4,
+  "vencidas": 3,
+  "plan_dia": 3,
+  "partio": 1,
+  "ppc": 1
+ },
+ "escalamientos": 2,
+ "escalamientos_nota": "Mensajes de escalamiento al jefe de terreno en la semana (el de las 19:00 y los «al tiro»). Un mensaje puede llevar varias restricciones: cuántas restricciones llegaron al jefe de terreno está en restricciones_por_dia.",
+ "reservas": {
+  "propuestas": 6,
+  "aceptadas": 5,
+  "rechazadas": 0,
+  "sin_efecto": 1,
+  "nota": "rechazadas = las que una persona dijo que no; sin_efecto = las que el agente cerró porque la tarea que cubrían quedó liberada o porque su día pasó sin decisión.",
+  "detalle": [
+   {
+    "cambio": "CP-0001",
+    "cubre": "T-020",
+    "reserva": "T-035",
+    "fecha": "2026-12-16",
+    "estado": "aceptado",
+    "decidio": "Capataz de pintura"
+   },
+   {
+    "cambio": "CP-0002",
+    "cubre": "T-030",
+    "reserva": "TR-01",
+    "fecha": "2026-12-17",
+    "estado": "sin efecto",
+    "decidio": "Cancha Lista (agente)",
+    "nota": "ya no hace falta: la primera mano del dormitorio 301 (T-030) quedó liberada."
+   },
+   {
+    "cambio": "CP-0003",
+    "cubre": "T-017",
+    "reserva": "TR-05",
+    "fecha": "2026-12-16",
+    "estado": "aceptado",
+    "decidio": "Capataz de cielos"
+   },
+   {
+    "cambio": "CP-0004",
+    "cubre": "T-029",
+    "reserva": "T-034",
+    "fecha": "2026-12-17",
+    "estado": "aceptado",
+    "decidio": "Capataz de cielos"
+   },
+   {
+    "cambio": "CP-0005",
+    "cubre": "T-036",
+    "reserva": "TR-01",
+    "fecha": "2026-12-18",
+    "estado": "aceptado",
+    "decidio": "Capataz de pintura"
+   },
+   {
+    "cambio": "CP-0006",
+    "cubre": null,
+    "reserva": "TR-06",
+    "fecha": "2026-12-18",
+    "estado": "aceptado",
+    "decidio": "Capataz de cielos"
+   }
+  ]
+ },
+ "hh_protegidas": {
+  "reservas_aceptadas": 5,
+  "cubrieron_bloqueada": 4,
+  "sin_carga": [
+   "TR-06"
+  ],
+  "hh": 33.2,
+  "detalle": [
+   {
+    "cambio": "CP-0001",
+    "tarea_bloqueada": "T-020",
+    "reserva": "T-035",
+    "fecha": "2026-12-16",
+    "trabajadores": 3,
+    "jornadas": 0.48,
+    "tipo": "adelantada",
+    "hh": 11.5
+   },
+   {
+    "cambio": "CP-0003",
+    "tarea_bloqueada": "T-017",
+    "reserva": "TR-05",
+    "fecha": "2026-12-16",
+    "trabajadores": 3,
+    "jornadas": 0.35,
+    "tipo": "bolsa",
+    "hh": 8.4
+   },
+   {
+    "cambio": "CP-0004",
+    "tarea_bloqueada": "T-029",
+    "reserva": "T-034",
+    "fecha": "2026-12-17",
+    "trabajadores": 3,
+    "jornadas": 0.35,
+    "tipo": "adelantada",
+    "hh": 8.4
+   },
+   {
+    "cambio": "CP-0005",
+    "tarea_bloqueada": "T-036",
+    "reserva": "TR-01",
+    "fecha": "2026-12-18",
+    "trabajadores": 3,
+    "jornadas": 0.2,
+    "tipo": "bolsa",
+    "hh": 4.9
+   }
+  ],
+  "regla": "Trabajadores × 8 h × min(1, jornadas cubiertas), con jornadas cubiertas = lo menor entre lo que deja de hacer la tarea bloqueada y lo que llena la reserva (ESPEC §17.6). Si dos reservas cubren la misma tarea el mismo día, se cuenta una vez: lo menor entre la tarea bloqueada y la suma de sus reservas.",
+  "nota": "Una tarea del plan adelantada como reserva reordena la semana: las horas protegidas cuentan el día que se habría perdido; el hueco que la adelantada deja en su día original se llena con la bolsa de reservas en el corte de las 19:30 (ESPEC §17.7)."
+ },
+ "hh_destrabadas": {
+  "tareas": 8,
+  "hh": 52.9,
+  "detalle": [
+   {
+    "tarea_id": "T-028",
+    "hh": 24.0
+   },
+   {
+    "tarea_id": "T-016",
+    "hh": 2.8
+   },
+   {
+    "tarea_id": "T-022",
+    "hh": 8.0
+   },
+   {
+    "tarea_id": "T-011",
+    "hh": 2.7
+   },
+   {
+    "tarea_id": "T-012",
+    "hh": 2.7
+   },
+   {
+    "tarea_id": "T-013",
+    "hh": 6.4
+   },
+   {
+    "tarea_id": "T-026",
+    "hh": 3.2
+   },
+   {
+    "tarea_id": "T-027",
+    "hh": 3.2
+   }
+  ],
+  "regla": "Tareas que partieron gracias a una respuesta (liberadas por una respuesta antes de partir) × trabajadores × 8 h × min(1, jornadas) (ESPEC §16.4 y §17.6).",
+  "redondeo": "Cada tarea se muestra redondeada a un decimal; el total se suma con las cifras sin redondear, así que la suma de la lista puede diferir del total en 0,1."
+ },
+ "restricciones_por_dia": {
+  "2026-12-15": {
+   "corte": "2026-12-15 19:30",
+   "detectadas": 12,
+   "detectadas_por_tipo": {
+    "material": 4,
+    "subcontrato": 3,
+    "tarea_previa": 2,
+    "protocolo": 1,
+    "mano_obra": 1,
+    "equipo": 1
+   },
+   "de_dias_anteriores": 0,
+   "en_juego": 12,
+   "al_corte": {
+    "liberada_por_respuesta": 5,
+    "liberada_por_dato": 0,
+    "liberada_por_orden": 0,
+    "escalada": 3,
+    "con_reserva": 3,
+    "vencida": 1,
+    "en_seguimiento": 0
+   },
+   "al_corte_detalle": {
+    "liberada_por_respuesta": [
+     {
+      "restriccion": "RES-0002",
+      "tarea_id": "T-011",
+      "tipo": "subcontrato",
+      "hora": "18:40",
+      "origen": "revision_plan",
+      "tras_recordatorio": true,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:00",
+      "respondio": "Subcontrato de carpintería (puertas y ventanas)"
+     },
+     {
+      "restriccion": "RES-0003",
+      "tarea_id": "T-012",
+      "tipo": "subcontrato",
+      "hora": "18:40",
+      "origen": "revision_plan",
+      "tras_recordatorio": true,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:00",
+      "respondio": "Subcontrato de carpintería (puertas y ventanas)"
+     },
+     {
+      "restriccion": "RES-0004",
+      "tarea_id": "T-013",
+      "tipo": "subcontrato",
+      "hora": "18:40",
+      "origen": "revision_plan",
+      "tras_recordatorio": true,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:00",
+      "respondio": "Subcontrato de carpintería (puertas y ventanas)"
+     },
+     {
+      "restriccion": "RES-0007",
+      "tarea_id": "T-028",
+      "tipo": "mano_obra",
+      "hora": "18:08",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:00",
+      "respondio": "Capataz de cerámica"
+     },
+     {
+      "restriccion": "RES-0008",
+      "tarea_id": "T-029",
+      "tipo": "equipo",
+      "hora": "18:20",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:00",
+      "respondio": "Jefe de terreno"
+     }
+    ],
+    "liberada_por_dato": [],
+    "liberada_por_orden": [],
+    "escalada": [
+     {
+      "restriccion": "RES-0006",
+      "tarea_id": "T-023",
+      "tipo": "protocolo",
+      "hora": "19:00",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": true,
+      "detectada": "2026-12-15 18:00"
+     },
+     {
+      "restriccion": "RES-0010",
+      "tarea_id": "T-036",
+      "tipo": "material",
+      "hora": "18:12",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": true,
+      "escalada": true,
+      "detectada": "2026-12-15 18:00"
+     },
+     {
+      "restriccion": "RES-0011",
+      "tarea_id": "T-042",
+      "tipo": "material",
+      "hora": "18:12",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": true,
+      "escalada": true,
+      "detectada": "2026-12-15 18:00"
+     }
+    ],
+    "con_reserva": [
+     {
+      "restriccion": "RES-0005",
+      "tarea_id": "T-020",
+      "tipo": "tarea_previa",
+      "hora": "18:00",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:00"
+     },
+     {
+      "restriccion": "RES-0009",
+      "tarea_id": "T-030",
+      "tipo": "material",
+      "hora": "18:12",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": true,
+      "escalada": true,
+      "detectada": "2026-12-15 18:00"
+     },
+     {
+      "restriccion": "RES-0012",
+      "tarea_id": "T-017",
+      "tipo": "tarea_previa",
+      "hora": "18:03",
+      "origen": "verificacion",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:03"
+     }
+    ],
+    "vencida": [
+     {
+      "restriccion": "RES-0001",
+      "tarea_id": "T-004",
+      "tipo": "material",
+      "hora": "13:05",
+      "origen": "reporte",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 13:05"
+     }
+    ],
+    "en_seguimiento": []
+   },
+   "liberadas_por_respuesta": 5,
+   "escaladas": 3,
+   "con_reserva": 3,
+   "con_reserva_y_escaladas": 1,
+   "vencidas": 1,
+   "tareas_liberadas_por_respuesta": 9,
+   "tareas_liberadas_detalle": [
+    {
+     "tarea_id": "T-028",
+     "hora": "18:08",
+     "respondio": "Capataz de cerámica",
+     "como": "restricción resuelta (mano_obra, RES-0007)",
+     "hh": 24.0
+    },
+    {
+     "tarea_id": "T-039",
+     "hora": "18:08",
+     "respondio": "Capataz de cerámica",
+     "como": "se destrabó su tarea previa",
+     "hh": 6.4
+    },
+    {
+     "tarea_id": "T-016",
+     "hora": "18:09",
+     "respondio": "Capataz de tabiquería",
+     "como": "tarea previa confirmada por su capataz",
+     "hh": 2.8
+    },
+    {
+     "tarea_id": "T-022",
+     "hora": "18:10",
+     "respondio": "Capataz eléctrico",
+     "como": "tarea previa confirmada por su capataz",
+     "hh": 8.0
+    },
+    {
+     "tarea_id": "T-011",
+     "hora": "18:40",
+     "respondio": "Subcontrato de carpintería (puertas y ventanas)",
+     "como": "restricción resuelta (subcontrato, RES-0002)",
+     "hh": 2.7
+    },
+    {
+     "tarea_id": "T-012",
+     "hora": "18:40",
+     "respondio": "Subcontrato de carpintería (puertas y ventanas)",
+     "como": "restricción resuelta (subcontrato, RES-0003)",
+     "hh": 2.7
+    },
+    {
+     "tarea_id": "T-013",
+     "hora": "18:40",
+     "respondio": "Subcontrato de carpintería (puertas y ventanas)",
+     "como": "restricción resuelta (subcontrato, RES-0004)",
+     "hh": 6.4
+    },
+    {
+     "tarea_id": "T-026",
+     "hora": "18:40",
+     "respondio": "Subcontrato de carpintería (puertas y ventanas)",
+     "como": "se destrabó su tarea previa",
+     "hh": 3.2
+    },
+    {
+     "tarea_id": "T-027",
+     "hora": "18:40",
+     "respondio": "Subcontrato de carpintería (puertas y ventanas)",
+     "como": "se destrabó su tarea previa",
+     "hh": 3.2
+    }
+   ],
+   "hh_destrabadas": 59.3,
+   "regla_hh": "trabajadores × 8 h × jornadas del primer día (máximo 1) de cada tarea que una respuesta liberó antes de partir y que no volvió a bloquearse"
+  },
+  "2026-12-16": {
+   "corte": "2026-12-16 19:30",
+   "detectadas": 2,
+   "detectadas_por_tipo": {
+    "tarea_previa": 2
+   },
+   "de_dias_anteriores": 6,
+   "en_juego": 8,
+   "al_corte": {
+    "liberada_por_respuesta": 0,
+    "liberada_por_dato": 1,
+    "liberada_por_orden": 0,
+    "escalada": 2,
+    "con_reserva": 1,
+    "vencida": 3,
+    "en_seguimiento": 1
+   },
+   "al_corte_detalle": {
+    "liberada_por_respuesta": [],
+    "liberada_por_dato": [
+     {
+      "restriccion": "RES-0009",
+      "tarea_id": "T-030",
+      "tipo": "material",
+      "hora": "18:00",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:00"
+     }
+    ],
+    "liberada_por_orden": [],
+    "escalada": [
+     {
+      "restriccion": "RES-0010",
+      "tarea_id": "T-036",
+      "tipo": "material",
+      "hora": "18:12",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": true,
+      "escalada": true,
+      "detectada": "2026-12-15 18:00"
+     },
+     {
+      "restriccion": "RES-0011",
+      "tarea_id": "T-042",
+      "tipo": "material",
+      "hora": "18:12",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": true,
+      "escalada": true,
+      "detectada": "2026-12-15 18:00"
+     }
+    ],
+    "con_reserva": [
+     {
+      "restriccion": "RES-0013",
+      "tarea_id": "T-029",
+      "tipo": "tarea_previa",
+      "hora": "18:00",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-16 18:00"
+     }
+    ],
+    "vencida": [
+     {
+      "restriccion": "RES-0005",
+      "tarea_id": "T-020",
+      "tipo": "tarea_previa",
+      "hora": "18:00",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:00"
+     },
+     {
+      "restriccion": "RES-0006",
+      "tarea_id": "T-023",
+      "tipo": "protocolo",
+      "hora": "19:00",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": true,
+      "detectada": "2026-12-15 18:00"
+     },
+     {
+      "restriccion": "RES-0012",
+      "tarea_id": "T-017",
+      "tipo": "tarea_previa",
+      "hora": "18:03",
+      "origen": "verificacion",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-15 18:03"
+     }
+    ],
+    "en_seguimiento": [
+     {
+      "restriccion": "RES-0014",
+      "tarea_id": "T-042",
+      "tipo": "tarea_previa",
+      "hora": "18:00",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-16 18:00"
+     }
+    ]
+   },
+   "liberadas_por_respuesta": 0,
+   "escaladas": 2,
+   "con_reserva": 1,
+   "con_reserva_y_escaladas": 0,
+   "vencidas": 3,
+   "tareas_liberadas_por_respuesta": 0,
+   "tareas_liberadas_detalle": [],
+   "hh_destrabadas": 0.0,
+   "regla_hh": "trabajadores × 8 h × jornadas del primer día (máximo 1) de cada tarea que una respuesta liberó antes de partir y que no volvió a bloquearse"
+  },
+  "2026-12-17": {
+   "corte": "2026-12-17 19:30",
+   "detectadas": 0,
+   "detectadas_por_tipo": {},
+   "de_dias_anteriores": 4,
+   "en_juego": 4,
+   "al_corte": {
+    "liberada_por_respuesta": 0,
+    "liberada_por_dato": 0,
+    "liberada_por_orden": 0,
+    "escalada": 1,
+    "con_reserva": 1,
+    "vencida": 1,
+    "en_seguimiento": 1
+   },
+   "al_corte_detalle": {
+    "liberada_por_respuesta": [],
+    "liberada_por_dato": [],
+    "liberada_por_orden": [],
+    "escalada": [
+     {
+      "restriccion": "RES-0011",
+      "tarea_id": "T-042",
+      "tipo": "material",
+      "hora": "18:12",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": true,
+      "escalada": true,
+      "detectada": "2026-12-15 18:00"
+     }
+    ],
+    "con_reserva": [
+     {
+      "restriccion": "RES-0010",
+      "tarea_id": "T-036",
+      "tipo": "material",
+      "hora": "18:12",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": true,
+      "escalada": true,
+      "detectada": "2026-12-15 18:00"
+     }
+    ],
+    "vencida": [
+     {
+      "restriccion": "RES-0013",
+      "tarea_id": "T-029",
+      "tipo": "tarea_previa",
+      "hora": "18:00",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-16 18:00"
+     }
+    ],
+    "en_seguimiento": [
+     {
+      "restriccion": "RES-0014",
+      "tarea_id": "T-042",
+      "tipo": "tarea_previa",
+      "hora": "18:00",
+      "origen": "revision_plan",
+      "tras_recordatorio": false,
+      "escalada_al_tiro": false,
+      "escalada": false,
+      "detectada": "2026-12-16 18:00"
+     }
+    ]
+   },
+   "liberadas_por_respuesta": 0,
+   "escaladas": 1,
+   "con_reserva": 1,
+   "con_reserva_y_escaladas": 1,
+   "vencidas": 1,
+   "tareas_liberadas_por_respuesta": 0,
+   "tareas_liberadas_detalle": [],
+   "hh_destrabadas": 0.0,
+   "regla_hh": "trabajadores × 8 h × jornadas del primer día (máximo 1) de cada tarea que una respuesta liberó antes de partir y que no volvió a bloquearse"
+  }
+ },
+ "restricciones_semana": {
+  "nota": "Fotos al corte de las 19:30, de martes a jueves. Cada día, cada restricción en juego (detectada ese día o que venía sin resolver) queda en una sola situación; una que sigue abierta aparece también al día siguiente. `situacion_final` es cómo terminó cada restricción detectada en la semana, al cierre del ensayo (viernes 17:05); «vencida_con_reserva» = la tarea no partió, pero su cuadrilla trabajó en la reserva. Las tareas liberadas por respuesta incluyen las que estaban por confirmar: su capataz confirmó la tarea previa.",
+  "situacion_final": {
+   "vencida": 2,
+   "liberada_por_respuesta": 5,
+   "vencida_con_reserva": 4,
+   "liberada_por_dato": 1,
+   "escalada": 1,
+   "en_seguimiento": 1
+  },
+  "total": 14,
+  "detectadas": 14,
+  "liberadas_por_respuesta": 5,
+  "tareas_liberadas_por_respuesta": 9,
+  "hh_destrabadas_al_corte": 59.3,
+  "diferencia_con_hh_destrabadas": "Al corte de las 19:30 se cuentan 9 tareas que una respuesta dejó liberadas (59,3 HH). `hh_destrabadas` (52,9 HH en 8 tareas) cuenta solo las que partieron en la semana; no partieron en la semana: T-039. La que vale para el jurado es `hh_destrabadas`."
+ },
+ "relato_martes": {
+  "texto": "De 12 restricciones detectadas el martes (10 en la revisión de las 18:00, 1 por la imagen del recinto y 1 por un reporte del capataz), 5 se liberaron por WhatsApp antes de las 19:30 (3 después del recordatorio de las 18:30), 3 quedaron con reserva para su cuadrilla (1 de ellas también escalada) y 3 llegaron al jefe de terreno (1 en el único mensaje de las 19:00 y 2 al tiro, cuando bodega dijo que no había pedido). 1 era de una tarea del mismo martes que ya no partió (T-004).",
+  "detectadas": 12,
+  "por_origen": {
+   "revision_plan": 10,
+   "verificacion": 1,
+   "reporte": 1
+  },
+  "liberadas_por_respuesta": 5,
+  "despues_del_recordatorio": 3,
+  "con_reserva": 3,
+  "con_reserva_y_escaladas": 1,
+  "escaladas_19": 1,
+  "escaladas_al_tiro": 2,
+  "vencidas": 1,
+  "en_seguimiento": 0,
+  "tareas_liberadas_por_respuesta": 9,
+  "hh_destrabadas": 59.3
+ },
+ "ppc": {
+  "regla": "Compromisos del plan semanal cumplidos / compromisos del plan semanal. Una tarea del plan adelantada como reserva cuenta en el día en que se hizo; las reservas de la bolsa no entran al PPC y se informan aparte (trabajo de reserva y horas protegidas). Una tarea con diferencia en la imagen sin resolver no cuenta como cumplida.",
+  "semana": {
+   "comprometidas": 38,
+   "cumplidas": 31,
+   "ppc": 82,
+   "por_cerrar": 0,
+   "completa": false
+  },
+  "por_dia": [
+   {
+    "fecha": "2026-12-14",
+    "dia": "lun 14",
+    "comprometidas": 3,
+    "cumplidas": 3,
+    "no_cumplidas": 0,
+    "por_cerrar": 0,
+    "anticipadas": 0,
+    "ppc": 100,
+    "adelantadas": 0,
+    "reservas_bolsa": 0,
+    "reservas_bolsa_hechas": 0,
+    "reservas": 0
+   },
+   {
+    "fecha": "2026-12-15",
+    "dia": "mar 15",
+    "comprometidas": 7,
+    "cumplidas": 5,
+    "no_cumplidas": 2,
+    "por_cerrar": 0,
+    "anticipadas": 0,
+    "ppc": 71,
+    "adelantadas": 0,
+    "reservas_bolsa": 0,
+    "reservas_bolsa_hechas": 0,
+    "reservas": 0
+   },
+   {
+    "fecha": "2026-12-16",
+    "dia": "mié 16",
+    "comprometidas": 15,
+    "cumplidas": 12,
+    "no_cumplidas": 3,
+    "por_cerrar": 0,
+    "anticipadas": 0,
+    "ppc": 80,
+    "adelantadas": 1,
+    "reservas_bolsa": 1,
+    "reservas_bolsa_hechas": 1,
+    "reservas": 2
+   },
+   {
+    "fecha": "2026-12-17",
+    "dia": "jue 17",
+    "comprometidas": 9,
+    "cumplidas": 8,
+    "no_cumplidas": 1,
+    "por_cerrar": 0,
+    "anticipadas": 0,
+    "ppc": 89,
+    "adelantadas": 1,
+    "reservas_bolsa": 0,
+    "reservas_bolsa_hechas": 0,
+    "reservas": 1
+   },
+   {
+    "fecha": "2026-12-18",
+    "dia": "vie 18",
+    "comprometidas": 4,
+    "cumplidas": 3,
+    "no_cumplidas": 1,
+    "por_cerrar": 0,
+    "anticipadas": 0,
+    "ppc": 75,
+    "adelantadas": 0,
+    "reservas_bolsa": 2,
+    "reservas_bolsa_hechas": 2,
+    "reservas": 2
+   },
+   {
+    "fecha": "2026-12-19",
+    "dia": "sáb 19",
+    "comprometidas": 4,
+    "cumplidas": 0,
+    "no_cumplidas": 0,
+    "por_cerrar": 4,
+    "anticipadas": 0,
+    "ppc": null,
+    "adelantadas": 0,
+    "reservas_bolsa": 0,
+    "reservas_bolsa_hechas": 0,
+    "reservas": 0
+   }
+  ],
+  "pareto": [
+   {
+    "causa": "tarea_previa",
+    "nombre": "Tarea previa",
+    "n": 3,
+    "pct": 43,
+    "acumulado_pct": 43
+   },
+   {
+    "causa": "material",
+    "nombre": "Material",
+    "n": 2,
+    "pct": 29,
+    "acumulado_pct": 71
+   },
+   {
+    "causa": "protocolo",
+    "nombre": "Protocolo",
+    "n": 1,
+    "pct": 14,
+    "acumulado_pct": 86
+   },
+   {
+    "causa": "otra",
+    "nombre": "Otra",
+    "n": 1,
+    "pct": 14,
+    "acumulado_pct": 100
+   }
+  ],
+  "pareto_raiz": [
+   {
+    "causa": "material",
+    "nombre": "Material",
+    "n": 3,
+    "pct": 43,
+    "acumulado_pct": 43
+   },
+   {
+    "causa": "protocolo",
+    "nombre": "Protocolo",
+    "n": 2,
+    "pct": 29,
+    "acumulado_pct": 71
+   },
+   {
+    "causa": "otra",
+    "nombre": "Otra",
+    "n": 2,
+    "pct": 29,
+    "acumulado_pct": 100
+   }
+  ],
+  "pareto_raiz_nota": "Cuando la causa inmediata es «tarea previa», se sigue la cadena de dependencias hasta la previa que tuvo un problema propio (su compromiso no cumplido o su restricción sin liberar) y se cuenta esa causa.",
+  "causas_por_origen": [
+   {
+    "origen": "restriccion",
+    "texto": "Deducida de la restricción registrada",
+    "n": 5
+   },
+   {
+    "origen": "reporte",
+    "texto": "La escribió el capataz en su reporte",
+    "n": 1
+   },
+   {
+    "origen": "imagen",
+    "texto": "Imagen del recinto y respuesta del capataz",
+    "n": 1
+   }
+  ],
+  "no_cumplidas": [
+   {
+    "fecha": "2026-12-15",
+    "tarea_id": "T-004",
+    "causa": "material",
+    "detalle": "Reporte del capataz: «No partimos el cielo falso del 302: faltó yeso cartón.»",
+    "confirmada": false,
+    "origen_causa": "reporte",
+    "origen_causa_texto": "La escribió el capataz en su reporte",
+    "origen": "plan_semanal",
+    "causa_raiz": "material",
+    "cadena_raiz": []
+   },
+   {
+    "fecha": "2026-12-15",
+    "tarea_id": "T-010",
+    "causa": "otra",
+    "detalle": "Quedó en estructura (respuesta del capataz a las 18:03 a la pregunta por la imagen).",
+    "confirmada": false,
+    "origen_causa": "imagen",
+    "origen_causa_texto": "Imagen del recinto y respuesta del capataz",
+    "origen": "plan_semanal",
+    "causa_raiz": "otra",
+    "cadena_raiz": []
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-017",
+    "causa": "tarea_previa",
+    "detalle": "T-010 no está terminada: la imagen de las 17:15 muestra estructura.",
+    "confirmada": false,
+    "origen_causa": "restriccion",
+    "origen_causa_texto": "Deducida de la restricción registrada",
+    "origen": "plan_semanal",
+    "causa_raiz": "otra",
+    "cadena_raiz": [
+     "T-010"
+    ]
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-020",
+    "causa": "tarea_previa",
+    "detalle": "Depende del cielo del estar 302 (T-004), que está bloqueada.",
+    "confirmada": false,
+    "origen_causa": "restriccion",
+    "origen_causa_texto": "Deducida de la restricción registrada",
+    "origen": "plan_semanal",
+    "causa_raiz": "material",
+    "cadena_raiz": [
+     "T-004"
+    ]
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-023",
+    "causa": "protocolo",
+    "detalle": "El protocolo de instalaciones en tabique no está aprobado: no se puede cerrar.",
+    "confirmada": false,
+    "origen_causa": "restriccion",
+    "origen_causa_texto": "Deducida de la restricción registrada",
+    "origen": "plan_semanal",
+    "causa_raiz": "protocolo",
+    "cadena_raiz": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-029",
+    "causa": "tarea_previa",
+    "detalle": "Depende del tabique del dormitorio 401 (T-023), que está bloqueada.",
+    "confirmada": false,
+    "origen_causa": "restriccion",
+    "origen_causa_texto": "Deducida de la restricción registrada",
+    "origen": "plan_semanal",
+    "causa_raiz": "protocolo",
+    "cadena_raiz": [
+     "T-023"
+    ]
+   },
+   {
+    "fecha": "2026-12-18",
+    "tarea_id": "T-036",
+    "causa": "material",
+    "detalle": "Pasta muro (saco de 25 kg): se necesitan 8 y quedan 5 libres para el viernes (unidad: saco). 5 en bodega = 5 para el viernes.",
+    "confirmada": false,
+    "origen_causa": "restriccion",
+    "origen_causa_texto": "Deducida de la restricción registrada",
+    "origen": "plan_semanal",
+    "causa_raiz": "material",
+    "cadena_raiz": []
+   }
+  ],
+  "trabajo_de_reserva": {
+   "nota": "Aparte del PPC: las tareas de la bolsa no son compromisos del plan semanal.",
+   "bolsa": {
+    "comprometidas": 3,
+    "cerradas": 3,
+    "por_cerrar": 0,
+    "ejecutadas": 3,
+    "tareas": [
+     {
+      "fecha": "2026-12-16",
+      "tarea_id": "TR-05",
+      "estado": "cumplida",
+      "cambio_id": "CP-0003"
+     },
+     {
+      "fecha": "2026-12-18",
+      "tarea_id": "TR-01",
+      "estado": "cumplida",
+      "cambio_id": "CP-0005"
+     },
+     {
+      "fecha": "2026-12-18",
+      "tarea_id": "TR-06",
+      "estado": "cumplida",
+      "cambio_id": "CP-0006"
+     }
+    ]
+   },
+   "adelantadas": {
+    "n": 2,
+    "cumplidas": 2,
+    "tareas": [
+     {
+      "fecha": "2026-12-16",
+      "tarea_id": "T-035",
+      "estado": "cumplida"
+     },
+     {
+      "fecha": "2026-12-17",
+      "tarea_id": "T-034",
+      "estado": "cumplida"
+     }
+    ],
+    "nota": "Son del plan semanal: cuentan en el PPC el día en que se hicieron."
+   }
+  },
+  "anteriores": [
+   {
+    "semana_inicio": "2026-11-23",
+    "comprometidas": 52,
+    "cumplidas": 30,
+    "ppc": 58,
+    "causas": {
+     "material": 8,
+     "tarea_previa": 6,
+     "subcontrato": 4,
+     "cuadrilla": 2,
+     "equipo": 1,
+     "protocolo": 1
+    },
+    "regla": "plan semanal (sin reservas de la bolsa)"
+   },
+   {
+    "semana_inicio": "2026-11-30",
+    "comprometidas": 48,
+    "cumplidas": 29,
+    "ppc": 60,
+    "causas": {
+     "material": 7,
+     "tarea_previa": 5,
+     "subcontrato": 3,
+     "protocolo": 2,
+     "clima": 1,
+     "otra": 1
+    },
+    "regla": "plan semanal (sin reservas de la bolsa)"
+   },
+   {
+    "semana_inicio": "2026-12-07",
+    "comprometidas": 45,
+    "cumplidas": 28,
+    "ppc": 62,
+    "causas": {
+     "material": 6,
+     "tarea_previa": 5,
+     "subcontrato": 3,
+     "equipo": 2,
+     "otra": 1
+    },
+    "regla": "plan semanal (sin reservas de la bolsa)"
+   }
+  ],
+  "semana_anterior_ppc": 62,
+  "martes_1930": {
+   "hora": "2026-12-15 19:30",
+   "dia": {
+    "fecha": "2026-12-15",
+    "comprometidas": 7,
+    "cumplidas": 5,
+    "no_cumplidas": 2,
+    "ppc": 71
+   },
+   "semana": {
+    "comprometidas": 10,
+    "cumplidas": 8,
+    "ppc": 80,
+    "por_cerrar": 0,
+    "completa": false
+   },
+   "no_cumplidas": [
+    [
+     "T-004",
+     "material",
+     "reporte"
+    ],
+    [
+     "T-010",
+     "otra",
+     "imagen"
+    ]
+   ]
+  },
+  "referencia_no_es_ppc": {
+   "cumplidas": 34,
+   "comprometidas": 41,
+   "ppc": 83,
+   "nota": "Si se contaran las reservas de la bolsa como compromisos. NO es el PPC: es la cifra que se publicaba antes de la decisión de ESPEC §15.7."
+  },
+  "trazabilidad": [
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-011",
+    "partio_por": "respuesta",
+    "codigo": "RES-0002",
+    "como": "restricción resuelta (subcontrato, RES-0002): contestó subcontrato de carpintería (puertas y ventanas) el martes a las 18:40",
+    "cubre": null,
+    "hora": "2026-12-15 18:40",
+    "quien": "PER-SUB-CAR"
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-012",
+    "partio_por": "respuesta",
+    "codigo": "RES-0003",
+    "como": "restricción resuelta (subcontrato, RES-0003): contestó subcontrato de carpintería (puertas y ventanas) el martes a las 18:40",
+    "cubre": null,
+    "hora": "2026-12-15 18:40",
+    "quien": "PER-SUB-CAR"
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-013",
+    "partio_por": "respuesta",
+    "codigo": "RES-0004",
+    "como": "restricción resuelta (subcontrato, RES-0004): contestó subcontrato de carpintería (puertas y ventanas) el martes a las 18:40",
+    "cubre": null,
+    "hora": "2026-12-15 18:40",
+    "quien": "PER-SUB-CAR"
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-016",
+    "partio_por": "respuesta",
+    "codigo": "tarea previa T-009",
+    "como": "tarea previa confirmada por su capataz: contestó capataz de tabiquería el martes a las 18:09",
+    "cubre": null,
+    "hora": "2026-12-15 18:09",
+    "quien": "PER-CAP-TAB"
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-022",
+    "partio_por": "respuesta",
+    "codigo": "tarea previa T-005",
+    "como": "tarea previa confirmada por su capataz: contestó capataz eléctrico el martes a las 18:10",
+    "cubre": null,
+    "hora": "2026-12-15 18:10",
+    "quien": "PER-CAP-ELE"
+   },
+   {
+    "fecha": "2026-12-16",
+    "tarea_id": "T-035",
+    "partio_por": "reserva",
+    "codigo": "CP-0001",
+    "como": "tarea del plan adelantada para cubrir T-020, que no podía partir (cambio CP-0001 aceptado por capataz de pintura)",
+    "cubre": "T-020",
+    "hora": "2026-12-15 19:32",
+    "quien": "PER-CAP-PIN"
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-026",
+    "partio_por": "respuesta",
+    "codigo": "tarea previa T-011",
+    "como": "se destrabó su tarea previa: contestó subcontrato de carpintería (puertas y ventanas) el martes a las 18:40",
+    "cubre": null,
+    "hora": "2026-12-15 18:40",
+    "quien": "PER-SUB-CAR"
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-027",
+    "partio_por": "respuesta",
+    "codigo": "tarea previa T-012",
+    "como": "se destrabó su tarea previa: contestó subcontrato de carpintería (puertas y ventanas) el martes a las 18:40",
+    "cubre": null,
+    "hora": "2026-12-15 18:40",
+    "quien": "PER-SUB-CAR"
+   },
+   {
+    "fecha": "2026-12-17",
+    "tarea_id": "T-034",
+    "partio_por": "reserva",
+    "codigo": "CP-0004",
+    "como": "tarea del plan adelantada para cubrir T-029, que no podía partir (cambio CP-0004 aceptado por capataz de cielos)",
+    "cubre": "T-029",
+    "hora": "2026-12-16 19:32",
+    "quien": "PER-CAP-CIE"
+   },
+   {
+    "fecha": "2026-12-18",
+    "tarea_id": "T-028",
+    "partio_por": "respuesta",
+    "codigo": "RES-0007",
+    "como": "restricción resuelta (mano_obra, RES-0007): contestó capataz de cerámica el martes a las 18:08",
+    "cubre": null,
+    "hora": "2026-12-15 18:08",
+    "quien": "PER-CAP-CER"
+   }
+  ],
+  "que_cifra_es_cual": {
+   "encuadre": "Semana simulada para mostrar los mecanismos; no es un resultado ni una promesa. De las 31 tareas cumplidas, 10 tienen nombre y código de por qué partieron (8 por una respuesta, 2 por una reserva). El piloto lo mide contra la línea base de la obra (semana 1 solo con cierre).",
+   "ppc_semana": "82 % = 31 de 38 compromisos del plan semanal cumplidos (lunes a viernes). Es el PPC.",
+   "ppc_martes_1930": "71 % el martes (5 de 7) y 80 % la semana hasta ese momento (8 de 10): lo que muestra la pantalla Semana a las 19:30 del martes en la demo.",
+   "semanas_anteriores": "58 % · 60 % · 62 %: misma regla (plan semanal; esas semanas no tenían reservas de la bolsa).",
+   "trabajo_de_reserva": "3 tareas de la bolsa ejecutadas como reserva (TR-05, TR-01, TR-06): fuera del PPC. 2 tareas del plan adelantadas (T-035, T-034): sí cuentan en el PPC.",
+   "hh_protegidas": "33,2 horas de cuadrilla protegidas por las 4 reservas aceptadas que cubrieron una tarea bloqueada (trabajadores × 8 h × min(1, jornadas cubiertas), la misma fórmula de horas-hombre de todo el producto, ESPEC §17.6). Reservas aceptadas en total: 5 (TR-06 llenó un día sin carga y no suma horas protegidas).",
+   "adelantadas": "Una tarea del plan adelantada como reserva reordena la semana, no suma trabajo: sus horas protegidas cuentan el día que la cuadrilla habría perdido, y el hueco que deja en su día original se llena con la bolsa de reservas en el corte de las 19:30 (ESPEC §17.7, ver bolsa_sin_carga). En el PPC cuenta una sola vez, el día en que se hizo.",
+   "trazabilidad": "De las 31 tareas cumplidas del plan, 10 partieron por una respuesta (8) o una reserva (2); cada una con su código en ppc.trazabilidad.",
+   "por_cerrar": "sáb 19: 4 compromisos del plan por cerrar. El ensayo termina el viernes 18 a las 17:00, antes de ese día: por eso no están en los 38 y entran al PPC cuando se cierre esa jornada."
+  }
+ },
+ "causas": [
+  {
+   "causa": "tarea_previa",
+   "nombre": "Tarea previa",
+   "n": 3,
+   "pct": 43,
+   "acumulado_pct": 43
+  },
+  {
+   "causa": "material",
+   "nombre": "Material",
+   "n": 2,
+   "pct": 29,
+   "acumulado_pct": 71
+  },
+  {
+   "causa": "protocolo",
+   "nombre": "Protocolo",
+   "n": 1,
+   "pct": 14,
+   "acumulado_pct": 86
+  },
+  {
+   "causa": "otra",
+   "nombre": "Otra",
+   "n": 1,
+   "pct": 14,
+   "acumulado_pct": 100
+  }
+ ],
+ "cambios_programa": {
+  "aceptados": 5,
+  "propuestos": 0,
+  "rechazados": 0,
+  "sin_efecto": 1,
+  "archivos": [
+   "D:\\AGENTE CCHC\\producto_final\\demo\\cambios_programa.csv",
+   "D:\\AGENTE CCHC\\producto_final\\demo\\cambios_programa.xml"
+  ]
+ },
+ "embudos": {
+  "T-017": {
+   "tarea": "T-017",
+   "fecha": "2026-12-16",
+   "candidatas": 5,
+   "pasan": [
+    "TR-05",
+    "TR-06"
+   ],
+   "propuesta": "TR-05",
+   "siguiente": "TR-06",
+   "explicacion": "Te propongo el cielo del pasillo del piso 4 (TR-05) porque es de la bolsa de reservas, está a 1 piso, tiene material y ese día tiene todo listo (recinto libre, tarea previa terminada, cuadrilla y equipo).",
+   "hh_protegidas": 8.4,
+   "descartadas": {
+    "T-029": "Secuencia · predecesoras terminadas: T-023 (el tabique del dormitorio 401) no está terminada; programada para el miércoles",
+    "T-034": "Espacio · recinto libre: ocupado el miércoles por T-024",
+    "T-041": "Secuencia · predecesoras terminadas: T-032 (el tabique del dormitorio 402) no está terminada; programada para el jueves"
+   }
+  },
+  "T-020": {
+   "tarea": "T-020",
+   "fecha": "2026-12-16",
+   "candidatas": 9,
+   "pasan": [
+    "T-035",
+    "T-031",
+    "TR-01"
+   ],
+   "propuesta": "T-035",
+   "siguiente": "T-031",
+   "explicacion": "Te propongo la segunda mano del pasillo del piso 2 (T-035) porque es de tu plan (adelantas la del viernes) y es la que tiene menos holgura (1 día).",
+   "hh_protegidas": 11.5,
+   "descartadas": {
+    "T-030": "Solidez · material: pasta muro: pide 13 sacos y quedan 0 después de asignar el plan (no alcanza); látex: pide 1 tineta y quedan 13 después de asignar el plan",
+    "T-036": "Solidez · material: pasta muro: pide 8 sacos y quedan 0 después de asignar el plan (no alcanza); látex: pide 1 tineta y quedan 13 después de asignar el plan",
+    "T-042": "Solidez · material: pasta muro: pide 13 sacos y quedan 0 después de asignar el plan (no alcanza); látex: pide 1 tineta y quedan 13 después de asignar el plan",
+    "TR-02": "Tamaño · al menos media jornada: 43,2 m2 ÷ 110 por día = 0,39 jornada",
+    "TR-03": "Tamaño · al menos media jornada: 31,2 m2 ÷ 110 por día = 0,28 jornada",
+    "TR-04": "Tamaño · al menos media jornada: 18,2 m2 ÷ 110 por día = 0,17 jornada"
+   }
+  },
+  "T-023": {
+   "tarea": "T-023",
+   "fecha": "2026-12-16",
+   "candidatas": 10,
+   "pasan": [],
+   "propuesta": null,
+   "siguiente": null,
+   "explicacion": "Para la cuadrilla de tabiquería no hay reserva para el miércoles: ninguna de sus 10 candidatas pasa los filtros (4 bajo media jornada, 4 sin material, 2 con el recinto ocupado); T-032 de 0,35 jornada, T-033 de 0,48, TR-09 de 0,23 y TR-12 de 0,23 pasan toda la receta, pero cada una es de menos de media jornada (juntas suman 1,29 jornada). Lo escalo al jefe de terreno, que decide si reasigna, avisa que no vengan o deja el día.",
+   "hh_protegidas": 0,
+   "descartadas": {
+    "T-032": "Tamaño · al menos media jornada: 15,6 m2 ÷ 45 por día = 0,35 jornada",
+    "T-033": "Tamaño · al menos media jornada: 21,6 m2 ÷ 45 por día = 0,48 jornada",
+    "T-037": "Espacio · recinto libre: ocupado el miércoles por T-021",
+    "T-038": "Espacio · recinto libre: ocupado el miércoles por T-022",
+    "TR-07": "Solidez · material: montante y canal metálico: pide 20 tiras y quedan 10 después de asignar el plan (no alcanza); tornillos para yeso cartón: pide 1 caja y quedan 13 después de asignar el plan",
+    "TR-08": "Solidez · material: montante y canal metálico: pide 15 tiras y quedan 10 después de asignar el plan (no alcanza); tornillos para yeso cartón: pide 1 caja y quedan 13 después de asignar el plan",
+    "TR-09": "Tamaño · al menos media jornada: 9,1 m2 ÷ 40 por día = 0,23 jornada",
+    "TR-10": "Solidez · material: montante y canal metálico: pide 20 tiras y quedan 10 después de asignar el plan (no alcanza); tornillos para yeso cartón: pide 1 caja y quedan 13 después de asignar el plan",
+    "TR-11": "Solidez · material: montante y canal metálico: pide 15 tiras y quedan 10 después de asignar el plan (no alcanza); tornillos para yeso cartón: pide 1 caja y quedan 13 después de asignar el plan",
+    "TR-12": "Tamaño · al menos media jornada: 9,1 m2 ÷ 40 por día = 0,23 jornada"
+   }
+  }
+ },
+ "bolsa": {
+  "fecha": "2026-12-16",
+  "total": 12,
+  "pasan": [
+   "TR-01",
+   "TR-05",
+   "TR-06"
+  ]
+ },
+ "reparto_martes": {
+  "T-017": "TR-05",
+  "T-020": "T-035",
+  "T-023": null
+ },
+ "bolsa_sin_carga": {
+  "regla": "En el corte de las 19:30, a la cuadrilla que el plan semanal esperaba en obra y que tiene menos de media jornada de carga al día siguiente se le propone trabajo de la bolsa, con la misma regla de la reserva. Decide su capataz. Es trabajo de reserva: no entra al PPC.",
+  "por_dia": {
+   "2026-12-16": [
+    {
+     "cuadrilla": "CUA-CER",
+     "cuadrilla_nombre": "Cerámica",
+     "carga_jornadas": 0.19,
+     "tareas": [
+      "T-014"
+     ],
+     "propuesta": null,
+     "cambio": null,
+     "pasan": [],
+     "estado": null
+    }
+   ],
+   "2026-12-17": [],
+   "2026-12-18": [
+    {
+     "cuadrilla": "CUA-CIE",
+     "cuadrilla_nombre": "Cielos",
+     "carga_jornadas": 0.0,
+     "tareas": [],
+     "propuesta": "TR-06",
+     "cambio": "CP-0006",
+     "pasan": [
+      "TR-06"
+     ],
+     "estado": "aceptado"
+    },
+    {
+     "cuadrilla": "CUA-TAB",
+     "cuadrilla_nombre": "Tabiquería",
+     "carga_jornadas": 0.4,
+     "tareas": [
+      "T-037",
+      "T-038"
+     ],
+     "propuesta": null,
+     "cambio": null,
+     "pasan": [],
+     "estado": null
+    }
+   ]
+  },
+  "aceptadas": 1
+ },
+ "fuentes": [
+  {
+   "fuente": "programa",
+   "estado": "al_dia",
+   "ultima": "2026-12-12 13:05",
+   "frecuencia": "semanal"
+  },
+  {
+   "fuente": "receta",
+   "estado": "al_dia",
+   "ultima": "2026-11-30 09:00",
+   "frecuencia": "al partir"
+  },
+  {
+   "fuente": "stock",
+   "estado": "al_dia",
+   "ultima": "2026-12-15 17:30",
+   "frecuencia": "semanal"
+  },
+  {
+   "fuente": "ordenes_compra",
+   "estado": "al_dia",
+   "ultima": "2026-12-15 17:30",
+   "frecuencia": "semanal"
+  },
+  {
+   "fuente": "protocolos",
+   "estado": "al_dia",
+   "ultima": "2026-12-14 17:30",
+   "frecuencia": "semanal"
+  },
+  {
+   "fuente": "avance",
+   "estado": "al_dia",
+   "ultima": "2026-12-18 16:50",
+   "frecuencia": "diaria, por WhatsApp"
+  },
+  {
+   "fuente": "cuadrillas",
+   "estado": "al_dia",
+   "ultima": "2026-12-15 18:08",
+   "frecuencia": "diaria, por WhatsApp"
+  },
+  {
+   "fuente": "subcontratos",
+   "estado": "al_dia",
+   "ultima": "2026-12-15 18:40",
+   "frecuencia": "diaria, por WhatsApp"
+  }
+ ],
+ "stock_sospechoso": [
+  "El martes 15, según el avance se debieron usar 3 artefactos sanitarios y bodega registra 1 salida: revisar."
+ ],
+ "homologacion": {
+  "confirmadas": 42,
+  "propuestas": 0,
+  "rechazadas": 1
+ },
+ "omitidos": []
+}

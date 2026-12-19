@@ -20,6 +20,7 @@ def obra(tmp_path, monkeypatch):
     monkeypatch.setenv("IA_APAGADA", "1")
     for k, v in ENV.items():
         monkeypatch.setenv(k, v)
+    monkeypatch.setenv("TELEFONOS_REALES", "PER-CAP-TAB:56911112222")
     monkeypatch.setattr(whatsapp, "_espaciar", lambda destino: None)
     demo.reiniciar("demo")
     with abrir() as c:
@@ -113,6 +114,13 @@ def test_boton_vuelve_con_el_id_del_mensaje(obra):
         {"id": "wamid.B", "from": "56911112222", "type": "interactive",
          "interactive": {"button_reply": {"id": f"{pregunta}|Dormitorio", "title": "Dormitorio"}}}]}}]}]}
     whatsapp.procesar(boton)
+    # D1 (ESPEC §20): lo leído queda por confirmar; el «Sí, correcto» también vuelve con el id del mensaje
+    with abrir() as c:
+        assert not c.execute("SELECT 1 FROM reporte_tarea WHERE reporte_id='REP-002'").fetchone()
+        lectura = c.execute("SELECT id FROM mensajes WHERE clave LIKE 'confirmar:REP-002%'").fetchone()[0]
+    whatsapp.procesar({"object": "whatsapp_business_account", "entry": [{"changes": [{"value": {"messages": [
+        {"id": "wamid.C", "from": "56911112222", "type": "interactive",
+         "interactive": {"button_reply": {"id": f"{lectura}|Sí, correcto", "title": "Sí, correcto"}}}]}}]}]})
     with abrir() as c:
         assert [tuple(r) for r in c.execute("SELECT tarea_id FROM reporte_tarea WHERE reporte_id='REP-002' ORDER BY 1")] == \
             [("T-008",), ("T-010",)]
@@ -123,6 +131,80 @@ def test_numero_no_registrado_no_entra(obra):
     assert salida == [("desconocido", "56900000000")]
     with abrir() as c:
         assert c.execute("SELECT count(*) FROM mensajes WHERE direccion='entrante'").fetchone()[0] == 0
+
+
+def test_solo_se_escribe_a_telefonos_reales(obra):
+    """Un destino fuera de TELEFONOS_REALES no llega a la red: el mensaje queda en la bandeja."""
+    vistas = []
+    cliente = httpx.Client(transport=httpx.MockTransport(lambda r: vistas.append(r) or httpx.Response(200, json={})))
+    with pytest.raises(whatsapp.WhatsAppError):
+        whatsapp.enviar(mensaje(chat_id="+56 9 3333 4444"), cliente=cliente)
+    assert vistas == []
+
+
+def test_chat_id_viejo_en_la_base_no_basta_para_entrar(obra, monkeypatch):
+    """Si el teléfono salió de TELEFONOS_REALES, aunque la base lo conserve, su mensaje se ignora."""
+    monkeypatch.setenv("TELEFONOS_REALES", "PER-JT:56955556666")
+    salida = whatsapp.procesar(carga_texto("Terminamos los tabiques del 301 y del 302.", ident="wamid.V"))
+    assert salida == [("desconocido", "56911112222")]
+    with abrir() as c:
+        assert c.execute("SELECT count(*) FROM mensajes WHERE direccion='entrante'").fetchone()[0] == 0
+
+
+def test_numero_ajeno_no_recibe_respuesta(obra, monkeypatch):
+    """El número de prueba puede estar compartido con otra app: a un contacto ajeno no se le contesta."""
+    enviados = []
+    monkeypatch.setattr(whatsapp, "enviar", lambda *a, **k: enviados.append(a))
+    whatsapp.procesar(carga_texto("Hola", ident="wamid.W", telefono="56977778888"))
+    assert enviados == []
+
+
+def test_ventana_cerrada_abre_con_una_sola_plantilla_por_dia(obra):
+    plantillas = []
+
+    def responder(req):
+        cuerpo = json.loads(req.content)
+        if cuerpo["type"] == "template":
+            plantillas.append(cuerpo)
+            return httpx.Response(200, json={})
+        return httpx.Response(400, json={"error": {"code": 131047}})
+    cliente = httpx.Client(transport=httpx.MockTransport(responder))
+    for _ in range(3):
+        with pytest.raises(whatsapp.WhatsAppError):
+            whatsapp.enviar(mensaje(), cliente=cliente)
+    assert len(plantillas) == 1
+
+
+def _adjunto(tipo, ident, cuerpo):
+    return {"object": "whatsapp_business_account", "entry": [{"changes": [{"value": {"messages": [
+        {"id": ident, "from": "56911112222", "type": tipo, tipo: cuerpo}]}}]}]}
+
+
+def test_foto_con_texto_se_lee_y_sin_texto_recibe_respuesta(obra):
+    """Una foto, un documento o un sticker nunca reciben silencio (R4, arquitectura B6)."""
+    whatsapp.procesar(_adjunto("image", "wamid.F1", {"id": "1", "caption": "Terminamos los tabiques del 301 y del 302."}))
+    with abrir() as c:
+        assert c.execute("SELECT count(*) FROM mensajes WHERE direccion='entrante' AND persona_id='PER-CAP-TAB'").fetchone()[0] == 1
+    for i, (tipo, cuerpo) in enumerate((("sticker", {"id": "2"}), ("document", {"id": "3"}), ("location", {"latitude": 1}))):
+        with abrir() as c:
+            antes = c.execute("SELECT count(*) FROM mensajes WHERE direccion='saliente' AND persona_id='PER-CAP-TAB' "
+                              "AND texto LIKE 'Recibí tu%'").fetchone()[0]
+        whatsapp.procesar(_adjunto(tipo, f"wamid.F{i + 2}", cuerpo))
+        with abrir() as c:
+            assert c.execute("SELECT count(*) FROM mensajes WHERE direccion='saliente' AND persona_id='PER-CAP-TAB' "
+                             "AND texto LIKE 'Recibí tu%'").fetchone()[0] == antes + 1
+
+
+def test_sin_lanzador_en_vivo_no_hay_telefonos_reales_ni_whatsapp():
+    """Aunque .env.whatsapp traiga CANAL=whatsapp y TELEFONOS_REALES, sin CANCHA_EN_VIVO=1 no se usan."""
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    entorno = {k: v for k, v in os.environ.items() if k not in ("CANAL", "TELEFONOS_REALES", "CANCHA_EN_VIVO")}
+    salida = subprocess.run([sys.executable, "-c", "import os, config; print(config.CANAL, bool(os.environ.get('TELEFONOS_REALES')))"],
+                            cwd=Path(__file__).resolve().parent.parent, env=entorno, capture_output=True, text=True, check=True)
+    assert salida.stdout.split() == ["bandeja", "False"]
 
 
 def test_audio_se_descarga_de_un_dominio_de_meta_y_va_sin_codecs(obra):
@@ -141,3 +223,67 @@ def test_audio_se_descarga_de_un_dominio_de_meta_y_va_sin_codecs(obra):
         return httpx.Response(200, json={"url": "https://sitio-raro.example/a.ogg", "file_size": 1})
     with pytest.raises(whatsapp.WhatsAppError):
         whatsapp.descargar_audio({"id": "12345"}, cliente=httpx.Client(transport=httpx.MockTransport(malo)))
+
+
+def _pagina_ogg(posicion, cuerpo):
+    return b"OggS" + b"\x00\x00" + posicion.to_bytes(8, "little") + b"\x00" * 12 + bytes([1, len(cuerpo)]) + cuerpo
+
+
+def test_nota_de_voz_real_queda_marcada_con_su_duracion_para_el_escenario(obra, monkeypatch):
+    """/escenario muestra la nota de voz como burbuja de audio: el entrante queda con ajustes['voz:MSG-…']."""
+    import voz.transcribir
+    cabeza = b"OpusHead" + bytes([1, 1]) + (312).to_bytes(2, "little") + b"\x00" * 7
+    ogg = _pagina_ogg(0, cabeza) + _pagina_ogg(312 + 8 * 48000, b"\x00" * 20)
+    assert whatsapp.duracion_ogg(ogg) == 8
+    assert whatsapp.duracion_ogg(b"no es ogg") == 0
+    monkeypatch.setattr(whatsapp, "descargar_audio", lambda medio, env=None: (ogg, "audio/ogg"))
+    monkeypatch.setattr(voz.transcribir, "transcribir", lambda audio, mime: "Terminamos los tabiques del 301 y del 302.")
+    whatsapp.procesar(_adjunto("audio", "wamid.VOZ1", {"id": "99", "voice": True}))
+    with abrir() as c:
+        mid = c.execute("SELECT id FROM mensajes WHERE direccion='entrante' AND persona_id='PER-CAP-TAB'").fetchone()[0]
+        assert json.loads(c.execute("SELECT valor FROM ajustes WHERE clave=?", (f"voz:{mid}",)).fetchone()[0]) == {"seg": 8}
+
+
+def test_escribiendo_marca_leido_solo_en_vivo_y_nunca_lanza(obra, monkeypatch):
+    """«escribiendo…» mientras transcribe: lleva el id del mensaje; fuera de en_vivo no sale a la red."""
+    monkeypatch.delenv("CANCHA_EN_VIVO", raising=False)
+    assert whatsapp.escribiendo("wamid.HBgL123456") is False
+    vistas = []
+    cliente = httpx.Client(transport=httpx.MockTransport(lambda r: vistas.append(json.loads(r.content)) or httpx.Response(200, json={})))
+    assert whatsapp.escribiendo("wamid.HBgL123456", cliente=cliente) is True
+    assert vistas[0] == {"messaging_product": "whatsapp", "status": "read", "message_id": "wamid.HBgL123456",
+                         "typing_indicator": {"type": "text"}}
+    assert whatsapp.escribiendo("mal id con espacios", cliente=cliente) is False
+    roto = httpx.Client(transport=httpx.MockTransport(lambda r: (_ for _ in ()).throw(httpx.ConnectError("sin red"))))
+    assert whatsapp.escribiendo("wamid.HBgL123456", cliente=roto) is False
+
+
+def test_autorizado_en_obra_vale_solo_en_vivo(obra, monkeypatch):
+    """ESPEC §24.4: «Autorizar WhatsApp» en /obra suma el teléfono a los permitidos, pero solo con CANCHA_EN_VIVO=1."""
+    from agente.db import aplicar_telefonos
+    with abrir() as c:
+        c.execute("UPDATE personas SET telefono='+56 9 7777 1234', whatsapp_autorizado=1 WHERE id='PER-JT'")
+        semilla = c.execute("SELECT count(*) FROM personas WHERE whatsapp_autorizado=1").fetchone()[0]
+    assert semilla == 1                    # nadie de la semilla queda autorizado solo
+    monkeypatch.delenv("CANCHA_EN_VIVO", raising=False)
+    assert "56977771234" not in whatsapp.permitidos()
+    monkeypatch.setenv("CANCHA_EN_VIVO", "1")
+    assert {"56977771234", "56911112222"} <= whatsapp.permitidos()
+    aplicar_telefonos()
+    with abrir() as c:
+        assert c.execute("SELECT chat_id FROM personas WHERE id='PER-JT'").fetchone()[0] == "+56 9 7777 1234"
+        c.execute("UPDATE personas SET activo=0 WHERE id='PER-JT'")
+    assert "56977771234" not in whatsapp.permitidos()
+
+
+def test_un_error_interno_nunca_deja_al_telefono_en_silencio(obra, monkeypatch):
+    """R7 en_vivo #1: si algo revienta al leer (por ejemplo con el modelo encendido), igual sale una respuesta."""
+    import canal.entrantes as entrantes
+
+    def revienta(*a, **k):
+        raise KeyError("parciales")
+    monkeypatch.setattr(entrantes, "registrar_entrante", revienta)
+    whatsapp.procesar(carga_texto("el baño quedó a medias", ident="wamid.ERR1"))
+    with abrir() as c:
+        textos = [r[0] for r in c.execute("SELECT texto FROM mensajes WHERE direccion='saliente' AND persona_id='PER-CAP-TAB'")]
+    assert any("No alcancé a leer bien tu mensaje" in t for t in textos), textos

@@ -1,0 +1,123 @@
+/* Cancha Lista · simulador de la obra: teléfonos con forma de WhatsApp, reloj con saltos e inyector de escenarios. */
+body.sim { height: 100vh; overflow: hidden; background: var(--bg); margin: 0; }
+#sim { height: 100vh; display: flex; flex-direction: column; }
+.sim-barra { display: flex; align-items: center; gap: .8rem; padding: .55rem 1rem; background: var(--surface); border-bottom: 1px solid var(--line); flex-wrap: wrap; position: relative; z-index: 5; flex: none; }
+.sim-barra .estado-agente { display: inline-flex; align-items: center; gap: .45rem; height: 2.1rem; padding: 0 .75rem; border-radius: var(--radius-sm); font-weight: 620; font-size: max(var(--fs-min), calc(.84rem * var(--fs-k)));
+  border: 1px solid var(--ok-line); background: var(--ok-bg); color: var(--ok); white-space: nowrap; }
+.sim-barra .estado-agente .pulso { width: .55rem; height: .55rem; border-radius: 50%; background: var(--ok-dot); animation: latido 1.8s infinite; }
+.sim-barra .estado-agente.silencio { border-color: var(--gray-line); background: var(--gray-bg); color: var(--gray); }
+.sim-barra .estado-agente.silencio .pulso { background: var(--gray-dot); animation: none; }
+.sim-marca { display: flex; align-items: center; gap: .6rem; }
+.sim-marca .logo { width: 2.1rem; height: 2.1rem; }
+.sim-marca b { font-family: var(--font-display); font-size: 1.05rem; display: block; line-height: 1.1; }
+.sim-marca span { font-size: max(var(--fs-min), calc(.74rem * var(--fs-k))); color: var(--muted); }
+.sim-reloj { display: flex; align-items: center; gap: .6rem; padding: .3rem .8rem; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface-2); }
+.sim-reloj .hora { font-family: var(--font-display); font-weight: 760; font-size: 1.7rem; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
+.sim-reloj .fecha { font-size: max(var(--fs-min), calc(.76rem * var(--fs-k))); color: var(--muted); line-height: 1.2; }
+.sim-reloj .fecha b { display: block; color: var(--ink-2); font-size: max(var(--fs-min), calc(.82rem * var(--fs-k))); }
+.saltos { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; order: 10; width: 100%; padding-top: .45rem; border-top: 1px dashed var(--line); }
+.saltos > .rot { font-size: max(var(--fs-min), calc(.74rem * var(--fs-k))); color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; margin-right: .35rem; }
+.saltos .salto { flex: 1 1 0; max-width: 9.5rem; }
+.salto { display: grid; justify-items: center; gap: 0; padding: .25rem .6rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); cursor: pointer; min-width: 3.9rem;
+  transition: background var(--t), border-color var(--t), transform var(--t); }
+.salto b { font-variant-numeric: tabular-nums; font-size: .92rem; line-height: 1.2; }
+.salto span { font-size: max(var(--fs-min), calc(.64rem * var(--fs-k))); color: var(--muted); white-space: nowrap; }
+.salto:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-soft); }
+.salto:active:not([disabled]) { transform: translateY(1px); }
+.salto[disabled] { opacity: .38; cursor: default; }
+.salto.siguiente { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-accent); }
+.salto.siguiente span { color: color-mix(in srgb, var(--on-accent) 85%, transparent); }
+.salto.ocupado { opacity: .6; pointer-events: none; }
+.sim-der { margin-left: auto; display: flex; gap: .45rem; align-items: center; flex-wrap: wrap; }
+
+.sim-cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; }
+.sim-cuerpo.dividida { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.sim-vista { display: none; border-right: 1px solid var(--line); min-height: 0; }
+.sim-cuerpo.dividida .sim-vista { display: block; }
+.sim-vista iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+
+.sim-cuerpo { grid-template-rows: minmax(0, 1fr); }
+.telefonos { min-height: 0; height: 100%; overflow-x: auto; overflow-y: hidden; padding: .8rem 1rem 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16.5rem, 1fr);
+  grid-template-rows: minmax(0, 1fr); gap: .9rem; align-items: stretch; }
+.sim-cuerpo.dividida .telefonos { overflow-y: auto; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; grid-template-rows: none;
+  grid-auto-rows: minmax(22rem, calc((100% - 2.7rem) / 2)); }
+@media (max-width: 1500px) { .telefonos { grid-auto-columns: minmax(16.5rem, 1fr); } .sim-marca span { display: none; } .sim-reloj .hora { font-size: 1.45rem; } }
+
+/* teléfono */
+.tel { display: flex; flex-direction: column; min-height: 0; }
+.tel-rotulo { display: flex; align-items: center; gap: .45rem; padding: 0 .2rem .45rem; font-size: max(var(--fs-min), calc(.84rem * var(--fs-k))); }
+.tel-rotulo select { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-sm); padding: .28rem .45rem; font-weight: 620; font-size: max(var(--fs-min), calc(.86rem * var(--fs-k))); color: var(--ink); }
+.tel-rotulo .pend { font-size: max(var(--fs-min), calc(.72rem * var(--fs-k))); font-weight: 700; color: var(--on-accent); background: var(--wa-badge); border-radius: var(--radius-pill); padding: .05rem .45rem; font-variant-numeric: tabular-nums; }
+.tel-rotulo .real { font-size: max(var(--fs-min), calc(.68rem * var(--fs-k))); font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius-xs); padding: 0 .35rem; }
+.tel-marco { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: var(--radius-phone); overflow: hidden; border: 7px solid var(--wa-frame); background: var(--wa-frame); font-family: var(--wa-font);
+  box-shadow: var(--shadow-2), inset 0 0 0 1px var(--wa-frame-line); }
+.tel-sup { display: flex; justify-content: space-between; align-items: center; padding: .28rem .9rem .2rem; font-size: calc(.72rem * var(--fs-k)); color: var(--wa-head-ink); background: var(--wa-head); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tel-cab { display: flex; align-items: center; gap: .6rem; padding: .45rem .75rem .55rem; background: var(--wa-head); color: var(--wa-head-ink); border-bottom: 1px solid var(--wa-head-line, transparent); }
+.tel-cab .av { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--wa-avatar-bg); flex: none; overflow: hidden; }
+.tel-cab .av svg, .tel-cab .av img { width: 1.7rem; height: 1.7rem; display: block; }
+.tel-cab b { display: block; font-size: .98rem; font-weight: 620; line-height: 1.15; }
+.tel-cab span { font-size: calc(.72rem * var(--fs-k)); color: var(--wa-meta); }
+.tel-chat { flex: 1; min-height: 0; overflow-y: auto; padding: .7rem .65rem 1rem; background-color: var(--wa-chat);
+  background-image: radial-gradient(var(--wa-chat-dots) 1px, transparent 1.2px); background-size: 14px 14px; display: flex; flex-direction: column; gap: .3rem; }
+.burbuja { max-width: 88%; padding: .4rem .55rem .25rem .6rem; border-radius: var(--wa-radius); font-size: .95rem; line-height: 1.38; color: var(--wa-ink); box-shadow: var(--wa-shadow);
+  white-space: pre-wrap; word-wrap: break-word; position: relative; animation: entra .22s ease-out; }
+.burbuja.agente { align-self: flex-start; background: var(--wa-in); border-top-left-radius: var(--wa-radius-tail); }
+.burbuja.yo { align-self: flex-end; background: var(--wa-out); border-top-right-radius: var(--wa-radius-tail); }
+/* la «colita» de WhatsApp: un triángulo pegado a la esquina de arriba, del color de la burbuja */
+.burbuja.agente::before, .burbuja.yo::before { content: ""; position: absolute; top: 0; width: 8px; height: 13px; }
+.burbuja.agente::before { left: -7px; background: var(--wa-in); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.burbuja.yo::before { right: -7px; background: var(--wa-out); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.burbuja .pie-b { display: flex; justify-content: flex-end; align-items: center; gap: .2rem; font-size: calc(.66rem * var(--fs-k)); color: var(--wa-meta); margin-top: .1rem; font-variant-numeric: tabular-nums; }
+.burbuja .pie-b .ico { width: .95rem; height: .95rem; color: var(--wa-tick); }
+.burbuja .boton-usado { display: inline-block; font-size: calc(.7rem * var(--fs-k)); color: var(--wa-meta); margin-right: .3rem; }
+.botones-wa { align-self: flex-start; width: 88%; display: grid; gap: 3px; margin-top: 0; }   /* respuesta rápida, como WhatsApp Business */
+.botones-wa button { border: 0; background: var(--wa-in); color: var(--wa-btn); font-weight: 500; font-size: .9rem; padding: .5rem .5rem; cursor: pointer; border-radius: var(--wa-radius); box-shadow: var(--wa-shadow); }
+.botones-wa button:hover:not([disabled]) { background: var(--wa-btn-hover); }
+.botones-wa button[disabled] { color: var(--wa-btn-off); cursor: default; }
+.sistema-wa { align-self: center; background: var(--wa-sys-bg); color: var(--wa-sys-ink); font-size: calc(.72rem * var(--fs-k)); padding: .25rem .6rem; border-radius: var(--wa-radius-xs); box-shadow: var(--wa-shadow-soft); margin: .3rem 0; text-align: center; max-width: 92%; }
+.fecha-wa { align-self: center; background: var(--wa-date-bg); color: var(--wa-date-ink); font-size: calc(.72rem * var(--fs-k)); padding: .2rem .65rem; border-radius: var(--wa-radius-xs); box-shadow: var(--wa-shadow-soft); margin: .35rem 0; }
+.tel-escribir { display: flex; gap: .4rem; align-items: center; padding: .45rem .5rem; background: var(--wa-bar); }
+.tel-escribir input { flex: 1; min-width: 0; border: 0; border-radius: var(--wa-radius-field); padding: .55rem .85rem; font-size: .92rem; background: var(--wa-field); color: var(--wa-ink); outline: none; }
+.tel-escribir input:focus { box-shadow: 0 0 0 var(--halo-sm) var(--wa-focus); }
+.tel-escribir input::placeholder { color: var(--wa-field-ink, var(--wa-meta)); }
+.tel-escribir button { width: 2.45rem; height: 2.45rem; border-radius: 50%; border: 0; background: var(--wa-send); color: var(--wa-send-ink, var(--on-accent)); display: grid; place-items: center; cursor: pointer; flex: none; }
+.tel-escribir button:disabled { opacity: .45; cursor: not-allowed; }
+/* como en WhatsApp: con el campo vacío el botón muestra un micrófono; al escribir, la flecha de enviar */
+.tel-escribir:has(input:placeholder-shown) button .ico { display: none; }
+.tel-escribir:has(input:placeholder-shown) button::before { content: ""; width: 1.2rem; height: 1.2rem; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='8.5' y='2.5' width='7' height='12' rx='3.5'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='8.5' y='2.5' width='7' height='12' rx='3.5'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.tel-escribir button .ico { width: 1.15rem; height: 1.15rem; }
+.tel-escribir button[disabled] { opacity: .5; }
+
+/* panel de escenarios */
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(36rem, 96vw); background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-3); z-index: 41;
+  transform: translateX(102%); transition: transform .26s cubic-bezier(.2, .7, .2, 1); display: flex; flex-direction: column; }
+.panel.on { transform: none; }
+.panel-h { padding: 1rem 1.2rem .8rem; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: .6rem; }
+.panel-h h2 { font-size: 1.15rem; }
+.panel-b { padding: 1rem 1.2rem 2rem; overflow-y: auto; display: grid; gap: 1rem; align-content: start; }
+.rapidos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.rapido { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-md); padding: .65rem .75rem; cursor: pointer; display: flex; gap: .55rem; align-items: flex-start; font-weight: 600; font-size: .9rem; }
+.rapido:hover { border-color: var(--accent); background: var(--accent-soft); }
+.rapido .ico { color: var(--accent); margin-top: .1rem; }
+.esc { border: 1px solid var(--line); border-radius: var(--radius-md); padding: .6rem .75rem; display: grid; grid-template-columns: 1fr auto; gap: .5rem; align-items: center; }
+.esc b { font-size: max(var(--fs-min), calc(.88rem * var(--fs-k))); line-height: 1.3; display: block; }
+.esc .m { font-size: max(var(--fs-min), calc(.76rem * var(--fs-k))); color: var(--muted); }
+.esc .q { font-size: max(var(--fs-min), calc(.8rem * var(--fs-k))); color: var(--ink-2); margin-top: .15rem; }
+.esc.no { opacity: .55; }
+.grupos-esc { display: flex; gap: .3rem; flex-wrap: wrap; }
+.grupos-esc button { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-pill); padding: .2rem .65rem; font-size: max(var(--fs-min), calc(.8rem * var(--fs-k))); font-weight: 600; cursor: pointer; color: var(--muted); }
+.grupos-esc button.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.reinicio { display: flex; gap: .5rem; align-items: center; font-size: max(var(--fs-min), calc(.82rem * var(--fs-k))); color: var(--muted); }
+.cargando-sim { position: fixed; inset: auto 0 0 0; height: 3px; background: linear-gradient(90deg, transparent, var(--accent), transparent); background-size: 50% 100%; animation: barrido 1s linear infinite; opacity: 0; transition: opacity .2s; z-index: 50; }
+.cargando-sim.on { opacity: 1; }
+@keyframes barrido { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+
+
+/* Pantalla dividida en notebooks (1366x768): un teléfono por fila, del alto del panel; se recorre con scroll. */
+@media (max-height: 820px) {
+  .sim-cuerpo.dividida .telefonos { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(24rem, calc(100% - 1.8rem)); }
+  .sim-cuerpo.dividida .tel-sup { display: none; }
+  .sim-cuerpo.dividida .tel-cab { padding: .3rem .6rem .35rem; }
+}

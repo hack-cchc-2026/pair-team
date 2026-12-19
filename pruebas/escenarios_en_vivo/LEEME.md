@@ -39,7 +39,7 @@ Las decisiones esperadas salen de la base (`schema.sql` y `seed.sql`), no de int
 | `fuentes` | Documentación oficial citada (WhatsApp y el proveedor del modelo) cuando el escenario depende de ella. |
 | `notas` | Supuestos y diferencias con la semilla. |
 
-Estados de tarea: `pendiente`, `verificando`, `liberada`, `bloqueada`, `en_ejecucion`, `cumplida`, `desviada`. Estados de restricción: `abierta`, `en_seguimiento`, `escalada`, `liberada`. Estados de verificación: `verificada`, `con_diferencia`, `no_verificable`. Cuando un campo acepta más de un valor, viene como lista.
+Estados de tarea: `pendiente`, `verificando`, `liberada`, `en_riesgo`, `bloqueada`, `en_ejecucion`, `cumplida`, `desviada` (`en_riesgo`: actualizado a ESPEC_FINAL §3; un chequeo espera respuesta y su plazo no venció, o hay arrastre). Estados de restricción: `abierta`, `en_seguimiento`, `escalada`, `liberada`. Estados de verificación: `verificada`, `con_diferencia`, `no_verificable`. Cuando un campo acepta más de un valor, viene como lista.
 
 ## Reglas que la batería da por hechas
 
@@ -47,12 +47,12 @@ Estados de tarea: `pendiente`, `verificando`, `liberada`, `bloqueada`, `en_ejecu
 2. El material se descuenta en orden de fecha y se reserva según la fecha del plan, aunque la tarea esté bloqueada (T-020 guarda sus 18 sacos de pasta muro). Un pedido `confirmado` o `recibido` cuenta desde su `fecha_llegada`.
 3. Tarea previa: bloqueada → restricción; con restricción creada en la misma revisión → «en riesgo por arrastre», sin restricción nueva; declarada al 100 % hoy con sucesora mañana → se verifica con la imagen del día; sin reporte → se pregunta al capataz, sin bloquear.
 4. Ante una diferencia con la imagen, el capataz responde primero (30 minutos simulados). Sin respuesta, se bloquea igual y se escala.
-5. Levantar un bloqueo lo decide una persona (jefa de terreno o jefa de obra) y queda su id como actor.
-6. Cada tarea de reserva pasa por la misma receta que la tarea que reemplaza, y una reserva no se propone para dos días distintos.
-7. La lista priorizada se ordena por `holgura_dias` ascendente, `sucesoras` descendente, `fecha_inicio` y, si siguen empatadas, por id.
-8. Un dato que falta se convierte en pregunta, no en tarea liberada.
+5. Levantar un bloqueo lo decide una persona (jefe de terreno o jefe de obra) y queda su id como actor. Las personas se nombran por su rol, nunca por su nombre (actualizado a ESPEC_FINAL §0 y §2). Las personas se nombran por su rol, nunca por su nombre (actualizado a ESPEC_FINAL §0 y §2).
+6. Cada tarea de reserva pasa por la misma receta que la tarea que reemplaza, y una reserva no se propone para dos tareas a la vez. Actualizado a ESPEC_FINAL §6: primero se busca en el plan propio de la cuadrilla (adelantar una tarea suya) y después en la bolsa; filtros duros (receta completa, recinto libre, secuencia, al menos media jornada) y orden lexicográfico. Lo propone el agente y lo decide el capataz con un botón a las 19:30.
+7. Actualizado a ESPEC_FINAL §7: la lista corta va al jefe de terreno a las 18:15 y se ordena por impacto: vence antes → sin reserva antes que con reserva → menor holgura → más sucesoras → más horas-hombre (trabajadores × 8 h × días) → id. Las tareas del mismo responsable, variable y día van en una sola línea.
+8. Un dato que falta se convierte en pregunta, no en tarea liberada. Mientras se espera la respuesta y el plazo no vence, la tarea queda «en riesgo»; pasa a «bloqueada» con un «no» definitivo, con la tarea previa sin hacer o al vencer el plazo (ESPEC_FINAL §3 y §4).
 9. El agente nunca lee `problemas_sembrados`, `casos_demo` ni `verdad_terreno`. Solo las lee el evaluador.
-10. Parámetros: reintento a los 30 minutos simulados, escalamiento a los 60, tope de 6 segundos para la transcripción y de 8 para la visión.
+10. Parámetros: reintento a los 30 minutos simulados, escalamiento a las 19:00 en un solo mensaje (lo creado después de las 18:30 va al corte de las 19:30), tope de 6 segundos para la transcripción y de 8 para la visión.
 
 Requieren cambios en la base que todavía no están: el valor `verificacion` en `restricciones.origen` (G09, G17, J18) y el modo `demo` en el reinicio.
 
@@ -135,3 +135,17 @@ Con la semilla actual no imprime nada (116 consultas revisadas).
 - La calidad de la transcripción ni de la visión: para eso hay que medir con varias corridas sobre audios e imágenes reales del equipo.
 - La redacción de los mensajes: solo su sustancia.
 - Obras reales: todo es simulado, y los resultados no dicen nada sobre una obra de verdad.
+
+## Cambios del sábado 19 (actualizado a ESPEC_FINAL)
+
+Se cambiaron las expectativas de 13 escenarios porque la especificación final cambió el comportamiento (el código no se volvió atrás):
+
+| Motivo | Escenarios |
+| --- | --- |
+| Sin nombres propios: las personas se nombran por su rol (§0, §2) | A02, A06, B09, J02, J18 |
+| «En riesgo» es un estado: no se bloquea mientras se espera respuesta y el plazo no vence (§3, §4) | B06, B07, B12, J09 |
+| Reserva por embudo: plan propio primero, filtros duros, sin repetir (§6) | G07, G12 |
+| Lista corta por orden de impacto, al jefe de terreno (§7, §4) | G15 |
+| Plazo = corte de las 19:30; a las 19:00 se escala y la tarea sigue «en riesgo» hasta el corte (§5) | G14, G15 |
+
+Además se quitaron los nombres propios de los textos de ejemplo, títulos y notas (61 escenarios) y de tres entradas (A05, A09, F14), sin cambiar lo que se prueba. Cada escenario cambiado lo dice en `notas`.
