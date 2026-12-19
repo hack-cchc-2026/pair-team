@@ -10,7 +10,7 @@ from .plan import (CAPATACES, ESTADOS, PLAN, PLANTA, TAREAS, Entrada,
                    Observacion, del_dia, etiqueta, nombre)
 from .recorrido import importar
 from .reportes import interpretar
-from .supervision import checklist, desviar, informe
+from .supervision import checklist, cruce, desviar, indicadores, informe
 from .vision import comparar, incierta, inspeccionar_muestra, vistas
 
 
@@ -72,13 +72,15 @@ def resultado(con, reporte):
     verificado = etiqueta(t, reporte["declarado"]) if estado=="verificada" else None
     if estado=="con_diferencia" and observado in t["estados"] and observado != reporte["declarado"]:
         verificado = etiqueta(t, observado)
-    return {**dict(reporte), "recinto":t["recinto"], "lugar":nombre(t["recinto"]),
+    fila = {**dict(reporte), "recinto":t["recinto"], "lugar":nombre(t["recinto"]),
             "partida":t["partida"], "nombre":t["nombre"], "subcontrato":t["subcontrato"],
             "autor":CAPATACES[t["capataz"]], "estado":estado, "motivo":motivo,
             "avance":etiqueta(t,reporte["declarado"]), "verificado":verificado,
             "observado":observado, "evidencia":vista, "yaw":yaw, "motor":motor,
             "vista_texto":etiqueta(t,evidencia_visual) if evidencia_visual else None,
             "version":version, "revisiones":historial}
+    fila["cruce"] = cruce(t, fila)
+    return fila
 
 
 def restricciones(con, dia):
@@ -125,7 +127,7 @@ class Agente(Base):
                 self.mensaje(con,"inspeccion:"+r["tarea"],"inspector",
                              f"Día {dia} · Falta una vista 360 de {r['lugar']} para contrastar {r['nombre']}.")
         alertas = desviar(filas,bloqueos,dia,final)
-        texto = informe(dia,tareas,filas,alertas,final)
+        texto = informe(dia,tareas,filas,alertas,final,bloqueos)
         resueltos = [b for b in bloqueos if b["dia"]==dia and b["hasta"]]
         if resueltos:
             texto += "\nBloqueos liberados: "+", ".join(f"{b['lugar']} ({b['recurso']})" for b in resueltos)+"."
@@ -357,6 +359,7 @@ class Agente(Base):
                     "modo":obtener(con,"preparado"),"tareas":checklist(dia,hoy,pendientes),"reportes":hoy,"historial":anterior,
                     "visita":visita,"planta":visita["planta"] if visita else PLANTA,
                     "bloqueos":pendientes,"resumen":desviar(hoy,pendientes,dia,final),"pago":filas,
+                    "indicadores":indicadores(dia,hoy,pendientes),
                     "mensajes":mensajes, "telegram":self.telegram, "whatsapp":self.whatsapp,
                     "gemini":bool(os.getenv("GEMINI_API_KEY")),"whisper":bool(os.getenv("WHISPER_DIR")),
                     "visitas":[v[0] for v in con.execute("SELECT DISTINCT dia FROM recorridos ORDER BY dia")]}
@@ -378,7 +381,7 @@ class Agente(Base):
         if accion=="resumen":
             para = "jefe"
             alertas = desviar(datos["reportes"],datos["bloqueos"],dia,True)
-            texto = "Resumen matutino\n"+informe(dia,datos["tareas"],datos["reportes"],alertas,True)
+            texto = "Resumen matutino\n"+informe(dia,datos["tareas"],datos["reportes"],alertas,True,datos["bloqueos"])
         elif accion=="cierre":
             para = "oficina"
             lineas = [f"{r['subcontrato']} · {r['lugar']} · {r['nombre']}. Declarado: {r['avance']}. "

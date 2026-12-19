@@ -13,7 +13,8 @@ from typing import Literal
 
 import httpx
 from fastapi import FastAPI, Request, Query, HTTPException
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from PIL import Image
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -21,8 +22,10 @@ from herramientas.muestras import ruta_muestras
 from . import gemini
 from .agente import Agente, recorrido
 from .canal import Telegram, dia_obra, programador, voz, MAX_AUDIO
+from .documento import informe_html
 from .inspector import EntradaInspector
 from .plan import BASE, Entrada, Revision, ESTADOS
+from .vision import perspectiva
 from .whatsapp import WhatsApp
 
 
@@ -176,6 +179,22 @@ def crear_app(*, whatsapp=None, muestras=False):
         if not re.fullmatch(r"[a-f0-9]{64}\.(jpg|png)",archivo) or not (agente.fotos/archivo).is_file():
             raise HTTPException(404,"Imagen desconocida")
         return FileResponse(agente.fotos/archivo,headers={"Cache-Control":"private, max-age=86400"})
+
+    @app.get("/api/vista/{archivo}")
+    def vista(archivo:str,yaw:int=Query(0,ge=-360,le=360),pitch:int=Query(-10,ge=-90,le=90)):
+        """Recorte en perspectiva de una captura, con el mismo encuadre que recibe el modelo."""
+        if not re.fullmatch(r"[a-f0-9]{64}\.(jpg|png)",archivo) or not (agente.fotos/archivo).is_file():
+            raise HTTPException(404,"Imagen desconocida")
+        with Image.open(agente.fotos/archivo) as img:
+            salida = io.BytesIO()
+            perspectiva(img.convert("RGB"),yaw,pitch).save(salida,"JPEG",quality=88)
+        return Response(salida.getvalue(),media_type="image/jpeg",headers={"Cache-Control":"private, max-age=86400"})
+
+    @app.get("/informe")
+    async def informe(dia:int|None=Query(None,ge=1,le=5)):
+        dia = dia or max(1,min(5,dia_obra()))
+        datos = await asyncio.to_thread(agente.estado,dia)
+        return HTMLResponse(informe_html(datos),headers={"Cache-Control":"no-store"})
 
     @app.post("/api/reportes")
     def reportar(entrada:Entrada):

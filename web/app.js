@@ -130,6 +130,7 @@ function render() {
   $("otra").hidden=tab==="avance"
   if(tab==="avance") {
     indicadores()
+    ppc()
     mapa()
     tabla()
     detalle()
@@ -143,7 +144,7 @@ function render() {
     $("nuevo").innerHTML=icono("right")+h(ensayo.pasos[paso].siguiente)
     $("warning").hidden=false
     $("warning").textContent=ensayo.pasos[paso].mensaje
-    document.querySelectorAll("[data-revisar],[data-nota],[data-accion],[data-liberar],[data-recordar],a[href^='/api']").forEach(el=>el.hidden=true)
+    document.querySelectorAll("[data-revisar],[data-nota],[data-accion],[data-liberar],[data-recordar],a[href^='/api'],a[href^='/informe']").forEach(el=>el.hidden=true)
   }
 }
 function elegir(id,captura) {
@@ -240,6 +241,14 @@ function indicadores(){
   const impacto=a && a.prioridad<99?"En riesgo · "+a.impacto:""
   $("prioridad").innerHTML='<a href="#resumen"><i>'+icono("pulse")+'</i><div><strong>'+h(frase)+'</strong> <span>'+h(impacto)+'</span></div><small>'+h(entrega(datos.supervisor))+'</small><b>Ver informe '+icono("right")+'</b></a>'
 }
+function ppc(){
+  const i=datos.indicadores
+  const medidor=(titulo,v,clase)=>'<div class="medidor"><span>'+titulo+'</span><strong>'+(v==null?"s/d":v+"%")+'</strong><i><b class="'+clase+'" style="width:'+(v||0)+'%"></b></i></div>'
+  $("ppc").hidden=!i
+  if(!i) return
+  $("ppc").innerHTML='<div class="line"><h2>Plan semanal · Día '+dia+'</h2><small>PPC: tareas cumplidas sobre las programadas</small></div><div class="medidores">'+
+    medidor("PPC declarado",i.ppc_declarado,"declarado")+medidor("PPC verificado (cámara 360°)",i.ppc_verificado,"verificado")+'</div>'
+}
 function detalle(){
   const vis=datos.pisos[piso]
   const punto=vis?.capturas.find(p=>capturaElegida?p.id===capturaElegida:p.recinto===seleccion)
@@ -253,8 +262,10 @@ function detalle(){
   const accion=r?'<button class="link" data-revisar="'+r.id+'">Revisar '+icono("right")+'</button>':t?'<button class="link" data-nota="'+h(t.id)+'">Reportar '+icono("mic")+'</button>':""
   const celda=(etiqueta,valor)=>'<div><small>'+h(etiqueta)+'</small><b>'+h(valor)+'</b></div>'
   const cruce=t?'<div class="cruce">'+celda("Meta del día",t.objetivo)+celda(r?.origen==="Ejemplo"?"Capataz (ejemplo)":"Capataz",r?.avance||"Sin reporte")+celda("Cámara 360°",r?.vista_texto||"Sin confirmar")+'</div>':""
+  const cv=r?.cruce||t?.cruce
+  const veredicto=cv?'<div class="veredicto v-'+h(cv.codigo)+'"><b>Veredicto · '+h(cv.etiqueta)+'</b><span>'+h(cv.lectura)+'</span></div>':""
   const texto=r?.motivo || (t?t.especificacion:"Recorre las capturas desde la planta.")
-  $("detalle").innerHTML='<div class="line"><h2>'+h(t?.nombre||"Recorrido del inspector")+'</h2>'+(r?badge(r.estado):"")+accion+'</div>'+cruce+
+  $("detalle").innerHTML='<div class="line"><h2>'+h(t?.nombre||"Recorrido del inspector")+'</h2>'+(r?badge(r.estado):"")+accion+'</div>'+cruce+veredicto+
     '<p>'+(r?.version?'<strong>Revisión humana</strong> · ':r?.motor?'<strong>'+h(r.motor)+'</strong> · ':"")+h(texto)+'</p>'
 }
 function tabla(){
@@ -262,17 +273,17 @@ function tabla(){
   const estado=t=>datos.reportes.find(r=>r.tarea===t.id)
   const filas=datos.tareas.filter(t=>!f||(estado(t)?.estado||"sin_reporte")===f)
   $("total").textContent=filas.length
-  $("reportes").innerHTML=filas.length?'<table><thead><tr><th>Recinto y partida</th><th>Capataz</th><th>Meta del día</th><th>Declarado</th><th>Verificación</th><th></th></tr></thead><tbody>'+
+  $("reportes").innerHTML=filas.length?'<table><thead><tr><th>Recinto y partida</th><th>Capataz</th><th>Meta del día</th><th>Declarado</th><th>Verificación</th><th>Veredicto</th><th></th></tr></thead><tbody>'+
     filas.map(t=>{
       const r=estado(t)
-      return '<tr data-reporte="'+h(t.recinto)+'" class="'+(seleccion===t.recinto?"seleccionada":"")+'"><td><strong>'+h(t.lugar)+'</strong><small>'+h(t.nombre)+'</small></td><td><span class="person"><span class="initials">'+h(t.autor.split(" ").map(n=>n[0]).join(""))+'</span>'+h(t.autor)+'</span></td><td>'+h(t.objetivo)+'</td><td>'+h(r?.avance||"—")+(t.plan==="Meta pendiente"||t.bloqueada?'<small class="atraso">'+(t.bloqueada?"Bloqueo activo":h(t.plan))+'</small>':"")+'</td><td>'+(r?badge(r.estado):'<button class="link" data-nota="'+h(t.id)+'">'+icono("mic")+'Sin reporte</button><span class="soloEnsayo">Sin reporte</span>')+'</td><td><button class="icon" aria-label="Abrir '+h(t.lugar)+'">'+icono("right")+'</button></td></tr>'
+      return '<tr data-reporte="'+h(t.recinto)+'" class="'+(seleccion===t.recinto?"seleccionada":"")+'"><td><strong>'+h(t.lugar)+'</strong><small>'+h(t.nombre)+'</small></td><td><span class="person"><span class="initials">'+h(t.autor.split(" ").map(n=>n[0]).join(""))+'</span>'+h(t.autor)+'</span></td><td>'+h(t.objetivo)+'</td><td>'+h(r?.avance||"—")+(t.plan==="Meta pendiente"||t.bloqueada?'<small class="atraso">'+(t.bloqueada?"Bloqueo activo":h(t.plan))+'</small>':"")+'</td><td>'+(r?badge(r.estado):'<button class="link" data-nota="'+h(t.id)+'">'+icono("mic")+'Sin reporte</button><span class="soloEnsayo">Sin reporte</span>')+'</td><td>'+(t.cruce?'<span class="vtag v-'+h(t.cruce.codigo)+'">'+h(t.cruce.etiqueta)+'</span>':"")+'</td><td><button class="icon" aria-label="Abrir '+h(t.lugar)+'">'+icono("right")+'</button></td></tr>'
     }).join("")+'</tbody></table>':vacio("Sin tareas para este filtro.")
 }
 function resumen(){
   const m=datos.supervisor
   const prioridades=datos.resumen.map((a,i)=>
-    '<article class="prior"><div class="line"><span class="numero">'+String(i+1).padStart(2,"0")+'</span><h3>'+h(nombre(a.recinto))+'</h3><span class="badge '+(a.orden<3?"con_diferencia":"pendiente")+'">'+h(a.tipo)+'</span></div><p>'+h(a.motivo)+'</p><div class="medida">'+h(a.medida||"Revisar la partida en terreno.")+'</div><div class="line"><small>'+h(a.impacto)+'</small><button class="link" data-ver="'+h(a.recinto)+'" data-dia="'+a.dia+'">Ver recinto '+icono("right")+'</button></div></article>').join("")
-  $("otra").innerHTML='<div class="split"><article class="card"><div class="panelhead"><h2>Medidas por prioridad</h2><span class="badge">'+datos.resumen.length+'</span></div>'+
+    '<article class="prior"><div class="line"><span class="numero">'+String(i+1).padStart(2,"0")+'</span><h3>'+h(nombre(a.recinto))+'</h3><span class="badge '+(a.orden<3?"con_diferencia":"pendiente")+'">'+h(a.tipo)+'</span></div>'+(a.cruce?'<p class="lectura"><span class="vtag v-'+h(a.cruce.codigo)+'">'+h(a.cruce.etiqueta)+'</span> '+h(a.cruce.lectura)+'</p>':"")+'<p>'+h(a.motivo)+'</p><div class="medida">'+h(a.medida||"Revisar la partida en terreno.")+'</div><div class="line"><small>'+h(a.impacto)+'</small><button class="link" data-ver="'+h(a.recinto)+'" data-dia="'+a.dia+'">Ver recinto '+icono("right")+'</button></div></article>').join("")
+  $("otra").innerHTML='<div class="split"><article class="card"><div class="panelhead"><h2>Medidas por prioridad</h2><div class="actions"><a class="btn" target="_blank" rel="noopener" href="/informe?dia='+dia+'">'+icono("file")+'Informe oficial</a><span class="badge">'+datos.resumen.length+'</span></div></div>'+
     (prioridades||vacio(datos.reportes.length?"Sin desviaciones detectadas.":"Aún no hay reportes."))+'</article>'+
     '<article class="card"><div class="panelhead"><h2>Mensaje al supervisor</h2>'+icono("send")+'</div><section class="mensaje"><div class="line"><strong>'+h(entrega(m))+'</strong><small>'+(m?h(fecha(m.fecha)):"")+'</small></div>'+
     '<p>'+(m?h(m.texto):"El informe se genera automáticamente al recibir una declaración o un bloqueo.")+'</p></section>'+
