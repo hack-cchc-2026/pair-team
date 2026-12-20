@@ -46,6 +46,7 @@ async function sondear() {
     if (est.d && (j.ahora < est.d.ahora || lista(j.mensajes).length < lista(est.d.mensajes).length)) {
       est.vistos.clear(); est.cambiosVistos.clear(); est.cifras = {};
       est.ver = null; est.alFinal = false; est.primera = true;
+      armarReloj();          // base nueva: la historia vuelve a correr sola
     }
     est.huella = j.huella || '';
     est.d = j;
@@ -489,31 +490,65 @@ window.addEventListener('resize', () => dibujarLineas(false));
 
 // Solo la pestaña que el operador activa mueve el reloj de la historia.
 // Cada salto requiere que la obra siga en el instante esperado.
-let automatico = false, salto;
+// Historia automática (ajuste local del 20-12): corre sola desde que la historia queda preparada; nadie toca botones.
+// Cada salto espera lo que hace una persona de verdad: el «Sí, correcto» del capataz, la respuesta de bodega (o 20 s)
+// y la reserva aceptada por el jefe de terreno. Con ?auto=0 vuelve a ser manual. La tecla N, «Siguiente momento» o
+// «Detener reloj automático» la detienen hasta la próxima preparación.
+const AUTO = q.get('auto') !== '0';
+let automatico = AUTO, salto, saltoClave = '', reintento;
+function soltarSalto() { clearTimeout(salto); clearTimeout(reintento); salto = null; reintento = null; saltoClave = ''; }
+function armarReloj() { soltarSalto(); automatico = AUTO; }
 function detenerReloj() {
-  clearTimeout(salto);
-  salto = null;
+  soltarSalto();
   automatico = false;
   pintarPanel();
 }
+function reintentarReloj(ms) { clearTimeout(reintento); reintento = setTimeout(() => { reintento = null; if (est.d) seguirReloj(est.d); }, ms); }
+function esperaDelReloj(d) {
+  // [clave, milisegundos] del salto que corresponde ahora; null si todavía falta algo que hace una persona
+  const P = lista(d.pasos);
+  if (d.hora === '16:58') return ['inicio', 100];
+  if (d.hora === '17:00') {
+    const i = P.findIndex((p) => p.persona_id === 'PER-CAP-TAB' && p.hora === '17:00' && lista(p.registros).some((r) => r.tipo === 'registro'));
+    if (i < 0) return null;
+    return P.slice(i + 1).some((p) => p.tipo === 'entrante' && p.persona_id === 'PER-BOD') ? ['bodega', 5000] : ['cierre', 20000];
+  }
+  if (d.hora === '18:30') return ['revision', 22500];
+  if (d.hora === '19:05') {
+    return P.some((p) => p.tipo === 'entrante' && p.persona_id === 'PER-JT' && p.hora === '19:05' && lista(p.registros).some((r) => r.tipo === 'programa')) ? ['decision', 9000] : null;
+  }
+  return null;
+}
 function seguirReloj(d) {
   if (!automatico) return;
-  if (d.caso !== 'historia' || !['16:58','17:00','18:30'].includes(d.hora)) return detenerReloj();
-  if (salto) return;
-  if (d.hora === '17:00' && !d.pasos.some(p => p.persona_id === 'PER-CAP-TAB' && p.hora === '17:00'
-      && p.registros.some(r => r.tipo === 'registro'))) return;
+  if (d.caso !== 'historia') { if (!AUTO) detenerReloj(); return; }
+  const e = esperaDelReloj(d);
+  if (!e) { if (!AUTO && !['17:00', '19:05'].includes(d.hora)) detenerReloj(); return; }
+  const clave = d.ahora + '|' + e[0];
+  // ya hay un salto en espera: solo se cambia el largo del cierre por el corto cuando bodega contesta
+  if (salto && (saltoClave === clave || !(saltoClave === d.ahora + '|cierre' && e[0] === 'bodega'))) return;
+  clearTimeout(salto);
+  saltoClave = clave;
+  if (e[0] === 'inicio' && AUTO) {
+    if (est.panel) { est.panel = false; pintarPanel(); }
+    if (est.modo !== 'historia' || !est.resumen) cambiarModo('historia', true);
+  }
   salto = setTimeout(async () => {
-    if (est.error || est.d.ahora !== d.ahora || est.ocupado) return detenerReloj();
+    if (est.error || est.d.ahora !== d.ahora || est.ocupado) {
+      if (!AUTO) return detenerReloj();
+      salto = null; saltoClave = '';
+      return reintentarReloj(1500);
+    }
     try {
       await api('avanzar_momento', { desde: d.ahora });
-    } catch (e) {
-      detenerReloj();
-      aviso(e.message, 'error');
+    } catch (err) {
+      if (AUTO) reintentarReloj(2000);
+      else { detenerReloj(); aviso(err.message, 'error'); }
     } finally {
-      salto = null;
+      salto = null; saltoClave = '';
       if (est.d.ahora !== d.ahora) seguirReloj(est.d);
     }
-  }, d.hora === '16:58' ? 100 : d.hora === '17:00' ? 9500 : 22500);
+  }, e[1]);
 }
 
 // ---------- panel del operador
@@ -708,6 +743,7 @@ document.addEventListener('click', (ev) => {
     const caso = b.dataset.caso;
     hacer(async () => {
       await api('preparar_caso', { caso });
+      armarReloj();
       est.ver = null; est.alFinal = false; est.vistos = new Set();   // base nueva: los MSG-… vuelven a partir en 0001
       aviso(caso === 'historia' ? 'Historia lista.' : `Caso ${caso} listo.`);
       const def = lista(est.d?.casos).find((x) => x.id === caso);
