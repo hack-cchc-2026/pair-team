@@ -3060,6 +3060,11 @@ def escenario_datos(c, v):
             "SELECT clave FROM ajustes WHERE clave LIKE 'en_vivo:%' AND valor!='' ORDER BY clave")],
         "historia": list(getattr(demo, "HISTORIA", None) or HISTORIA_PERSONAS),
         "personas": personas, "mensajes": mensajes, "pasos": pasos, "raices": raices,
+        # Mismo corte que los mensajes. El proyector solo necesita los dictámenes, sin los cálculos ni datos de contacto.
+        "verificaciones": {t["id"]: {"nombre": t["descripcion"], "estado": t["estado_vista"],
+                                    "previas": t.get("previas") or [],
+                                    "chequeos": [{"nombre": ch["etiqueta"], "estado": ch["estado"]}
+                                                 for ch in t.get("chequeos") or []]} for t in tareas},
         "manana": {"fecha": v.get("manana"), "texto": v.get("manana_larga"), "liberadas": conteo.get("liberada", 0),
                    "en_riesgo": conteo.get("en_riesgo", 0), "por_confirmar": conteo.get("por_confirmar", 0),
                    "bloqueadas": conteo.get("bloqueada", 0), "total": sum(conteo.values())},
@@ -3403,8 +3408,12 @@ def crear_app():
     @app.get("/escenario.json")
     def escenario_json(h: str = ""):
         datos = escenario_actual()
+        from agente.actividad import recientes
+        vivo = datos.get("en_vivo")
         if h and h == datos.get("huella"):
-            return JSONResponse({"sin_cambios": True, "huella": h}, headers={"Cache-Control": "no-store"})
+            datos = {"sin_cambios": True, "huella": h}
+        if vivo:
+            datos = {**datos, "actividad": recientes()}
         return JSONResponse(datos, headers={"Cache-Control": "no-store"})
 
     @app.get("/obra")
@@ -3613,6 +3622,10 @@ def _ejecutar(accion, datos):
             if not re.fullmatch(r"[a-z0-9_]{1,20}", caso):
                 raise ValueError("Caso desconocido.")
             return f(caso)
+        if "desde" in datos:
+            estado = demo.estado_caso()
+            if estado["caso"] != "historia" or estado["ahora"] != datos["desde"]:
+                raise ValueError("La historia ya cambió. Se detuvo el reloj automático.")
         return f()
     if accion == "entrante":
         texto = datos.get("texto")

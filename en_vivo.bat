@@ -81,9 +81,10 @@ goto esperar_vista
 
 :abrir
 start "" "http://127.0.0.1:%PUERTO_VISTA%/"
-start "" "http://127.0.0.1:%PUERTO_VISTA%/escenario"
+start "" "http://127.0.0.1:%PUERTO_VISTA%/web/celulares.html?wifi=1"
 echo.
-echo Pantalla del escenario (proyector): http://127.0.0.1:%PUERTO_VISTA%/escenario   tecla o = panel del operador, «Preparar historia».
+echo Pantalla del escenario (proyector): http://127.0.0.1:%PUERTO_VISTA%/web/celulares.html?wifi=1
+echo P = vincular ventana de scrcpy. O = operador. Preparar historia reinicia la obra de prueba.
 echo Listo. Pasos que faltan (una vez por URL nueva del túnel):
 echo   1. En Meta, app de prueba, WhatsApp, Configuración: pegar la URL del túnel y el WHATSAPP_VERIFY_TOKEN; Verificar y guardar; campo messages suscrito.
 echo   2. Desde cada teléfono autorizado, escribir «hola» al número de prueba (abre la ventana de 24 horas).

@@ -24,7 +24,8 @@ CABECERA = {"x-cancha": "1"}
 
 
 @pytest.mark.parametrize("ruta", ["/", "/simulador", "/escenario", "/escenario.json", "/estado.json", "/vista.json", "/escenarios.json",
-                                  "/web/js/escenario.js", "/web/css/escenario.css",
+                                  "/web/js/escenario.js", "/web/css/escenario.css", "/web/js/resumen-escenario.js",
+                                  "/web/celulares.html?wifi=1", "/web/celulares.css", "/web/celulares.js", "/web/meet.js",
                                   "/web/js/app.js", "/web/js/simulador.js", "/web/css/app.css", "/web/css/sim.css",
                                   "/descargas/cambios_programa.csv", "/descargas/cambios_programa.xml"])
 def test_cada_ruta_responde(cliente, ruta):
@@ -595,6 +596,13 @@ def test_escenario_caso_1_por_texto_dibuja_las_ramas(cliente):
     assert any(s["persona_id"] == "PER-BOD" for s in cola) and all(s["persona_id"] != "PER-CAP-TAB" for s in cola)
     assert not any(m.get("en_cola") for m in d["mensajes"])            # lo que no salió no se dibuja en el chat
     assert not any("\u00a0%" not in r["texto"] for r in si["registros"] if r["tipo"] == "registro")
+    # El mapa muestra la dependencia del 302 y los mismos seis resultados que el tablero.
+    cielo = d["verificaciones"]["T-017"]
+    assert "T-010" in cielo["previas"]
+    tarea = next(t for t in cliente.get("/vista.json").json()["tablero"] if t["id"] == "T-017")
+    assert cielo["estado"] == tarea["estado_vista"]
+    assert len(cielo["chequeos"]) == 6
+    assert cielo["chequeos"] == [{"nombre": ch["etiqueta"], "estado": ch["estado"]} for ch in tarea["chequeos"]]
 
 
 # ------------------------------------------------------------------ R8: Reservas muestra el WhatsApp real (sin códigos)
@@ -806,3 +814,20 @@ def test_manana_no_dice_que_el_plan_salio_si_no_salio(cliente):
     assert not any((m.get("clave") or "").startswith("plan:" + v["hoy"]) for m in v["mensajes"])
     js = cliente.get("/web/js/pantallas/manana.js").text
     assert "planDeHoySalio(v)" in js and "(v.hora || '') >= '07:00' ?" not in js
+
+
+def test_escenario_actividad_sin_cambios_y_salto_condicional(cliente, monkeypatch):
+    import config
+    from agente.actividad import avisar
+
+    demo.preparar_caso("historia")
+    monkeypatch.setenv("CANCHA_EN_VIVO", "1")
+    monkeypatch.setattr(config, "EN_VIVO", True)
+    datos = cliente.get("/escenario.json").json()
+    avisar("PER-CAP-TAB", "audio")
+    parcial = cliente.get("/escenario.json", params={"h": datos["huella"]}).json()
+    assert parcial["sin_cambios"] and parcial["actividad"][0]["fase"] == "audio"
+    for esperado in (200, 400):
+        r = cliente.post("/api/avanzar_momento", json={"desde": datos["ahora"]}, headers=CABECERA)
+        assert r.status_code == esperado
+    assert demo.estado_caso()["momento"] == "17:00"

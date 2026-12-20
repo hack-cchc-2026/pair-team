@@ -2,9 +2,11 @@
 // pulpo»: de dónde entra cada dato y a quién le llega. Modo «Historia» (tres celulares y el reloj) y «Un caso» (un chat
 // grande y sus ramas). Tecla «o»: panel del operador. Nunca se muestra un número de teléfono completo.
 import { html, lista } from './nucleo.js';
+import { pintarResumen, cerrarMapa } from './resumen-escenario.js';
 
 const q = new URLSearchParams(location.search);
 const est = {
+  resumen: q.get('vista') !== 'detalle',
   d: null, huella: '', error: null,
   modo: q.get('modo') || localStorage.getItem('cancha.esc.modo') || 'historia',
   persona: q.get('persona') || localStorage.getItem('cancha.esc.persona') || 'PER-CAP-TAB',
@@ -22,22 +24,36 @@ raiz.innerHTML = `<header class="esc-cab" id="cab"></header>
   <footer class="esc-pie" id="pie"></footer>
   <aside class="esc-op" id="op" hidden></aside>
   <div class="esc-avisos" id="avisos" role="status" aria-live="polite"></div>
-  <div class="esc-ayuda">o · operador &nbsp; h · historia &nbsp; u · un caso &nbsp; ← → · pasos &nbsp; Fin · en vivo</div>`;
+  <div class="esc-ayuda"><button class="esc-btn" data-vista>Ver mapa</button> &nbsp; o · operador &nbsp; h · historia &nbsp; u · un caso &nbsp; ← → · pasos &nbsp; Fin · en vivo</div>`;
 
 // ---------- datos
+let leyendo = false;
 async function sondear() {
+  if (leyendo) return;
+  leyendo = true;
   try {
     const r = await fetch('/escenario.json?h=' + encodeURIComponent(est.huella), { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
-    if (est.error) { est.error = null; caida(); }
-    if (j.sin_cambios) return;
+    if (est.error) { est.error = null; est.primera = !j.sin_cambios; caida(); }
+    if (j.sin_cambios) {
+      if (est.d && j.actividad && JSON.stringify(j.actividad) !== JSON.stringify(est.d.actividad)) {
+        est.d = { ...est.d, actividad: j.actividad };
+        if (est.resumen) pintarResumen(est.d);
+      }
+      return;
+    }
+    if (est.d && (j.ahora < est.d.ahora || lista(j.mensajes).length < lista(est.d.mensajes).length)) {
+      est.vistos.clear(); est.cambiosVistos.clear(); est.cifras = {};
+      est.ver = null; est.alFinal = false; est.primera = true;
+    }
     est.huella = j.huella || '';
     est.d = j;
     pintar();
+    seguirReloj(j);
   } catch (e) {
     if (!est.error) { est.error = String(e.message || e); caida(); }
-  }
+  } finally { leyendo = false; }
 }
 function caida() {
   let b = document.querySelector('.esc-caida');
@@ -431,6 +447,15 @@ function pintar() {
   const d = est.d;
   if (!d) return;
   if (d.ok === false) { $('cuerpo-in').innerHTML = String(html`<div class="esc-que" style="margin-top:20vh">Cargando la obra… ${d.error || ''}</div>`); return; }
+  raiz.classList.toggle('resumen', est.resumen);
+  if (est.resumen) {
+    calcular = () => [];
+    $('lineas').replaceChildren();
+    pintarResumen(d);
+    pintarPanel();
+    return;
+  }
+  cerrarMapa();
   const ps = pasosDe();
   const paso = pasoActual(ps);
   pintarCab();
@@ -450,8 +475,8 @@ function pintar() {
     else if (ultima && ultima.offsetHeight > c.clientHeight * 0.8) c.scrollTop = Math.max(0, ultima.offsetTop - c.offsetTop - 8);
     else c.scrollTop = c.scrollHeight;
   }
-  if (nuevoPaso && paso && !est.primera) { const n = $('nodo'); if (n) { n.classList.remove('late'); void n.offsetWidth; n.classList.add('late'); } }
-  const animar = nuevoPaso || est.primera;
+  const animar = nuevoPaso && !est.primera && !est.ver && [...idsDelPaso(paso)].some(id => !est.vistos.has(id));
+  if (animar) $('nodo')?.classList.add('late');
   requestAnimationFrame(() => dibujarLineas(animar));
   setTimeout(() => dibujarLineas(false), 420);          // el celular activo crece: las líneas siguen su borde
   for (const m of lista(d.mensajes)) est.vistos.add(m.id);
@@ -459,6 +484,35 @@ function pintar() {
   pintarPanel();
 }
 window.addEventListener('resize', () => dibujarLineas(false));
+
+// Solo la pestaña que el operador activa mueve el reloj de la historia.
+// Cada salto requiere que la obra siga en el instante esperado.
+let automatico = false, salto;
+function detenerReloj() {
+  clearTimeout(salto);
+  salto = null;
+  automatico = false;
+  pintarPanel();
+}
+function seguirReloj(d) {
+  if (!automatico) return;
+  if (d.caso !== 'historia' || !['16:58','17:00','18:30'].includes(d.hora)) return detenerReloj();
+  if (salto) return;
+  if (d.hora === '17:00' && !d.pasos.some(p => p.persona_id === 'PER-CAP-TAB' && p.hora === '17:00'
+      && p.registros.some(r => r.tipo === 'registro'))) return;
+  salto = setTimeout(async () => {
+    if (est.error || est.d.ahora !== d.ahora || est.ocupado) return detenerReloj();
+    try {
+      await api('avanzar_momento', { desde: d.ahora });
+    } catch (e) {
+      detenerReloj();
+      aviso(e.message, 'error');
+    } finally {
+      salto = null;
+      if (est.d.ahora !== d.ahora) seguirReloj(est.d);
+    }
+  }, d.hora === '16:58' ? 100 : d.hora === '17:00' ? 9500 : 22500);
+}
 
 // ---------- panel del operador
 function personaPlanB() {
@@ -474,11 +528,12 @@ function pintarPanel() {
     op.dataset.listo = '1';
     op.innerHTML = String(html`<h3>Operador <small>tecla «o» lo oculta</small></h3>
       <div class="sec" style="border:0;margin-top:0;padding-top:0"><div class="lbl">Modo</div><div class="fila">
-        <button class="esc-btn" data-modo="historia">Historia (3 celulares)</button><button class="esc-btn" data-modo="caso">Un caso (1 chat + pulpo)</button></div>
+        <button class="esc-btn" data-vista>Mapa / Chats</button><button class="esc-btn" data-modo="historia">Historia</button><button class="esc-btn" data-modo="caso">Un caso</button></div>
         <div class="fila" style="margin-top:.45rem" id="op-espejo"><span class="lbl" style="margin:0">Espejo</span><select id="op-persona" aria-label="Persona espejada"></select></div></div>
       <div class="sec"><div class="lbl">Preparar</div><div class="fila" id="op-casos"></div><div class="nota" id="op-prep-nota"></div></div>
       <div class="sec"><div class="lbl">Reloj simulado</div><div class="fila"><button class="esc-btn primario" id="op-sig">Siguiente momento</button>
-        <input id="op-hora" placeholder="HH:MM" size="6" maxlength="16" aria-label="Hora de destino"><button class="esc-btn" id="op-ir">Ir</button></div><div class="nota" id="op-reloj-nota"></div></div>
+        <input id="op-hora" placeholder="HH:MM" size="6" maxlength="16" aria-label="Hora de destino"><button class="esc-btn" id="op-ir">Ir</button></div><div class="nota" id="op-reloj-nota"></div>
+        <button class="esc-btn" id="op-auto" hidden></button><div class="nota" id="op-auto-nota"></div></div>
       <div class="sec"><div class="lbl">Guion de este momento</div><div id="op-guion"></div></div>
       <div class="sec"><div class="lbl">Responder por el simulado</div><div id="op-resp" class="fila"></div></div>
       <div class="sec"><div class="lbl">Plan B · si WhatsApp falla, escribir o grabar como</div>
@@ -508,6 +563,10 @@ function pintarPanel() {
   $('op-prep-nota').textContent = d.preparar_disponible ? 'Reinicia la obra y la deja en el punto de partida del caso.' : 'El motor todavía no publica «preparar caso»: usa el reloj.';
   const sig = lista(d.hitos).find((h) => h.estado === 'futuro');
   $('op-reloj-nota').textContent = d.avanzar_disponible ? `Ahora ${d.hora}. «Siguiente momento» sigue el guion del caso.` : sig ? `Ahora ${d.hora}. Siguiente momento: ${sig.hora} (${minus(sig.titulo)}).` : `Ahora ${d.hora}.`;
+  $('op-auto').hidden = !automatico && (d.caso !== 'historia' || !['16:58','17:00'].includes(d.hora));
+  $('op-auto').textContent = automatico ? 'Detener reloj automático' : 'Iniciar historia automática';
+  $('op-auto-nota').textContent = $('op-auto').hidden ? '' :
+    'Abre el cierre. Tras la confirmación avanza hasta las 19:05 y espera al jefe. Puede enviar WhatsApp reales.';
   $('op-comovoz-l').style.display = d.en_vivo ? 'none' : '';
   const g = $('op-grabar');
   g.disabled = !d.ia || !window.MediaRecorder;
@@ -594,9 +653,14 @@ function siguienteMomento() {
     est.ver = null;
   });
 }
-function cambiarModo(m) {
+function cambiarModo(m, resumen = false) {
+  est.resumen = resumen;
   est.modo = m; est.ver = null; est.pasoDibujado = null;
   localStorage.setItem('cancha.esc.modo', m);
+  pintar();
+}
+function alternarVista() {
+  est.resumen = !est.resumen;
   pintar();
 }
 function moverPaso(delta) {
@@ -612,7 +676,18 @@ function moverPaso(delta) {
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('button');
   if (!b || b.disabled) return;
-  if (b.dataset.decir) {
+  if (b.id === 'op-auto') {
+    if (automatico) return detenerReloj();
+    automatico = true;
+    est.panel = false;
+    cambiarModo('historia', true);
+    seguirReloj(est.d);
+    return;
+  }
+  if (b.dataset.caso || ['op-sig','op-ir'].includes(b.id)) detenerReloj();
+  if (b.hasAttribute('data-vista')) alternarVista();
+  else if (b.hasAttribute('data-operador')) { est.panel = !est.panel; pintarPanel(); }
+  else if (b.dataset.decir) {
     // si la frase calza con un botón pendiente de esa persona, se toca el botón; si no, va como texto (o nota de voz en ensayo)
     const persona = b.dataset.persona, frase = b.dataset.decir;
     const plano = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[«»¿?¡!.]/g, '').trim();
@@ -634,12 +709,12 @@ document.addEventListener('click', (ev) => {
       est.ver = null; est.alFinal = false; est.vistos = new Set();   // base nueva: los MSG-… vuelven a partir en 0001
       aviso(caso === 'historia' ? 'Historia lista.' : `Caso ${caso} listo.`);
       const def = lista(est.d?.casos).find((x) => x.id === caso);
-      if (caso === 'historia' && est.modo !== 'historia') cambiarModo('historia');
+      if (caso === 'historia' && est.modo !== 'historia') cambiarModo('historia', est.resumen);
       if (caso !== 'historia') {
         // caso 2 y 3: las preguntas las hace el jefe de terreno (CASOS_EN_VIVO); caso 1: el capataz que cierra el día
         const quien = lista(def?.personas)[caso === '1' ? 0 : lista(def?.personas).length - 1];
         if (quien) { est.persona = quien; localStorage.setItem('cancha.esc.persona', quien); }
-        cambiarModo('caso');
+        cambiarModo('caso', est.resumen);
       }
     });
   } else if (b.id === 'op-sig') siguienteMomento();
@@ -668,12 +743,13 @@ document.addEventListener('keydown', (ev) => {
   if (ev.target.closest('input, textarea, select') || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const k = ev.key;
   if (k === 'o' || k === 'O') { est.panel = !est.panel; pintarPanel(); }
+  else if (k === 'm' || k === 'M') alternarVista();
   else if (k === 'h') cambiarModo('historia');
   else if (k === 'u') cambiarModo('caso');
   else if (k === 'ArrowLeft') moverPaso(-1);
   else if (k === 'ArrowRight') moverPaso(1);
   else if (k === 'End' || k === 'Escape') { est.ver = null; est.alFinal = true; pintar(); }
-  else if (k === 'n' || k === 'PageDown') siguienteMomento();
+  else if (k === 'n' || k === 'PageDown') { detenerReloj(); siguienteMomento(); }
   else return;
   ev.preventDefault();
 });
