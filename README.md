@@ -10,8 +10,8 @@
 
 Cancha Lista es un agente que vive en el WhatsApp de la obra y trabaja para el jefe de terreno. Hace dos trabajos que hoy hace una persona a punta de teléfono, y los dos pesan lo mismo:
 
-1. **Al cierre de la jornada (17:00), recoge lo que se hizo hoy.** Cada capataz cuenta en un mensaje, escrito o hablado, qué terminó, qué avanzó y por qué no se hizo lo que faltó. El agente se lo lee de vuelta para que lo confirme. Lo que se hizo hoy es el dato de entrada de lo que puede partir mañana.
-2. **La tarde anterior (18:00 a 19:30), deja lista la obra de mañana.** Cruza la receta de cada tarea con los datos, le escribe primero a quien puede resolver lo que falta, insiste una vez, escala si nadie responde y propone una tarea de reserva para que ninguna cuadrilla pierda el día.
+1. **Al cierre de la jornada, recoge lo que se hizo hoy.** Cada capataz cuenta en un mensaje, escrito o hablado, qué terminó, qué avanzó y por qué no se hizo lo que faltó. El agente se lo lee de vuelta para que lo confirme. Lo que se hizo hoy es el dato de entrada de lo que puede partir mañana.
+2. **La tarde anterior, deja lista la obra de mañana.** Cruza la receta de cada tarea con los datos, le escribe primero a quien puede resolver lo que falta, insiste una vez, escala si nadie responde y propone una tarea de reserva para que ninguna cuadrilla pierda el día.
 
 Con eso **aprende cada semana**: porcentaje del plan cumplido (PPC) y causas de no cumplimiento, con las mismas seis variables de la receta.
 
@@ -22,10 +22,23 @@ El agente actúa solo en lo suyo: pregunta, insiste, escala, registra y marca ca
 | Pregunta | Respuesta |
 |---|---|
 | **¿Quién es su dueño?** | **El jefe de terreno.** Todo lo diario le llega a él, y él decide lo que cambia el compromiso. Los capataces, bodega, oficina técnica y los subcontratos le contestan al agente por WhatsApp. El jefe de obra recibe el resumen del viernes. |
-| **¿Cuándo actúa?** | **La tarde anterior, de 17:00 a 19:30, y a las 07:00. Nunca de noche.** 17:00 cierre de jornada; 18:00 revisión de la receta de mañana; 18:15 lista corta; 18:30 un recordatorio; 19:00 un solo escalamiento; 19:30 corte y reserva; 07:00 plan; 08:30 «¿Partió?»; viernes PPC. También cuando alguien escribe o llega un dato. El modelo nunca decide cuándo escribir: lo decide una regla del código. |
+| **¿Cuándo actúa?** | **La tarde anterior y a primera hora. Nunca de noche.** En este orden: cierre de jornada; revisión de la receta de mañana; lista corta; un recordatorio; un solo escalamiento; corte y reserva. A primera hora: el plan del día y «¿Partió?». Los viernes, el PPC. También cuando alguien escribe o llega un dato. El modelo nunca decide cuándo escribir: lo decide una regla del código. |
 | **¿Hasta dónde llega sola?** | **Pregunta, insiste, escala y propone; no cambia el programa.** Sola: revisa las seis variables de cada tarea de mañana, pregunta a quien resuelve, recuerda, escala, libera la restricción cuando la respuesta o el dato lo confirman, ordena por impacto, propone la reserva y lleva el registro de Last Planner. No sola: no reprograma, no compra y no escribe en el ERP ni en MS Project. La reserva la acepta el capataz y la reprogramación la decide el jefe de terreno con un botón. Deja el paquete de cambios (CSV y XML de MS Project) para el planificador. |
-| **¿Cómo se corrige?** | **Confirma antes de anotar, y cada cambio queda con quién, cuándo y por qué.** Cada lectura de un audio o texto se confirma («Entendí: … ¿Correcto?», con «Sí, correcto / Corregir»): nada se registra, entra al PPC ni se avisa a otros antes del «Sí, correcto»; sin respuesta, a las 18:00 queda como declarado sin confirmar. Después de confirmar se corrige escribiendo («me equivoqué, el 302 no lo terminamos»): se reabre, se deshace lo que eso liberó y se avisa a quien ya se le había dicho. Ante una diferencia, primero pregunta. Cada restricción liberada guarda quién, cuándo y cómo (respuesta, dato u orden). El jefe de terreno puede cambiar una reserva o reprogramar. Oficina técnica confirma una sola vez los códigos que no calzan. Horas y umbrales se configuran por obra. Las causas de cada semana muestran qué revisar primero. |
+| **¿Cómo se corrige?** | **Confirma antes de anotar, y cada cambio queda con quién, cuándo y por qué.** Cada lectura de un audio o texto se confirma («Entendí: … ¿Correcto?», con «Sí, correcto / Corregir»): nada se registra, entra al PPC ni se avisa a otros antes del «Sí, correcto»; sin respuesta, en la revisión de la tarde queda como declarado sin confirmar. Después de confirmar se corrige escribiendo («me equivoqué, el 302 no lo terminamos»): se reabre, se deshace lo que eso liberó y se avisa a quien ya se le había dicho. Ante una diferencia, primero pregunta. Cada restricción liberada guarda quién, cuándo y cómo (respuesta, dato u orden). El jefe de terreno puede cambiar una reserva o reprogramar. Oficina técnica confirma una sola vez los códigos que no calzan. Las causas de cada semana muestran qué revisar primero. |
 | **¿Qué necesita para funcionar en una empresa real?** | **WhatsApp y una carga semanal del programa y la bodega. Para partir no hace falta TI.** El número de WhatsApp de la empresa y los teléfonos de los roles. Una carga semanal del programa, el kárdex, las órdenes de compra y los protocolos: archivos que la obra ya tiene. Lo que cambia en la semana llega por WhatsApp. La receta (APU), una vez. Exportaciones automáticas o API de solo lectura son opcionales. Costo variable estimado: menos de US$ 50 por obra al mes. |
+
+## La evidencia, en una mirada
+
+Cuatro afirmaciones y cómo comprobar cada una. Ningún comando pide llave del modelo ni internet.
+
+| Afirmación | Lo que se midió | Comando |
+|---|---|---|
+| **El código calcula. El modelo solo entiende.** | Doce motores de reglas, 11.353 líneas: ninguno le pide nada al modelo. Con el modelo desconectado, la tarde completa encuentra 10 de 10 problemas sembrados con 0 falsas alarmas. Con un modelo que miente en todo, las 13 tablas calculadas quedan iguales, fila por fila. | `python evidencia/motores_sin_modelo.py` |
+| **Se validó contra 1,6 GB de documentos simulados.** | 6.417 archivos de la misma obra ficticia, en 20 formatos. Índice y disco calzan al byte: 19.251 de 19.251. Los cruces de contenido con la base del agente calzan en 466 de 495; los 29 que no calzan están explicados uno por uno. | `python evidencia/validar_obra_simulada.py` |
+| **Cada regla tiene su prueba.** | 2.122 pruebas pasan con el modelo apagado. De la batería de conversación, 83 escenarios se ejecutan aquí y pasan. | `pytest -q` |
+| **El uso deja datos con etiqueta.** | En la semana del ensayo quedan 14 restricciones clasificadas por variable y por responsable, 29 lecturas confirmadas por quien habló, 47 compromisos con su causa y 6 cambios al programa con quién decidió. | `python evidencia/datos_que_quedan.py` |
+
+El detalle, con lo que calza y lo que no, está en [`evidencia/`](evidencia/LEEME.md). La carpeta documental pesa 1,6 GB y no está en este repositorio: sin ella, el segundo comando muestra el resultado guardado.
 
 ## El problema
 
@@ -44,9 +57,9 @@ En la mentoría del evento, un gerente de una constructora grande insistió en d
 
 | Usuario (por rol) | Qué hace con Cancha Lista | Qué gana |
 |---|---|---|
-| **Jefe de terreno** (dueño del agente) | Recibe todo lo diario: la lista corta ordenada por impacto (18:15), las diferencias entre lo declarado y la imagen del recinto, lo que nadie respondió en un solo mensaje (19:00) y el corte (19:30). Decide las reprogramaciones y puede cambiar una reserva. | Deja de perseguir confirmaciones por teléfono. Llega a las 07:00 sabiendo qué parte y qué no. Atiende primero lo que más cuesta. |
-| **Capataz** | Reporta en un minuto lo que hizo hoy (17:00). Recibe a las 19:30 si mañana parte y a las 07:00 su plan del día, con la reserva si hace falta. | Su cuadrilla no se queda parada. No tiene que ir a bodega a preguntar. Nunca lo acusan: ante una diferencia, primero le preguntan. |
-| **Bodeguero** | Recibe a las 18:00 un solo mensaje con lo que piden las tareas que vienen, con botones «Sí, sale», «No hay» y «No sé», y a veces una pregunta de conteo. | Preguntas concretas en vez de urgencias a las 07:30. Prepara el despacho la tarde anterior. |
+| **Jefe de terreno** (dueño del agente) | Recibe todo lo diario: la lista corta ordenada por impacto, las diferencias entre lo declarado y la imagen del recinto, lo que nadie respondió en un solo mensaje y el corte de la tarde. Decide las reprogramaciones y puede cambiar una reserva. | Deja de perseguir confirmaciones por teléfono. Llega en la mañana sabiendo qué parte y qué no. Atiende primero lo que más cuesta. |
+| **Capataz** | Reporta en un minuto lo que hizo hoy, al cierre de la jornada. Recibe esa misma tarde si mañana parte y a primera hora su plan del día, con la reserva si hace falta. | Su cuadrilla no se queda parada. No tiene que ir a bodega a preguntar. Nunca lo acusan: ante una diferencia, primero le preguntan. |
+| **Bodeguero** | Recibe en la revisión de la tarde un solo mensaje con lo que piden las tareas que vienen, con botones «Sí, sale», «No hay» y «No sé», y a veces una pregunta de conteo. | Preguntas concretas en vez de urgencias a primera hora. Prepara el despacho la tarde anterior. |
 | **Contacto del subcontrato** | Confirma la tarde anterior con un botón («Sí, vienen», «No vienen», «No sé») si mañana viene su gente. | Sabe con anticipación qué frente le toca y que está libre. |
 | **Oficina técnica** | Recibe los protocolos pendientes, las preguntas por datos que faltan (por ejemplo, una receta), la equivalencia de un código nuevo del ERP (una sola vez, con los botones «Sí, es el mismo» / «No») y el archivo de cambios aceptados para cargar en el programa. | Protocolos a tiempo y un programa actualizado con cambios trazables. |
 | **Jefe de obra** | Recibe solo el resumen del viernes: PPC de la semana, causas y horas de cuadrilla protegidas. El agente nunca le escribe «por encima» del jefe de terreno. | Ve si la obra cumple lo que promete y por qué no, con datos. |
@@ -68,30 +81,30 @@ Un dato que no existe no libera nada: la tarea queda *por confirmar* y se pregun
 
 ## Cuándo habla el agente
 
-El agente usa tres disparadores: **reloj** (horas fijas), **plazo** (cada restricción tiene uno) y **evento** (alguien escribe o cambia un dato). La jornada va de `Tini = 08:00` a `Tfin = 18:00`; todo se mueve con ellas.
+El agente usa tres disparadores: **reloj** (momentos fijos de la jornada), **plazo** (cada restricción tiene uno) y **evento** (alguien escribe o cambia un dato). Los momentos de reloj se cuentan desde el inicio y el término de la jornada de la obra y están en `agente/agenda.py`.
 
-| Hora | Qué hace |
+| Momento, en orden | Qué hace |
 |---|---|
-| 07:00 | Plan del día a cada capataz, con la reserva si hace falta. Si la reserva de anoche quedó sin decidir, entra aquí: «tu reserva sigue disponible: ¿la tomas?». Si no parte nada de su cuadrilla, no se le pregunta «¿Parte la cuadrilla?». |
-| 08:00 | Un recordatorio de lo que vence en días y quedó sin respuesta ayer. |
-| 08:30 | «¿Partió la cuadrilla?», solo a quien no contestó. |
+| Plan del día, a primera hora | A cada capataz, con la reserva si hace falta. Si la reserva de la tarde anterior quedó sin decidir, entra aquí: «tu reserva sigue disponible: ¿la tomas?». Si no parte nada de su cuadrilla, no se le pregunta «¿Parte la cuadrilla?». |
+| Al partir la jornada | Un recordatorio de lo que vence en días y quedó sin respuesta ayer. |
+| Poco después | «¿Partió la cuadrilla?», solo a quien no contestó. |
 | Durante el día | Responde a quien escribe y vuelve a revisar solo lo afectado. |
-| 17:00 | **Cierre de jornada:** «¿Qué se hizo hoy?» a los capataces sin reporte. |
-| 17:30 | **Foto del día:** la base semanal (programa, kárdex de bodega, órdenes de compra, protocolos) más lo que llegó hoy por WhatsApp (cierres, llegadas, conteos). Si una carga semanal tiene más de 8 días, la pide dentro del mensaje de las 18:00 de su responsable. |
-| 17:45 | Un recordatorio al capataz sin cierre. |
-| 18:00 | **Revisión de la tarde anterior:** las seis variables de las tareas que vienen, un solo mensaje por persona. |
-| 18:15 | **Lista corta** al jefe de terreno, ordenada por impacto. |
-| 18:30 | Un recordatorio, como máximo, a quien no respondió. |
-| 19:00 | **Escalamiento** al jefe de terreno de lo no respondido, en un solo mensaje numerado. Un «no» o un «no sé» escala al tiro. Si el que dice «no» es el propio jefe de terreno, no se escala a nadie: queda en su lista. |
-| 19:30 | **Corte:** cada capataz sabe si mañana parte y decide su reserva con un botón. Lo que venció sin solución queda bloqueado. |
-| 20:00 a 07:00 | Silencio. Lo pendiente sale a las 07:00. |
-| Viernes 17:00 | PPC de la semana y causas al jefe de obra y al jefe de terreno. |
+| **Cierre de jornada** | «¿Qué se hizo hoy?» a los capataces sin reporte. |
+| **Foto del día** | La base semanal (programa, kárdex de bodega, órdenes de compra, protocolos) más lo que llegó hoy por WhatsApp (cierres, llegadas, conteos). Si una carga semanal tiene más de 8 días, la pide dentro del mensaje de la revisión de su responsable. |
+| Recordatorio del cierre | Uno, al capataz sin cierre. |
+| **Revisión de la tarde anterior** | Las seis variables de las tareas que vienen, un solo mensaje por persona. |
+| **Lista corta** | Al jefe de terreno, ordenada por impacto. |
+| Recordatorio | Uno, como máximo, a quien no respondió. |
+| **Escalamiento** | Al jefe de terreno, lo no respondido, en un solo mensaje numerado. Un «no» o un «no sé» escala al tiro. Si el que dice «no» es el propio jefe de terreno, no se escala a nadie: queda en su lista. |
+| **Corte** | Cada capataz sabe si mañana parte y decide su reserva con un botón. Lo que venció sin solución queda bloqueado. |
+| De noche | Silencio. Lo pendiente sale con el plan del día. |
+| Viernes, al cierre | PPC de la semana y causas al jefe de obra y al jefe de terreno. |
 
-**Plazo de una restricción:** el corte de las 19:30 del día hábil que deja tiempo de reaccionar (material: días de entrega del proveedor + 1; lo demás, la tarde anterior). Si vence hoy: pregunta a las 18:00, recuerda a las 18:30 y escala a las 19:00. Si vence en días: pregunta hoy, recuerda a las 08:00 del día hábil siguiente y escala la tarde del plazo.
+**Plazo de una restricción:** el corte del día hábil que deja tiempo de reaccionar (material: días de entrega del proveedor + 1; lo demás, la tarde anterior). Si vence hoy: pregunta en la revisión, recuerda una vez y escala. Si vence en días: pregunta hoy, recuerda al partir la jornada del día hábil siguiente y escala la tarde del plazo.
 
 ## Orden de impacto y tarea de reserva
 
-**Lista corta (18:15).** Una línea por problema, en este orden, calculado por código: primero lo que **vence antes**; a igual plazo, lo que **no tiene reserva**; después **menor holgura**, **más tareas detrás** y **más horas-hombre en riesgo** (trabajadores × 8 h × jornadas de la tarea, como mucho una jornada por cuadrilla); si todo empata, el código de la tarea. Cada línea dice su plazo, a quién ya se le preguntó y si hay reserva. El modelo de lenguaje no ordena nada.
+**Lista corta.** Una línea por problema, en este orden, calculado por código: primero lo que **vence antes**; a igual plazo, lo que **no tiene reserva**; después **menor holgura**, **más tareas detrás** y **más horas-hombre en riesgo** (trabajadores × 8 h × jornadas de la tarea, como mucho una jornada por cuadrilla); si todo empata, el código de la tarea. Cada línea dice su plazo, a quién ya se le preguntó y si hay reserva. El modelo de lenguaje no ordena nada.
 
 **Tarea de reserva.** Sale del buffer de trabajo ejecutable del Last Planner: una tarea de la misma cuadrilla que pase la misma receta ese día (solidez), sin saltarse su propia secuencia, en un recinto que nadie ocupa ese día (espacio) y de al menos media jornada. Si hay tareas que pasan todo menos el tamaño, el agente lo dice tal cual («tengo 2 tareas de tu plan que pasan la receta, pero cada una es de menos de media jornada: lo ve el jefe de terreno»). La propone el agente; el capataz la acepta con un botón y el jefe de terreno puede cambiarla. **Reprogramar** una tarea lo decide el jefe de terreno.
 
@@ -101,7 +114,7 @@ El agente usa tres disparadores: **reloj** (horas fijas), **plazo** (cada restri
 
 No. Es un agente: escribe primero, insiste, escala, registra y cambia el estado de la tarea en su propio tablero. Pero el programa oficial tiene dueño, y un cambio al programa es una decisión de una persona. Cuando alguien acepta una propuesta (una reserva o una reprogramación), se refleja al instante en cuatro lugares:
 
-1. el plan de mañana del agente (el capataz lo recibe a las 19:30 y a las 07:00);
+1. el plan de mañana del agente (el capataz lo recibe en el corte de la tarde y en el plan del día);
 2. el registro del Last Planner (la tarea original queda «no cumplida» con su causa; una reserva de la bolsa se informa aparte y no entra al PPC);
 3. el paquete de cambios al programa, que se descarga en CSV o en XML de MS Project y oficina técnica carga en su ciclo normal;
 4. la bitácora, con quién aprobó, cuándo y por qué.
@@ -110,7 +123,7 @@ No. Es un agente: escribe primero, insiste, escala, registra y cambia el estado 
 
 Basta con actualizar una vez a la semana el programa y la bodega, con los archivos que la obra ya tiene. Lo que cambia en la semana lo trae Cancha Lista por WhatsApp, de quien lo sabe: el capataz en el cierre, el bodeguero cuando llega material o cuando se le pide un conteo, la oficina técnica cuando libera un protocolo. Si la obra tiene exportaciones diarias o API, se aprovechan, pero no son requisito.
 
-Entre una carga y la siguiente, el stock esperado es la carga semanal (o el último conteo) más las llegadas avisadas, menos lo que gastaron las tareas ya cerradas y lo comprometido antes en el plan. Los mensajes nombran el dato como «carga semanal del martes 17:30», nunca como «exportación de hoy».
+Entre una carga y la siguiente, el stock esperado es la carga semanal (o el último conteo) más las llegadas avisadas, menos lo que gastaron las tareas ya cerradas y lo comprometido antes en el plan. Los mensajes nombran el dato por su carga («carga semanal del martes…»), nunca como «exportación de hoy».
 
 ## Cómo se vincula con Last Planner
 
@@ -118,10 +131,10 @@ Entre una carga y la siguiente, el stock esperado es la carga semanal (o el últ
 |---|---|
 | Plan maestro y de fases | Lo lee: es el programa. |
 | Plan intermedio y análisis de restricciones | Lo ejecuta a diario: revisa la receta de los próximos días según el tiempo de reacción y sale a liberar restricciones. |
-| Plan semanal | Mantiene las reservas, arma el plan del día y lo confirma a las 07:00. |
+| Plan semanal | Mantiene las reservas, arma el plan del día y lo confirma a primera hora. |
 | Control y aprendizaje | Recoge el cierre de jornada, calcula el PPC diario y semanal y tipifica las causas con las seis variables. |
 
-En el lenguaje de Last Planner (Ballard, 2000), Cancha Lista mueve cada tarea por sus cuatro niveles: lo que **debería** hacerse (el programa), lo que **puede** hacerse (pasa la receta de seis variables), lo que **se hará** (el compromiso del plan del día, confirmado a las 07:00) y lo que **se hizo** (el cierre de jornada del capataz, que alimenta el PPC). La pantalla Semana usa esos mismos cuatro nombres.
+En el lenguaje de Last Planner (Ballard, 2000), Cancha Lista mueve cada tarea por sus cuatro niveles: lo que **debería** hacerse (el programa), lo que **puede** hacerse (pasa la receta de seis variables), lo que **se hará** (el compromiso del plan del día, confirmado a primera hora) y lo que **se hizo** (el cierre de jornada del capataz, que alimenta el PPC). La pantalla Semana usa esos mismos cuatro nombres.
 
 No reemplaza la reunión semanal ni al planificador: llega a esa reunión con los datos ya reunidos.
 
@@ -131,16 +144,69 @@ No reemplaza la reunión semanal ni al planificador: llega a esa reunión con lo
 - **Nunca se le atribuye a una persona algo que no dijo.** Un «no», «faltó» o «a medias» es la opción negativa; un sí claro, la positiva; cualquier otra cosa se repregunta con botones. Una promesa («se aprueba mañana») no es un «sí», y una confirmación parcial (1 de 2 maestros) no libera.
 - **La homologación de códigos la propone el agente** (similitud de nombre y unidad) y la confirma oficina técnica una sola vez.
 - **Las personas deciden.** El agente propone. Lo que el modelo entiende no cambia el plan sin pasar por una regla o una confirmación humana: el cierre y cada reporte por texto o audio se leen de vuelta al capataz («Sí, correcto / Corregir») y una reprogramación la aprueba el jefe de terreno.
-- **Un solo mensaje por persona y por ronda.** Si a alguien le toca una segunda pregunta, sale cuando contesta la primera. Los mensajes de reloj (plan de las 07:00, cierre de las 17:00, revisión de las 18:00) nunca esperan: vencen la pregunta anterior del mismo tema.
+- **Un solo mensaje por persona y por ronda.** Si a alguien le toca una segunda pregunta, sale cuando contesta la primera. Los mensajes de reloj (plan del día, cierre de jornada, revisión de la tarde) nunca esperan: vencen la pregunta anterior del mismo tema.
 - **Cada evento se procesa una sola vez.** Los avisos llevan una clave única, así que un reintento no duplica un bloqueo ni un mensaje.
 - **Todo pasa por WhatsApp.** Responder, liberar, aceptar una reserva y cerrar la jornada se hace en el chat. La vista web sirve para ver el estado, mover la demo y aprobar en bloque los cambios al programa. La configuración de la obra (equipo y teléfonos, cuadrillas, carga semanal, receta y confirmaciones) se hace en `/obra`, sin editar archivos.
+
+## Quién calcula: doce motores de reglas
+
+Cada cifra y cada estado que entrega el agente sale de un motor de reglas que lee la base. El modelo de lenguaje no suma, no compara fechas, no decide un estado y no elige a quién escribirle.
+
+| Motor | Qué calcula | Líneas |
+|---|---|---:|
+| `agente/motor.py` | Revisión de la tarde anterior: seis chequeos por tarea (tarea previa, material, cuadrilla, equipo, protocolo y subcontrato) | 1.132 |
+| `agente/stock.py` | Stock confiable para el chequeo de material: conteo físico reciente, kárdex de la carga semanal y llegadas por regularizar | 856 |
+| `agente/reserva.py` | Tarea de reserva: qué hace mañana la cuadrilla si su tarea no puede partir, entre su plan y la bolsa de reservas | 962 |
+| `agente/cambios.py` | Cambios al programa: el agente propone, una persona decide, y lo aceptado queda en el plan, los compromisos y el paquete de cambios | 1.623 |
+| `agente/agenda.py` | Cuándo habla el agente: reloj, plazos y eventos de la jornada | 322 |
+| `agente/seguimiento.py` | Después del primer aviso: respuestas, réplica del capataz, reintentos y escalamiento | 1.575 |
+| `agente/rondas.py` | Rondas de reloj: corte de la tarde, plan del día, «¿partió la cuadrilla?» y decisión de reserva con botones | 1.270 |
+| `agente/cierre.py` | Cierre de jornada: qué se hizo, qué no y la causa, con lectura de vuelta para confirmar | 1.268 |
+| `agente/semana.py` | PPC diario y semanal, causas de no cumplimiento y horas protegidas | 857 |
+| `agente/estados.py` | Máquina de estados de la tarea: liberada, en riesgo, bloqueada o por confirmar | 58 |
+| `agente/fuentes.py` | Fuentes de datos: frescura de cada carga, equivalencia de códigos, cuarentena y stock sospechoso | 705 |
+| `agente/lista.py` | Lista corta para el jefe de terreno, ordenada por impacto, y el estado que lee la vista | 725 |
+
+El modelo entra solo para entender lo que alguien dijo, escribió o fotografió. `ia/contrato.py` declara seis tareas y el producto pide cinco: transcribir una nota de voz, estructurar lo que dice, mirar una foto, interpretar una respuesta libre y clasificar una pregunta. La sexta, redactar, no la pide ningún módulo: los mensajes salen de plantillas.
+
+Tres comprobaciones lo respaldan, con `python evidencia/motores_sin_modelo.py`:
+
+1. **Lectura del código.** Ningún motor importa la puerta al modelo.
+2. **Modelo desconectado.** La tarde completa de la demo, más cuatro mensajes libres: 0 salidas a la red, 10 de 10 problemas sembrados encontrados y 0 falsas alarmas.
+3. **Modelo que miente.** Un doble contesta con el formato correcto y todo falso: confirma lo que sea y pone 999.999 en cada cantidad. El código le preguntó 4 veces. Las 13 tablas que escriben los motores quedaron iguales a las de la corrida sin modelo. De 61 mensajes cambió uno: la respuesta a una pregunta libre.
+
+Un modelo que lee mal puede hacer que el agente entienda mal a una persona. Por eso el agente devuelve lo que entendió y pide las respuestas con botones. Y un «confirma» del modelo nunca libera solo: queda como respuesta ambigua y se repregunta (`_modelo_con_reglas`, en `canal/entrantes.py`).
+
+## Los datos que deja el uso
+
+Cada día en el WhatsApp de la obra deja datos ordenados y con etiqueta. Hoy esos datos se pierden en llamadas y en chats sueltos.
+
+| Dato que queda guardado | Tabla | Quién pone la etiqueta |
+|---|---|---|
+| Cada restricción: variable de la receta, tarea, responsable, hora en que se detectó, y cómo y cuándo se liberó o venció | `restricciones` | El código, en el momento |
+| Cada lectura de voz o texto: lo que el agente entendió y si la persona lo confirmó con «Sí, correcto» | `reportes`, `reporte_tarea`, `cierre_tarea` | Quien habló |
+| Cada cambio al programa y cada tarea de reserva: quién lo propuso, quién lo aceptó o rechazó, cuándo y por qué | `cambios_programa`, `propuestas_reserva` | Quien decide |
+| Cada compromiso del plan: cumplido o no, y su causa | `compromisos`, `ppc_semanas_anteriores` | Capataz y jefe de terreno |
+| Cada acción del agente, con su porqué | `acciones_agente` | El código |
+
+`python evidencia/datos_que_quedan.py` corre la semana del ensayo y cuenta lo que quedó: 14 restricciones por variable y por responsable, con los minutos entre la detección y la respuesta que la liberó; 29 lecturas confirmadas; 47 compromisos con su causa; 6 cambios al programa con su autor. Son respuestas simuladas: muestran la forma de los datos, no el comportamiento de una obra.
+
+**Qué se hace hoy con esos datos.** El PPC de la semana y sus causas, con las mismas seis variables de la receta, y la pantalla Semana.
+
+**Qué permiten más adelante.** Nada de esto está construido:
+
+- **Restricciones más frecuentes.** Con algunas semanas de una obra se sabe qué variable falla más, en qué partida y con qué subcontrato. El agente puede preguntar antes por lo que más falla.
+- **Cómo responde y cómo decide cada rol.** Cuánto tarda bodega en contestar, qué reservas acepta el jefe de terreno y cuáles rechaza. Con eso se ajustan los plazos, el orden de las preguntas y la reserva que se propone primero.
+- **Entrenar y mejorar el modelo.** Cada lectura que una persona confirmó es un ejemplo con su respuesta correcta, en el español de la obra. Sirven para medir el modelo y, más adelante, para entrenar uno afinado con el lenguaje de cada empresa.
+
+Hoy no se entrena ningún modelo y los datos son de la empresa. Usarlos para eso requiere su autorización. El audio no se guarda: queda la transcripción que la persona confirmó.
 
 ## Estado de lo construido
 
 | Parte | Estado |
 |---|---|
 | Revisión de la tarde anterior: seis variables, restricciones, reservas, lista corta por impacto, recordatorio, escalamiento y corte | Construida y probada con reloj simulado. `python evaluar.py --correr` encuentra los 10 problemas sembrados y el de la verificación (PS-11), con 0 falsas alarmas. Es la evaluación con 10 problemas sembrados + PS-11: 11 tareas cuyo problema se supo la tarde anterior y 4,3 días de cuadrilla en juego. No confundir con las horas-hombre protegidas por reservas de `demo/cifras.json`, que es otra métrica. |
-| Cierre de jornada (17:00) y plan del día (07:00) | Construidos y probados con reloj simulado. |
+| Cierre de jornada y plan del día | Construidos y probados con reloj simulado. |
 | Respuestas escritas sin modelo: sí, no, no sé, cantidades, horas («llega mañana a las 10»), días («van 3 el jueves y 3 el viernes») | Construidas. `pruebas/test_texto_libre.py` prueba 87 casos. |
 | PPC de la semana, causas y paquete de cambios al programa (CSV y XML de MS Project) | Construidos y probados. |
 | Pruebas automáticas | 2.122 pasan (`pytest -q`, con el modelo apagado); 14 se omiten porque necesitan servicios reales. |
@@ -155,7 +221,9 @@ Todo es ficticio: la obra, las empresas y las personas. El Edificio Mirador es u
 
 Las personas simuladas (bodega, subcontratos y capataces sin teléfono) contestan desde [`datos/respuestas_simuladas.csv`](datos/respuestas_simuladas.csv). Esas respuestas son inventadas para la demo. Solo los teléfonos registrados en `TELEFONOS_REALES` reciben WhatsApp de verdad; a los demás el agente les escribe en la bandeja.
 
-Alrededor de esa base se generó documentación simulada de la obra ficticia: contrato, planos, programa y Last Planner, costos, subcontratos, bodega, calidad, prevención, libro de obra, partes diarios, imágenes y notas de voz. Son 6.417 archivos (1,6 GB) y vive fuera de este repositorio, en la carpeta del equipo. Lo que el agente necesita para correr está aquí: el esquema, la semilla y la batería de escenarios.
+Alrededor de esa base se generó documentación simulada de la obra ficticia: contrato, planos, programa y Last Planner, costos, subcontratos, bodega, calidad, prevención, libro de obra, partes diarios, imágenes y notas de voz. Son 6.417 archivos y 1,6 GB, en 20 formatos, hechos con 26 generadores. La base del agente se contrastó contra esa carpeta: 49 chequeos y 91.775 comparaciones, con el resultado en [`evidencia/obra_simulada_resultado.md`](evidencia/obra_simulada_resultado.md). Índice y disco calzan al byte; el stock, las órdenes de compra, el programa en XML de MS Project, el plan semanal y los protocolos calzan con la base. La carpeta cubre la obra completa y la base solo la semana de terminaciones, así que hay referencias que la base no tiene: están contadas y explicadas ahí mismo.
+
+La carpeta pesa 1,6 GB y no está en este repositorio. Lo que el agente necesita para correr está aquí: el esquema, la semilla y la batería de escenarios.
 
 ## Probar en local
 
@@ -175,7 +243,7 @@ En la vista se avanza el reloj y se escribe como cualquier persona de la obra. L
 ```bash
 python -m agente.demo avanzar 12:40
 python -m agente.demo entrante PER-CAP-TAB "Terminamos los tabiques del 301 y del 302."
-python -m agente.demo saltar 18:00      # pasa por cada hito (17:00, 17:45) hasta la revisión de las 18:00
+python -m agente.demo saltar 18:00      # pasa por cada momento del reloj hasta la revisión de la tarde
 python -m agente.demo bandeja           # todos los mensajes
 python -m agente.demo stock MAT-PASTA 60   # cambio en vivo: bodega repone y el agente vuelve a revisar
 ```
@@ -187,7 +255,7 @@ Las pantallas de la vista (http://127.0.0.1:8770):
 | `/` | Panel del jefe de terreno: mañana, agente en vivo, persecución, lista corta, reservas, cierre del día, semana, cambios al programa y datos. Con `?proyector=1` la letra se agranda; con `?modo=obra` se ocultan los controles de la demo y se ve la hora de la obra. |
 | `/simulador` | Los teléfonos de las personas simuladas de la obra. |
 | `/escenario` | La prueba en vivo: el chat de WhatsApp y, al lado, adónde llegó lo que dijo cada persona. La tecla `o` abre el panel del operador. |
-| `/obra` | Configuración de la obra para el jefe de terreno y oficina técnica: equipo y teléfonos, cuadrillas y partidas, carga semanal (plantilla CSV, vista previa y aplicar), receta, confirmaciones, reloj y bitácora de cambios. Es un prototipo sin login: solo responde a este computador. |
+| `/obra` | Configuración de la obra para el jefe de terreno y oficina técnica: equipo y teléfonos, cuadrillas y partidas, carga semanal (plantilla CSV, vista previa y aplicar), receta, confirmaciones, reloj y bitácora de cambios. El reloj y los umbrales se guardan y se muestran; el motor todavía corre con sus valores fijos. Es un prototipo sin login: solo responde a este computador. |
 
 Para medir al agente y correr las pruebas:
 
@@ -264,6 +332,7 @@ python -m pruebas.medir_conversacion   # aciertos por intención y «confirma» 
 | Voz: transcripción y extracción de reportes | `voz/` |
 | Imagen: recortes, verificación y medición | `vision/` |
 | Una sola puerta al modelo, con límite de tiempo y registro de gasto | `ia/` |
+| Evidencia que se puede repetir: quién calcula, validación contra la carpeta documental y datos que deja el uso | `evidencia/` |
 | Vista, simulador de teléfonos, escenario en vivo, configuración de la obra y mando de la demo | `agente/servidor.py`, `web/` |
 
 ## Herramientas

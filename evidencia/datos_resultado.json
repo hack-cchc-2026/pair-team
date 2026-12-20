@@ -1,0 +1,182 @@
+{
+  "corrido_el": "19-12-2026 22:44",
+  "salidas_a_la_red": 0,
+  "datos": {
+    "dias": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ],
+    "mensajes": {
+      "salientes": 108,
+      "entrantes": 33,
+      "entrantes_con_boton": 23
+    },
+    "restricciones": {
+      "total": 14,
+      "por_variable": {
+        "material": {
+          "total": 4,
+          "liberadas": 1,
+          "vencidas": 1,
+          "abiertas": 2
+        },
+        "subcontrato": {
+          "total": 3,
+          "liberadas": 3,
+          "vencidas": 0,
+          "abiertas": 0
+        },
+        "tarea_previa": {
+          "total": 4,
+          "liberadas": 0,
+          "vencidas": 3,
+          "abiertas": 1
+        },
+        "protocolo": {
+          "total": 1,
+          "liberadas": 0,
+          "vencidas": 1,
+          "abiertas": 0
+        },
+        "mano_obra": {
+          "total": 1,
+          "liberadas": 1,
+          "vencidas": 0,
+          "abiertas": 0
+        },
+        "equipo": {
+          "total": 1,
+          "liberadas": 1,
+          "vencidas": 0,
+          "abiertas": 0
+        }
+      },
+      "por_responsable": {
+        "Bodeguero": {
+          "total": 4,
+          "liberadas": 1,
+          "respuestas_con_hora": 0,
+          "minutos_mediana": null
+        },
+        "Subcontrato de carpintería (puertas y ventanas)": {
+          "total": 3,
+          "liberadas": 3,
+          "respuestas_con_hora": 3,
+          "minutos_mediana": 40
+        },
+        "Capataz de pintura": {
+          "total": 2,
+          "liberadas": 0,
+          "respuestas_con_hora": 0,
+          "minutos_mediana": null
+        },
+        "Oficina técnica": {
+          "total": 1,
+          "liberadas": 0,
+          "respuestas_con_hora": 0,
+          "minutos_mediana": null
+        },
+        "Capataz de cerámica": {
+          "total": 1,
+          "liberadas": 1,
+          "respuestas_con_hora": 1,
+          "minutos_mediana": 8
+        },
+        "Jefe de terreno": {
+          "total": 1,
+          "liberadas": 1,
+          "respuestas_con_hora": 1,
+          "minutos_mediana": 20
+        },
+        "Capataz de tabiquería": {
+          "total": 1,
+          "liberadas": 0,
+          "respuestas_con_hora": 0,
+          "minutos_mediana": null
+        },
+        "Capataz de cielos": {
+          "total": 1,
+          "liberadas": 0,
+          "respuestas_con_hora": 0,
+          "minutos_mediana": null
+        }
+      },
+      "liberadas_como": {
+        "respuesta": 5,
+        "dato": 1
+      },
+      "por_origen": {
+        "revision_plan": 12,
+        "reporte": 1,
+        "verificacion": 1
+      }
+    },
+    "lecturas_de_cierre": {
+      "total": 29,
+      "confirmadas_por_la_persona": 29,
+      "por_resultado": {
+        "terminada": 29
+      },
+      "causas_de_lo_no_hecho": {}
+    },
+    "reportes_de_voz_o_texto": 8,
+    "compromisos": {
+      "total": 47,
+      "por_estado": {
+        "cumplida": 34,
+        "no_cumplida": 7,
+        "comprometida": 4,
+        "reprogramada": 2
+      },
+      "causas": {
+        "tarea_previa": 3,
+        "material": 2,
+        "otra": 1,
+        "protocolo": 1
+      },
+      "causas_por_origen": {
+        "restriccion": 5,
+        "reporte": 1,
+        "imagen": 1
+      },
+      "causas_confirmadas": 0
+    },
+    "decisiones": {
+      "cambios_al_programa": {
+        "aceptado": 5,
+        "rechazado": 1
+      },
+      "cambios_decididos_por": {
+        "Capataz de cielos": 3,
+        "Capataz de pintura": 2,
+        "agente": 1
+      },
+      "reservas": {
+        "aceptada": 4
+      }
+    },
+    "acciones_del_agente": {
+      "reserva": 4,
+      "reporte": 4,
+      "reevaluacion": 4,
+      "vencidas": 3,
+      "revision": 3,
+      "plan_dia": 3,
+      "lista": 3,
+      "frescura": 3,
+      "corte": 3,
+      "cierre": 3,
+      "escalamiento": 2,
+      "conteo": 2,
+      "respuesta": 1,
+      "recordatorio_cierre": 1,
+      "recordatorio": 1,
+      "ppc": 1,
+      "partio": 1
+    },
+    "acciones_con_su_porque": 42,
+    "total_acciones": 42
+  }
+}

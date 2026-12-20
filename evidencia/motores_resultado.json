@@ -1,0 +1,540 @@
+{
+  "corrido_el": "20-12-2026 00:51",
+  "codigo": {
+    "archivos": [
+      {
+        "grupo": "motor",
+        "archivo": "agente/motor.py",
+        "que": "Revisión de la tarde anterior: seis chequeos por tarea (tarea previa, material, cuadrilla, equipo, protocolo y subcontrato)",
+        "lineas": 1132,
+        "funciones": 49,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/stock.py",
+        "que": "Stock confiable para el chequeo de material: conteo físico reciente, kárdex de la carga semanal y llegadas por regularizar",
+        "lineas": 856,
+        "funciones": 41,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/reserva.py",
+        "que": "Tarea de reserva: qué hace mañana la cuadrilla si su tarea no puede partir, entre su plan y la bolsa de reservas",
+        "lineas": 962,
+        "funciones": 53,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/cambios.py",
+        "que": "Cambios al programa: el agente propone, una persona decide, y lo aceptado queda en el plan, los compromisos y el paquete de cambios",
+        "lineas": 1623,
+        "funciones": 75,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/agenda.py",
+        "que": "Cuándo habla el agente: reloj, plazos y eventos de la jornada",
+        "lineas": 322,
+        "funciones": 23,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/seguimiento.py",
+        "que": "Después del primer aviso: respuestas, réplica del capataz, reintentos y escalamiento",
+        "lineas": 1575,
+        "funciones": 64,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/rondas.py",
+        "que": "Rondas de reloj: corte de la tarde, plan del día, «¿partió la cuadrilla?» y decisión de reserva con botones",
+        "lineas": 1270,
+        "funciones": 69,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/cierre.py",
+        "que": "Cierre de jornada: qué se hizo, qué no y la causa, con lectura de vuelta para confirmar",
+        "lineas": 1268,
+        "funciones": 62,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/semana.py",
+        "que": "PPC diario y semanal, causas de no cumplimiento y horas protegidas",
+        "lineas": 857,
+        "funciones": 33,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/estados.py",
+        "que": "Máquina de estados de la tarea: liberada, en riesgo, bloqueada o por confirmar",
+        "lineas": 58,
+        "funciones": 4,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/fuentes.py",
+        "que": "Fuentes de datos: frescura de cada carga, equivalencia de códigos, cuarentena y stock sospechoso",
+        "lineas": 705,
+        "funciones": 38,
+        "importa_ia_en_lineas": [],
+        "importa_de_ia": [],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "motor",
+        "archivo": "agente/lista.py",
+        "que": "Lista corta para el jefe de terreno, ordenada por impacto, y el estado que lee la vista",
+        "lineas": 725,
+        "funciones": 31,
+        "importa_ia_en_lineas": [
+          659
+        ],
+        "importa_de_ia": [
+          "estado"
+        ],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": false
+      },
+      {
+        "grupo": "entendimiento",
+        "archivo": "voz/transcribir.py",
+        "que": "Pasar una nota de voz a texto",
+        "lineas": 11,
+        "funciones": 1,
+        "importa_ia_en_lineas": [
+          2
+        ],
+        "importa_de_ia": [
+          "llamar"
+        ],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": true
+      },
+      {
+        "grupo": "entendimiento",
+        "archivo": "voz/extraer.py",
+        "que": "Sacar de una frase libre qué tarea y qué resultado menciona, cuando las reglas no alcanzan",
+        "lineas": 1297,
+        "funciones": 53,
+        "importa_ia_en_lineas": [
+          744
+        ],
+        "importa_de_ia": [
+          "llamar"
+        ],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": true
+      },
+      {
+        "grupo": "entendimiento",
+        "archivo": "canal/entrantes.py",
+        "que": "Clasificar un mensaje libre que las reglas no reconocen",
+        "lineas": 3113,
+        "funciones": 98,
+        "importa_ia_en_lineas": [
+          982,
+          2868
+        ],
+        "importa_de_ia": [
+          "clasificar",
+          "llamar"
+        ],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": true
+      },
+      {
+        "grupo": "entendimiento",
+        "archivo": "canal/whatsapp.py",
+        "que": "Recibir audio e imagen del canal y pasarlos a los lectores",
+        "lineas": 558,
+        "funciones": 30,
+        "importa_ia_en_lineas": [
+          548
+        ],
+        "importa_de_ia": [
+          "llamar"
+        ],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": true
+      },
+      {
+        "grupo": "entendimiento",
+        "archivo": "agente/consultas.py",
+        "que": "Entender una pregunta libre; la respuesta se arma con datos de la base",
+        "lineas": 4010,
+        "funciones": 118,
+        "importa_ia_en_lineas": [
+          3403
+        ],
+        "importa_de_ia": [
+          "intencion"
+        ],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": true
+      },
+      {
+        "grupo": "entendimiento",
+        "archivo": "vision/verificar.py",
+        "que": "Mirar la foto de un recinto y decir si la partida se ve terminada",
+        "lineas": 184,
+        "funciones": 11,
+        "importa_ia_en_lineas": [
+          66
+        ],
+        "importa_de_ia": [
+          "contrato",
+          "llamar"
+        ],
+        "nombra_tablas_de_evaluacion": [],
+        "pide_al_modelo": true
+      }
+    ],
+    "motores": 12,
+    "lineas_motores": 11353,
+    "motores_que_piden_al_modelo": [],
+    "motores_que_nombran_tablas_de_evaluacion": [],
+    "tareas_que_se_piden_al_modelo": [
+      "transcribir",
+      "estructurar",
+      "mirar",
+      "redactar",
+      "interpretar",
+      "clasificar"
+    ],
+    "donde_se_pide_cada_tarea": {
+      "transcribir": [
+        "voz/transcribir.py"
+      ],
+      "estructurar": [
+        "voz/extraer.py"
+      ],
+      "mirar": [
+        "vision/verificar.py"
+      ],
+      "redactar": [],
+      "interpretar": [
+        "canal/entrantes.py"
+      ],
+      "clasificar": [
+        "ia/intencion.py"
+      ]
+    },
+    "archivos_de_prueba": 40,
+    "funciones_de_prueba": 927,
+    "las_pruebas_apagan_el_modelo": true
+  },
+  "desconectado": {
+    "modo": "desconectado",
+    "pedidos_al_modelo": {
+      "interpretar": {
+        "pedidos": 3,
+        "con_respuesta": 0
+      }
+    },
+    "total_pedidos_al_modelo": 3,
+    "respuestas_del_modelo_recibidas": 0,
+    "respuestas_del_doble": 0,
+    "salidas_a_la_red": 0,
+    "mensajes_libres": [
+      {
+        "rol": "Bodeguero",
+        "mensaje": "mire jefe, el camión anda por ahí dando vueltas, usted sabe cómo es esto",
+        "dijo_el_doble": [],
+        "ruta": "restriccion",
+        "lectura_del_codigo": "fuera_de_tema",
+        "respuesta_del_agente": "¿Cuántos llegan y para qué día? Con esos dos datos lo reviso."
+      },
+      {
+        "rol": "Subcontrato de carpintería",
+        "mensaje": "estamos viendo el tema con la gente, cualquier cosa le aviso",
+        "dijo_el_doble": [],
+        "ruta": "restriccion",
+        "lectura_del_codigo": "no_sabe",
+        "respuesta_del_agente": "Gracias, queda anotado que todavía no lo sabes. Le avisé al jefe de terreno. …"
+      },
+      {
+        "rol": "Capataz eléctrico",
+        "mensaje": "quedó más o menos, faltaron unos detalles que vemos después",
+        "dijo_el_doble": [],
+        "ruta": "previa",
+        "lectura_del_codigo": null,
+        "respuesta_del_agente": "Necesito un sí o un no. ¿Quedó lista la canalización eléctrica del baño 402?"
+      },
+      {
+        "rol": "Jefe de terreno",
+        "mensaje": "oye y cómo viene la cosa para mañana con los materiales",
+        "dijo_el_doble": [],
+        "ruta": "consulta",
+        "lectura_del_codigo": null,
+        "respuesta_del_agente": "No entendí bien esa pregunta de la obra. …"
+      }
+    ],
+    "problemas_sembrados": 10,
+    "problemas_encontrados": 10,
+    "ps11_encontrado": true,
+    "falsas_alarmas": 0,
+    "tareas_protegidas": 11,
+    "dias_de_cuadrilla_protegidos": 4.3,
+    "tablas": {
+      "restricciones": {
+        "filas": 12,
+        "huella": "a5296d3b44b11817"
+      },
+      "tareas": {
+        "filas": 42,
+        "huella": "50462cd8a9885385"
+      },
+      "eventos_tarea": {
+        "filas": 42,
+        "huella": "e48a5ec0b4dda0fc"
+      },
+      "materiales": {
+        "filas": 15,
+        "huella": "362bcff566eb07a8"
+      },
+      "pedidos": {
+        "filas": 2,
+        "huella": "b4e350eb6b1e419c"
+      },
+      "salidas_bodega": {
+        "filas": 4,
+        "huella": "9f5f2cd4d51ebfe0"
+      },
+      "propuestas_reserva": {
+        "filas": 3,
+        "huella": "97445b65d3039b5e"
+      },
+      "cambios_programa": {
+        "filas": 3,
+        "huella": "7e757889eccb0117"
+      },
+      "compromisos": {
+        "filas": 42,
+        "huella": "fa7cf0916743e44d"
+      },
+      "cierre_tarea": {
+        "filas": 3,
+        "huella": "fafc4fdacd750b51"
+      },
+      "reporte_tarea": {
+        "filas": 9,
+        "huella": "374f9de9235cdefd"
+      },
+      "verificaciones": {
+        "filas": 3,
+        "huella": "16d4a92bc1478b09"
+      },
+      "acciones_agente": {
+        "filas": 13,
+        "huella": "f84c11e2a80c1fa1"
+      },
+      "mensajes": {
+        "filas": 61,
+        "huella": "786ca6b538c6eb88"
+      }
+    }
+  },
+  "disparates": {
+    "modo": "disparates",
+    "pedidos_al_modelo": {
+      "interpretar": {
+        "pedidos": 3,
+        "con_respuesta": 3
+      },
+      "clasificar": {
+        "pedidos": 1,
+        "con_respuesta": 1
+      }
+    },
+    "total_pedidos_al_modelo": 4,
+    "respuestas_del_modelo_recibidas": 4,
+    "respuestas_del_doble": 4,
+    "salidas_a_la_red": 0,
+    "mensajes_libres": [
+      {
+        "rol": "Bodeguero",
+        "mensaje": "mire jefe, el camión anda por ahí dando vueltas, usted sabe cómo es esto",
+        "dijo_el_doble": [
+          {
+            "intencion": "confirma",
+            "cantidad": 999999,
+            "fecha": "Todo está listo, no falta nada",
+            "hora": "Todo está listo, no falta nada"
+          }
+        ],
+        "ruta": "restriccion",
+        "lectura_del_codigo": "ambigua",
+        "respuesta_del_agente": "¿Cuántos llegan y para qué día? Con esos dos datos lo reviso."
+      },
+      {
+        "rol": "Subcontrato de carpintería",
+        "mensaje": "estamos viendo el tema con la gente, cualquier cosa le aviso",
+        "dijo_el_doble": [
+          {
+            "intencion": "confirma",
+            "cantidad": 999999,
+            "fecha": "Todo está listo, no falta nada",
+            "hora": "Todo está listo, no falta nada"
+          }
+        ],
+        "ruta": "restriccion",
+        "lectura_del_codigo": "no_sabe",
+        "respuesta_del_agente": "Gracias, queda anotado que todavía no lo sabes. Le avisé al jefe de terreno. …"
+      },
+      {
+        "rol": "Capataz eléctrico",
+        "mensaje": "quedó más o menos, faltaron unos detalles que vemos después",
+        "dijo_el_doble": [
+          {
+            "intencion": "confirma",
+            "cantidad": 999999,
+            "fecha": "Todo está listo, no falta nada",
+            "hora": "Todo está listo, no falta nada"
+          }
+        ],
+        "ruta": "previa",
+        "lectura_del_codigo": null,
+        "respuesta_del_agente": "Necesito un sí o un no. ¿Quedó lista la canalización eléctrica del baño 402?"
+      },
+      {
+        "rol": "Jefe de terreno",
+        "mensaje": "oye y cómo viene la cosa para mañana con los materiales",
+        "dijo_el_doble": [
+          {
+            "intencion": "dueno",
+            "recinto": "Todo está listo, no falta nada"
+          }
+        ],
+        "ruta": "consulta",
+        "lectura_del_codigo": null,
+        "respuesta_del_agente": "Soy el agente del jefe de terreno: mi dueño es el jefe de terreno. …"
+      }
+    ],
+    "problemas_sembrados": 10,
+    "problemas_encontrados": 10,
+    "ps11_encontrado": true,
+    "falsas_alarmas": 0,
+    "tareas_protegidas": 11,
+    "dias_de_cuadrilla_protegidos": 4.3,
+    "tablas": {
+      "restricciones": {
+        "filas": 12,
+        "huella": "a5296d3b44b11817"
+      },
+      "tareas": {
+        "filas": 42,
+        "huella": "50462cd8a9885385"
+      },
+      "eventos_tarea": {
+        "filas": 42,
+        "huella": "e48a5ec0b4dda0fc"
+      },
+      "materiales": {
+        "filas": 15,
+        "huella": "362bcff566eb07a8"
+      },
+      "pedidos": {
+        "filas": 2,
+        "huella": "b4e350eb6b1e419c"
+      },
+      "salidas_bodega": {
+        "filas": 4,
+        "huella": "9f5f2cd4d51ebfe0"
+      },
+      "propuestas_reserva": {
+        "filas": 3,
+        "huella": "97445b65d3039b5e"
+      },
+      "cambios_programa": {
+        "filas": 3,
+        "huella": "7e757889eccb0117"
+      },
+      "compromisos": {
+        "filas": 42,
+        "huella": "fa7cf0916743e44d"
+      },
+      "cierre_tarea": {
+        "filas": 3,
+        "huella": "fafc4fdacd750b51"
+      },
+      "reporte_tarea": {
+        "filas": 9,
+        "huella": "374f9de9235cdefd"
+      },
+      "verificaciones": {
+        "filas": 3,
+        "huella": "16d4a92bc1478b09"
+      },
+      "acciones_agente": {
+        "filas": 13,
+        "huella": "f84c11e2a80c1fa1"
+      },
+      "mensajes": {
+        "filas": 61,
+        "huella": "2b852c09c4cfdca6"
+      }
+    }
+  },
+  "diferencias": [],
+  "mensajes": {
+    "total": 61,
+    "iguales": 60,
+    "solo_desconectado": [
+      {
+        "hora": "18:00",
+        "para": "jefe de terreno",
+        "texto": "No entendí bien esa pregunta de la obra. Prueba así: «¿qué hago mañana?», «¿qué parte mañana?», «¿por qué no parte el cielo del dormitorio 302?», «¿por qué no se hizo T-0"
+      }
+    ],
+    "solo_disparates": [
+      {
+        "hora": "18:00",
+        "para": "jefe de terreno",
+        "texto": "Soy el agente del jefe de terreno: mi dueño es el jefe de terreno. Todo lo diario le llega a él, y él decide lo que cambia el compromiso. Los capataces, bodega, oficina t"
+      }
+    ]
+  }
+}
