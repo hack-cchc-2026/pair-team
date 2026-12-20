@@ -72,7 +72,7 @@ function reservasTxt(v, hh) {
 }
 
 export default {
-  id: 'semana', titulo: 'Semana Last Planner', icono: 'semana',
+  id: 'semana', titulo: 'Semana LPS', icono: 'semana',
   bajada: 'Porcentaje del plan cumplido (PPC) y causas de no cumplimiento, medidas con las mismas seis variables de la receta.',
   cuenta(v) { const s = normalizar(v); return s.ppc !== null && s.ppc !== undefined ? { n: s.ppc + '\u00a0%' } : null; },
   render(v, ui) {
@@ -91,12 +91,10 @@ export default {
     const cerrados = s.dias.filter((d) => d.cerrado);
     const faltan = s.dias.filter((d) => !d.cerrado);
     const cerrada = typeof s.completa === 'boolean' ? s.completa : s.dias.length > 0 && !faltan.length && !s.por_cerrar;
-    const bolsa = obj(s.trabajo.bolsa);
     const adel = obj(s.trabajo.adelantadas);
     const totalNo = s.origenes.reduce((a, b) => a + (b.n || 0), 0) || s.no_cumplidas.length;
     const plural = (n, a, b) => (n === 1 ? a : b);
     const libWa = obj(v.cifras).tareas_liberadas_por_respuesta || 0;
-    const resWa = obj(v.cifras).liberadas_por_respuesta || 0;
     // Restricciones de la semana: misma regla que cifras.json → restricciones_semana (situación única por restricción).
     const rs = obj(obj(v.semana).restricciones_semana);
     const po = obj(rs.por_origen);
@@ -120,14 +118,14 @@ export default {
       ...(s.ppc !== null && s.ppc !== undefined ? [{ et: cerrada ? 'Esta (simulada)' : 'Esta, simulada, hasta hoy', ppc: s.ppc, n: `${s.cumplidas} de ${s.comprometidas}${cerrada ? '' : `, ${periodo}`}`, actual: true }] : [])];
     return html`
       <div class="cifras">
-        <div class="cifra agente"><span class="marca-color"></span><div class="k">${icono('semana')} ${cerrada ? 'PPC de la semana cerrada' : 'PPC de la semana hasta hoy'}</div><div class="v">${s.ppc ?? '—'}<small>%</small></div><div class="d">${periodo ? `${capital(periodo)}: ` : ''}${s.cumplidas ?? 0} cumplidas de ${s.comprometidas ?? 0} compromisos ya cerrados${s.por_cerrar ? ` · ${s.por_cerrar} de hoy por cerrar` : ''}${!cerrada && faltan.length ? ` · faltan ${faltan[0].dia === faltan[faltan.length - 1].dia ? faltan[0].dia : `${faltan[0].dia} a ${faltan[faltan.length - 1].dia}`}` : ''}${s.motor ? ' · registro Last Planner del motor' : ''}</div></div>
-        <div class="cifra"><div class="k">${icono('reservas')} Trabajo de reserva, aparte del PPC</div><div class="v">${String(s.hh.hh ?? 0).replace(".", ",")}<small> HH protegidas</small></div><div class="d">${reservasTxt(v, s.hh)} · trabajadores × 8 h × min(1, jornadas cubiertas)${bolsa.comprometidas !== undefined ? ` · ${bolsa.ejecutadas ?? 0} de la bolsa ${plural(bolsa.ejecutadas, 'hecha', 'hechas')}` : ''}${adel.n ? ` · ${adel.n} del plan ${plural(adel.n, 'adelantada', 'adelantadas')} (cuenta${adel.n === 1 ? '' : 'n'} en su día)` : ''}. ${s.trabajo.nota || 'Las tareas de la bolsa no son compromisos del plan semanal: no entran al PPC.'}</div></div>
-        ${s.hhd.hh ? html`<div class="cifra"><div class="k">${icono('persecucion')} HH destrabadas</div><div class="v">${String(s.hhd.hh).replace(".", ",")}<small> HH</small></div><div class="d">${s.hhd.tareas ?? 0} tarea${s.hhd.tareas === 1 ? '' : 's'} que una respuesta liberó antes de que la cuadrilla llegara${resWa ? ` · ${resWa} ${plural(resWa, 'restricción resuelta', 'restricciones resueltas')} por WhatsApp` : ''} · trabajadores × 8 h × min(1, jornadas)</div></div>`
-          : libWa ? html`<div class="cifra"><div class="k">${icono('persecucion')} Liberadas por WhatsApp</div><div class="v">${libWa}<small> tarea${libWa === 1 ? '' : 's'}</small></div><div class="d">parten porque quien podía resolverlo respondió antes de que la cuadrilla llegara</div></div>` : ''}
-        <div class="cifra"><div class="k">${icono('espera')} De dónde sale cada causa</div><div class="v">${totalNo}<small> no ${plural(totalNo, 'cumplida', 'cumplidas')}</small></div><div class="d">${s.origenes.length ? s.origenes.map((o) => `${o.texto || o.origen}: ${o.n}`).join(' · ') : `${s.sin_confirmar} sin cierre del capataz`}</div></div>
+        <div class="cifra agente"><div class="k">${cerrada ? 'PPC semanal' : 'PPC hasta hoy'}</div><div class="v">${s.ppc ?? '—'}<small>%</small></div><div class="d">${s.cumplidas ?? 0} de ${s.comprometidas ?? 0} compromisos cerrados</div></div>
+        <div class="cifra"><div class="k">Horas protegidas</div><div class="v">${String(s.hh.hh ?? 0).replace(".", ",")}<small> HH</small></div><div class="d">${reservasTxt(v, s.hh)}</div></div>
+        ${s.hhd.hh ? html`<div class="cifra"><div class="k">Horas liberadas por respuesta</div><div class="v">${String(s.hhd.hh).replace(".", ",")}<small> HH</small></div></div>`
+          : libWa ? html`<div class="cifra"><div class="k">Liberadas por WhatsApp</div><div class="v">${libWa}</div></div>` : ''}
+        <div class="cifra"><div class="k">Tareas incumplidas</div><div class="v">${totalNo}</div><div class="d">${s.origenes.length ? s.origenes.map(o => (o.texto || o.origen) + ' · ' + o.n).join(' / ') : (s.sin_confirmar || 0) + ' sin cierre'}</div></div>
       </div>
       <div class="dos">
-        <section class="card"><div class="card-h"><h3>PPC por día</h3><span class="sub">compromisos del plan cumplidos ÷ compromisos del plan ese día</span></div>
+        <section class="card"><div class="card-h"><h3 title="Compromisos cumplidos sobre el total del día">PPC por día</h3></div>
           <div class="card-b">
             <div class="barras">
               <div class="ref" style="bottom:80%"><span>80 %</span></div>
@@ -141,16 +139,18 @@ export default {
               <div class="xs muted" style="margin-top:.3rem">${s.anteriores.length} semanas anteriores (registro de obra) y la actual con los días ya cerrados.</div>
               <div class="xs" style="margin-top:.45rem;line-height:1.45"><b>Semana simulada para mostrar los mecanismos: no es un resultado ni una promesa.</b>${s.motor && (porResp.length || porRes.length) ? ` De los ${s.cumplidas} compromisos cumplidos, ${porResp.length ? `${porResp.length} partieron gracias a una respuesta (${yLista(porResp)})` : ''}${porResp.length && porRes.length ? ' y ' : ''}${porRes.length ? `${porRes.length} ${porRes.length === 1 ? 'es una tarea del plan adelantada' : 'son tareas del plan adelantadas'} como reserva (${yLista(porRes)})` : ''}.` : ''} En el piloto se mide con la misma regla de Last Planner, contra la línea base de la obra.</div></div>` : ''}
           </div></section>
-        <section class="card"><div class="card-h"><h3>Causas de no cumplimiento</h3>
+        <section class="card"><div class="card-h"><h3>Causas</h3>
           ${s.anteriores.length ? html`<div class="seg der-h"><button class="${modo === 'semana' ? 'on' : ''}" data-filtro="pareto=semana">Esta semana</button><button class="${modo === 'mes' ? 'on' : ''}" data-filtro="pareto=mes">Últimas ${s.anteriores.length + 1} semanas</button></div>` : html`<span class="sub">Pareto</span>`}</div>
           <div class="card-b">${par.length ? html`<div class="pareto">${par.map((p) => html`<div class="f" data-tip="${p.nombre}: ${p.n} tarea${p.n === 1 ? '' : 's'} (${p.pct} % · acumulado ${p.acumulado} %)">
             <span>${p.nombre}</span><div class="barra-h"><span style="width:${(100 * p.n) / maxPar}%"></span></div><span class="n">${p.n}<small> · ${p.pct}&nbsp;%</small></span></div>`)}</div>
             <div class="xs muted" style="margin-top:.5rem">${totalPar} tareas no cumplidas con causa. Las que todavía no cierran no entran.</div>`
-            : html`<div class="vacio">Sin tareas no cumplidas en los días cerrados.</div>`}
+            : html`<div class="vacio">Sin incumplimientos registrados.</div>`}
             ${modo === 'semana' && lista(s.raiz).length && s.pareto.some((x) => x.causa === 'tarea_previa' && x.n) ? html`<div class="small" style="margin-top:.7rem" title="${s.raizNota}"><b>Siguiendo cada tarea previa hasta su causa:</b> ${s.raiz.map((x) => `${x.nombre.toLowerCase()} ${x.n}`).join(' · ')}${lista(s.cadenas).length ? html`<span class="xs muted"> (${s.cadenas.join(', ')})</span>` : ''}. Lo mismo dice el mensaje del viernes.</div>` : ''}
-            <div class="small" style="margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--line-2)">Las causas usan <b>las mismas variables que la receta</b> (más clima y otra). Por eso la semana dice qué variable falla más y dónde mirar antes: ${par[0] ? html`hoy, <b>${par[0].nombre.toLowerCase()}</b>.` : ''}</div></div></section>
+          </div></section>
       </div>
-      <div class="dos">
+      <details class="informe" data-id="compromisos" ${ui.abiertos.has('compromisos') ? 'open' : ''}>
+        <summary>Compromisos y restricciones</summary>
+        <div class="dos">
         <section class="card" style="overflow:hidden"><div class="card-h"><h3>Compromisos de la semana</h3><span class="sub">${s.compromisos.length} registros · el PPC usa los del plan semanal; las reservas de la bolsa van aparte</span></div>
           <div style="max-height:27rem;overflow:auto"><table class="tabla"><thead><tr><th>Día</th><th>Tarea</th><th>Cuadrilla</th><th>Resultado</th><th>Causa y de dónde sale</th><th>Registro</th></tr></thead><tbody>
           ${s.compromisos.map((t) => {
@@ -172,6 +172,6 @@ export default {
             <div class="card-b" style="display:grid;gap:.55rem">${NIVELES.map(([n, q, h]) => html`<div class="small"><b>${n}</b> <span class="tag">${q}</span><div class="muted">${h}</div></div>`)}
               <div class="xs muted">No reemplaza la reunión semanal ni al planificador: llega a esa reunión con los datos ya reunidos. El viernes a las 17:00 le entrega el PPC y las causas al jefe de obra y al jefe de terreno.</div></div></section>
         </div>
-      </div>`;
+      </div></details>`;
   },
 };

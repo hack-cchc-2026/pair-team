@@ -1,5 +1,5 @@
 // Cancha Lista · vista del agente: navegación lateral, barra superior con el reloj de la obra y nueve pantallas.
-import { datos, alCambiar, iniciarSondeo, accion, html, crudo, icono, LOGO, toast, aplicarTema, alternarTema, lista, obj, capital } from './nucleo.js';
+import { datos, alCambiar, iniciarSondeo, accion, html, crudo, icono, cabecera, toast, aplicarTema, alternarTema, lista, obj, capital } from './nucleo.js';
 import manana from './pantallas/manana.js';
 import agente from './pantallas/agente.js';
 import persecucion from './pantallas/persecucion.js';
@@ -11,11 +11,7 @@ import cambios from './pantallas/cambios.js';
 import datosReceta from './pantallas/datos.js';
 
 const PANTALLAS = [manana, agente, persecucion, listaCorta, reservas, cierre, semana, cambios, datosReceta];
-const GRUPOS = [
-  ['Operación de la tarde', ['manana', 'agente', 'persecucion', 'lista', 'reservas']],
-  ['Lo que se hizo y se aprende', ['cierre', 'semana']],
-  ['Programa y datos', ['cambios', 'datos']],
-];
+const PRINCIPALES = ['manana', 'agente', 'semana'];
 const porId = Object.fromEntries(PANTALLAS.map((p) => [p.id, p]));
 const params = new URLSearchParams(location.search);
 const EMBED = params.get('embed') === '1';
@@ -42,23 +38,15 @@ if (params.get('grande') === '1') document.documentElement.dataset.grande = '1';
 
 const raiz = document.getElementById('app');
 raiz.innerHTML = String(html`
+  ${EMBED ? '' : cabecera('panel', MODO_OBRA)}
   <div class="shell">
     <aside class="lateral">
-      <div class="marca">${LOGO}<div><div class="nombre">Cancha Lista</div><div class="lema">La obra de mañana, lista hoy.</div></div></div>
-      <div class="obra" id="obra"><b>${MODO_OBRA ? 'Obra' : 'Obra simulada'}</b><span class="muted">cargando…</span></div>
-      <nav class="nav" id="nav"></nav>
-      <div class="pie">
-        <div class="regla"><b>Modelo</b><span>entiende lo que la gente escribe, dicta o fotografía</span><b>Código</b><span>decide, calcula y redacta con plantillas</span><b>Personas</b><span>aprueban lo que cambia el compromiso</span></div>
-        <div class="xs muted" id="modelo" style="margin:-.2rem 0 .5rem"></div>
-        <a class="btn peq" href="/obra" id="ir-obra" style="width:100%;justify-content:flex-start;margin-bottom:.45rem" title="Equipo, teléfonos, cuadrillas, carga semanal, receta y confirmaciones">${icono('persona')} Configuración de la obra</a>
-        <div class="fila">${MODO_OBRA ? '' : html`<a class="btn peq" href="/simulador" target="_blank" rel="noopener">${icono('telefono')} Simulador</a>`}
-          <a class="btn peq" href="/escenario" target="_blank" rel="noopener" title="Pantalla para el escenario: WhatsApp en vivo y cómo viaja cada dato">${icono('dividir')} Escenario</a>
-          <button class="btn peq suave" id="tema" title="Cambiar tema">${icono('luna')}</button></div>
-      </div>
+      <div class="obra" id="obra"></div>
+      <nav class="nav" id="nav" aria-label="Seguimiento"></nav>
     </aside>
     <div class="principal">
       <header class="barra">
-        <div class="titulo"><h1 id="titulo">—</h1><div class="bajada" id="bajada"></div></div>
+        <div class="titulo"><h1 id="titulo">—</h1></div>
         <div class="proximo" id="proximo"></div>
         <div class="estado-agente" id="agente-estado"><span class="pulso"></span><span>Agente activo</span></div>
         <div class="reloj" title="${MODO_OBRA ? 'Hora de la obra' : 'Reloj simulado de la obra'}">${icono('reloj')}<div class="hora" id="hora">--:--</div><div class="fecha" id="fecha"><b>—</b>Reloj de la obra</div></div>
@@ -83,19 +71,21 @@ function pintarNav(v) {
   const cuentas = {};
   for (const p of PANTALLAS) { try { cuentas[p.id] = p.cuenta ? p.cuenta(v) : null; } catch { cuentas[p.id] = null; } }
   const id = ruta();
-  $('nav').innerHTML = String(html`${GRUPOS.map(([g, ids]) => html`<div class="grupo">${g}</div>${ids.map((pid, i) => {
-    const p = porId[pid];
-    const c = cuentas[pid];
-    const n = PANTALLAS.indexOf(p) + 1;
-    return html`<a href="#${pid}" class="${pid === id ? 'on' : ''}" title="${n}. ${p.titulo}">${icono(p.icono)}<span>${p.titulo}</span>${
-      pid === 'agente' && !c ? html`<span class="estrella">EN VIVO</span>` : ''}${c && c.n !== null && c.n !== undefined ? html`<span class="n ${c.tono || ''}">${c.n}</span>` : ''}</a>`;
-  })}`)}`);
+  const enlace = pid => {
+    const p = porId[pid], n = cuentas[pid]?.n;
+    return html`<a href="#${pid}" class="${pid === id ? 'on' : ''}">${icono(p.icono)}${p.titulo}${n ? html`<span class="n">${n}</span>` : ''}</a>`;
+  };
+  const abierto = !PRINCIPALES.includes(id) || $('nav').querySelector('details')?.open;
+  $('nav').innerHTML = String(html`${PRINCIPALES.map(enlace)}
+    <details ${abierto ? 'open' : ''}><summary>Más informes</summary>
+      ${PANTALLAS.filter(p => !PRINCIPALES.includes(p.id)).map(p => enlace(p.id))}
+    </details>`);
 }
 
 function pintarBarra(v) {
   const p = porId[ruta()];
   $('titulo').innerHTML = String(html`${icono(p.icono)} ${p.titulo}`);
-  $('bajada').textContent = typeof p.bajada === 'function' ? p.bajada(v || {}) : p.bajada;
+  $('titulo').title = typeof p.bajada === 'function' ? p.bajada(v || {}) : p.bajada;
   if (!v || !v.ok) return;
   $('hora').textContent = v.hora || '--:--';
   $('fecha').innerHTML = String(html`<b>${capital(v.fecha_larga || '')}</b>${MODO_OBRA ? 'Hora de la obra' : 'Reloj simulado de la obra'}`);
@@ -108,13 +98,11 @@ function pintarBarra(v) {
   // Etiqueta del modelo que publica el motor (encendido o solo reglas). Nunca trae la clave.
   const mo = obj(obj(v.contrato).modelo);
   const estadoModelo = mo.texto ? (mo.encendido ? 'Modelo encendido: si las reglas no entienden un texto, lo lee el modelo (4 s como máximo); si no, pregunta con botones.' : 'Modelo apagado: el texto libre lo leen las reglas; si no entienden, preguntan con botones.') : '';
-  $('modelo').textContent = estadoModelo;
-  const regla = document.querySelector('.pie .regla');
-  if (regla) regla.title = estadoModelo;
+  $('agente-estado').title = [estadoModelo, 'El código decide, calcula y redacta con plantillas. Las personas aprueban los cambios al plan.'].filter(Boolean).join(' ');
   const o = obj(v.obra);
   $('obra').innerHTML = MODO_OBRA
     ? String(html`<b>${o.nombre || 'Obra'}</b><span class="muted">${capital(o.etapa || '')}${o.pisos ? ` · ${o.pisos} pisos` : ''}</span>`)
-    : String(html`<b>${o.nombre || 'Obra simulada'}</b><span class="muted">${capital(o.etapa || '')} · ${o.pisos || '—'} pisos · todo ficticio</span>`);
+    : String(html`<b>${o.nombre || 'Obra simulada'}</b><span class="muted">${capital(o.etapa || '')} · ${o.pisos || '—'} pisos</span>`);
 }
 
 function pintar(forzar = false) {
@@ -220,7 +208,7 @@ document.addEventListener('keydown', (ev) => {
   const n = Number(ev.key);
   if (n >= 1 && n <= 9 && !ev.ctrlKey && !ev.altKey && !ev.metaKey) location.hash = '#' + PANTALLAS[n - 1].id;
 });
-$('tema').addEventListener('click', () => { alternarTema(); });
+$('tema')?.addEventListener('click', () => { alternarTema(); });
 
 // información emergente para gráficos (data-tip)
 const tip = $('tip');

@@ -1,9 +1,25 @@
 # Casos en vivo: la prueba en el escenario (ESPEC §22)
 
-En la final, el presentador le habla al agente por WhatsApp desde su teléfono, con una nota de voz o con texto. El proyector muestra `/escenario`:
-- **izquierda:** el chat;
-- **derecha:** las ramas, es decir, los destinos de ese mensaje: las personas que reciben algo y los registros que cambian (a quien escribió le contesta en su chat, y eso no cuenta como destino);
-- **abajo:** el estado de mañana.
+## Proyección oficial en Windows
+
+Abre [el mapa con el teléfono a la derecha](http://127.0.0.1:8770/simulador) en el PC que proyecta. Si cambiaron el puerto, usa el de la vista. El mapa recibe los eventos del servidor local. El video del teléfono llega por separado a través de scrcpy.
+
+1. Conecta el PC y los Android a la misma red privada con internet y comunicación entre equipos. Confirma que sigue funcionando el túnel tras cambiar de red. Mantén una sola instancia del webhook y del túnel.
+2. Descarga y extrae [scrcpy para Windows](https://github.com/Genymobile/scrcpy/blob/master/doc/windows.md). Copia [ABRIR_WIFI.cmd](ABRIR_WIFI.cmd) junto a `adb.exe` y `scrcpy.exe`. Abre el archivo una vez por teléfono. En Android activa la depuración inalámbrica y vincula cada teléfono al PC de proyección. El puerto que aparece junto al código de seis cifras sirve para vincular. El de la pantalla principal sirve para conectar. Mantén las ventanas abiertas sin minimizar.
+3. Para ensayar usa el servidor local en bandeja. Para WhatsApp real, con los servicios apagados, `en_vivo.bat` abre la proyección oficial. Si ya están funcionando, evita iniciarlos por duplicado. Al actualizar el código vuelve a cargar los procesos de vista y webhook. Conserva el túnel activo. Verifica los roles y Gemini en la configuración privada del PC.
+4. Pulsa **P** y elige **Vincular ventana** para cada rol. Comparte solo la ventana de scrcpy correspondiente. Pulsa **Esc** al terminar. Activa No molestar y deja abierto el chat de la demo. Después de recargar la página hay que seleccionar nuevamente las ventanas.
+5. En **Escenario** puedes pulsar **Ensayar** para reproducir el ejemplo local. Los puntos verdes indican ventanas vinculadas. Para la demo real comprueba que el mapa diga **En vivo** y verifica el ida y vuelta por WhatsApp. En **Configuración → Equipo y WhatsApp → Escenario** compara las cuatro últimas cifras de cada teléfono. La marca `.env` indica un número de `TELEFONOS_REALES`. Un teléfono autorizado desde la ficha tiene prioridad hasta que se quite el permiso o se reinicie la obra.
+6. En una sola pestaña pulsa **O → Preparar historia**. Esta acción reinicia la obra de demostración. Después elige **Iniciar historia automática**. Puede enviar mensajes reales. Cuando llegue la pregunta de cierre, manda el audio y confirma la lectura si es correcta. El reloj simulado avanza tras registrarse el cierre y se detiene a las 19:05 para la decisión del jefe.
+
+| Tecla | Acción |
+|---|---|
+| 1 / 2 / 3 | Fija Capataz, Bodega o Jefe antes de grabar. Vincular una pantalla no asigna el rol en WhatsApp. |
+| A | Sigue los turnos del mapa entre las ventanas vinculadas. El agente recibe el audio después de enviarlo. |
+| X | Oculta o muestra la imagen. La captura sigue activa. |
+| P | Vincula o desconecta pantallas. Al terminar desconecta todas, cierra scrcpy y desactiva la depuración inalámbrica. |
+| M / O | Alterna mapa y chats / abre el panel del operador. |
+
+Para proyectar el mapa sin teléfono abre `/escenario`. La vista opcional `/web/celulares.html?meet=1` permite recortar una presentación de Meet. En ese modo las teclas numéricas solo cambian la etiqueta de la única fuente.
 
 Todos los textos de respuesta de este documento son **reales**. Salen de una corrida con `IA_APAGADA=1` en una base preparada con `preparar_caso` (sonda de MOTOR-A, 19-12 16:25, repetida a las 17:10). Cada respuesta tardó menos de 0,5 s. Con el modelo encendido la nota de voz se transcribe en unos 3 s, pero la lectura sigue siendo la misma, porque ningún paso de estos casos llama al modelo.
 
@@ -13,7 +29,7 @@ Todos los textos de respuesta de este documento son **reales**. Salen de una cor
 
 | Desde | Preparar | Pasar al momento siguiente |
 |---|---|---|
-| Pantalla `/escenario` (tecla `o` = panel del operador) | «Preparar historia» o el caso | botón del momento siguiente |
+| Proyección oficial o `/escenario` (tecla `O`) | «Preparar historia» o el caso | «Iniciar historia automática» para la historia o «Siguiente momento» para avanzar manualmente |
 | La puerta de la vista | `demo.ejecutar("preparar_caso", {"caso": "historia"})` | `demo.ejecutar("avanzar_momento")` |
 | Consola, con la misma base del servidor | `python -m agente.demo caso historia` | `python -m agente.demo momento` |
 
@@ -29,9 +45,16 @@ Todos los textos de respuesta de este documento son **reales**. Salen de una cor
 | Persona | Quién contesta |
 |---|---|
 | Capataz de tabiquería (`PER-CAP-TAB`) | el presentador, desde su teléfono (`TELEFONOS_REALES`) |
-| Jefe de terreno (`PER-JT`) | el presentador o un compañero, desde el segundo teléfono |
+| Bodega (`PER-BOD`) | segundo teléfono, si está vinculado. El guion solo contesta si queda sin vincular |
+| Jefe de terreno (`PER-JT`) | tercer teléfono, recibe la lista y decide sobre la reserva |
 | Capataz de cielos (`PER-CAP-CIE`) | en la historia, el guion hasta las 19:05; después, el operador desde el panel. Por eso el «Partimos» de las 07:00 no lo inventa el simulador |
-| Bodega, oficina técnica, subcontratos y las otras cuadrillas | el mismo guion del ensayo, cada respuesta a su hora |
+| Oficina técnica, subcontratos y las otras cuadrillas | el mismo guion del ensayo, cada respuesta a su hora |
+
+Para conservar los tres vínculos al preparar la historia, usa una sola línea en `.env.whatsapp` junto a `en_vivo.bat`. Reemplaza cada ejemplo por el número completo con código de país, solo dígitos.
+
+```dotenv
+TELEFONOS_REALES=PER-CAP-TAB:56900000001,PER-BOD:56900000002,PER-JT:56900000003
+```
 
 El simulador **no contesta** por una persona en vivo (ajuste `en_vivo:PER-…`), ni por una que tenga teléfono real.
 

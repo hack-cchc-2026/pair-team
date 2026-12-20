@@ -1,0 +1,86 @@
+/* Simulador Wi-Fi. Una ventana de Android ocupa toda la altura. */
+.con-celulares {--ancho:min(30vw,48.5vh);--verde:#27ce91}
+#cel{display:none}
+.esc-raiz.resumen {margin-right:var(--ancho)}
+.resumen ~ #cel{position:fixed;inset:0 0 0 auto;width:var(--ancho);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);padding:1vh .65vh;border-left:1px solid var(--esc-linea);background:var(--esc-panel)}
+.resumen .esc-cab,.resumen .esc-pie{padding-inline:2.45vw}
+.resumen .esc-cab{gap:1.4vw}
+.resumen .esc-marca b{font-size:1.62vw}
+.resumen .map-modo{padding-left:1.4vw}
+.resumen .map-area{font-size:1.35vw;padding:0 .9vw;gap:.75vw;height:min(15%,6.5vw)}
+.resumen .map-area svg{width:2vw}
+.resumen .map-centro{width:min(18.5vw,36vh)}
+.resumen .map-core{font-size:min(.98vw,1.86vh)}
+.resumen .map-checks{font-size:1.02vw;gap:.42vw;left:10%;width:80%;bottom:-3%}
+.resumen .map-checks .ico{width:1.08vw}
+.resumen .map-tiempo span{font-size:2vw}
+.resumen .map-texto b{font-size:min(2.13vw,4.5vh)}
+.resumen .map-texto span{font-size:min(1.34vw,2.9vh)}
+.resumen #map-fuente{font-size:1vw}
+.resumen #mapa{inset:5% 3.4% 8%}
+.resumen .esc-cab {height:9vh;padding-block:0}
+.resumen .esc-pie {height:15vh}
+.resumen .map-mandos {gap:.6vw}
+.resumen .map-mandos button {min-height:2.4vw;padding:.42vw .65vw;color:var(--esc-tinta)}
+.resumen #map-fuente {display:none}
+.resumen .map-texto {min-width:0;overflow-wrap:anywhere}
+.resumen #op {right:calc(var(--ancho) + 1rem);max-width:calc(100vw - var(--ancho) - 2rem)}
+#cel [hidden],#vidrio.con-video #espera-cel {display:none!important}
+#selector-cel,#cambiar,#configurar,#opciones,.acciones-cel,#fuentes>div {display:flex;align-items:center}
+#selector-cel {gap:.6vw}
+#cambiar {gap:.2vw}
+#cambiar button {display:flex;align-items:center;gap:.45vw;border-color:transparent;color:var(--esc-tenue)}
+#cambiar button:hover {color:var(--esc-tinta)}
+#cambiar button[aria-pressed=true] {border-color:var(--esc-linea);background:var(--esc-fondo-2);color:var(--esc-tinta)}
+#cambiar kbd {font:inherit;font-size:.82em;border:1px solid var(--esc-linea);border-radius:.25em;padding:.08em .38em}
+#cambiar [aria-pressed=true] kbd {background:var(--esc-placa);color:var(--esc-placa-tinta);border-color:transparent}
+#cambiar .vinculado::after {content:"";width:.42em;height:.42em;border-radius:50%;background:var(--verde)}
+#configurar {gap:.5vw;text-align:left}
+#configurar svg,#espera-cel svg {stroke:currentColor;stroke-width:1.65;stroke-linecap:round;fill:none;display:block;width:1.4vw}
+body:not(.meet) #configurar span,.meet #cambiar,.meet #pantalla-rol {display:none}
+#estado {display:block;font-size:.84em;color:var(--esc-tenue)}
+#estado.directo {color:var(--verde)}
+#vidrio {align-self:center;justify-self:center;height:100%;aspect-ratio:9/19.5;max-width:100%;overflow:hidden;position:relative;border-radius:3.8vh;background:var(--esc-fondo);border:2px solid var(--esc-linea);display:grid;place-items:center;font-size:min(1.38vw,2.56vh)}
+#vidrio video {width:100%;height:100%;position:absolute;object-fit:contain;background:black}
+#vidrio.con-video {aspect-ratio:var(--aspecto);border:none;border-radius:.55vh}
+#espera-cel {display:grid;justify-items:center;gap:.85em}
+#espera-cel svg {width:3em;color:var(--esc-tenue)}
+#cel button,#config button {cursor:pointer;border:1px solid var(--esc-linea);border-radius:.45em;color:var(--esc-tinta);background:var(--esc-fondo-2);padding:.55em .8em}
+#cel button:hover,#config button:hover {border-color:var(--esc-placa)}
+#cel #vincular,#config #listo {color:var(--esc-placa-tinta);background:var(--esc-placa);font-weight:600;font-size:.9em}
+#config {width:min(90vw,490px);padding:24px;background:var(--esc-fondo);color:var(--esc-tinta);border:1px solid var(--esc-linea);border-radius:14px;font-size:16px}
+#config::backdrop {background:#000b}
+#config form {float:right}
+#config h2 {margin:.25em 0 .75em}
+#config p {line-height:1.4;color:var(--esc-tenue)}
+#config button:disabled {opacity:.45;cursor:default}
+#fuentes>div,#opciones,.acciones-cel {justify-content:space-between;gap:.5rem;padding:10px 0;border-top:1px solid var(--esc-linea)}
+#config #opciones button,#config #fin {background:none;font-size:14px;color:var(--esc-tenue);border-color:transparent}
+#auto::before {content:"○ ";font-weight:bold}
+#auto[aria-pressed=true]::before {content:"● ";color:var(--esc-placa)}
+#config #aviso {color:var(--esc-placa)}
+@media(max-aspect-ratio:4/3) {
+  #vidrio:not(.con-video){height:auto;width:100%;max-height:100%}
+}
+@media(orientation:portrait) {
+  .con-celulares {--ancho:100%}
+  .esc-raiz.resumen {margin:0;height:55dvh}
+  .resumen ~ #cel {inset:55dvh 0 0;border-left:none;border-top:1px solid var(--esc-linea)}
+  .resumen .esc-cab {height:7dvh;padding-inline:2vw;gap:1vw}
+  .resumen .esc-marca img {width:5.2vw}
+  .resumen .esc-marca b,.resumen #map-fuente,#cambiar kbd {display:none}
+  .resumen .map-modo,.resumen .map-mandos {font-size:2.65vw}
+  .resumen .map-mandos button {min-height:7vw}
+  #configurar svg {width:4vw}
+  .resumen .esc-pie {height:10dvh}
+  .resumen .map-tiempo span,.resumen .map-texto b {font-size:3.7vw}
+  .resumen .map-texto span {font-size:3vw}
+  .resumen .map-area {font-size:2.45vw;height:16%}
+  .resumen .map-area svg {width:4vw;flex:none}
+  .resumen .map-centro {width:33vw}
+  .resumen .map-core {font-size:1.8vw}
+  .resumen .map-checks {font-size:2vw;bottom:-5%}
+  .resumen .map-checks .ico {width:2.2vw}
+  .resumen #op {right:1rem;max-width:calc(100vw - 2rem)}
+  #vidrio,#vidrio:not(.con-video) {height:100%;width:auto;font-size:min(3.5vw,1.8vh)}
+}

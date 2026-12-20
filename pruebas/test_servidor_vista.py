@@ -23,9 +23,10 @@ def cliente(tmp_path, monkeypatch):
 CABECERA = {"x-cancha": "1"}
 
 
-@pytest.mark.parametrize("ruta", ["/", "/simulador", "/escenario", "/escenario.json", "/estado.json", "/vista.json", "/escenarios.json",
-                                  "/web/js/escenario.js", "/web/css/escenario.css",
-                                  "/web/js/app.js", "/web/js/simulador.js", "/web/css/app.css", "/web/css/sim.css",
+@pytest.mark.parametrize("ruta", ["/", "/panel", "/simulador", "/escenario", "/escenario.json", "/estado.json", "/vista.json", "/escenarios.json",
+                                  "/web/js/escenario.js", "/web/css/escenario.css", "/web/js/resumen-escenario.js",
+                                  "/web/celulares.html?wifi=1", "/web/celulares.css", "/web/celulares.js", "/web/meet.js",
+                                  "/web/js/app.js", "/web/css/app.css",
                                   "/descargas/cambios_programa.csv", "/descargas/cambios_programa.xml"])
 def test_cada_ruta_responde(cliente, ruta):
     r = cliente.get(ruta)
@@ -595,6 +596,13 @@ def test_escenario_caso_1_por_texto_dibuja_las_ramas(cliente):
     assert any(s["persona_id"] == "PER-BOD" for s in cola) and all(s["persona_id"] != "PER-CAP-TAB" for s in cola)
     assert not any(m.get("en_cola") for m in d["mensajes"])            # lo que no salió no se dibuja en el chat
     assert not any("\u00a0%" not in r["texto"] for r in si["registros"] if r["tipo"] == "registro")
+    # El mapa muestra la dependencia del 302 y los mismos seis resultados que el tablero.
+    cielo = d["verificaciones"]["T-017"]
+    assert "T-010" in cielo["previas"]
+    tarea = next(t for t in cliente.get("/vista.json").json()["tablero"] if t["id"] == "T-017")
+    assert cielo["estado"] == tarea["estado_vista"]
+    assert len(cielo["chequeos"]) == 6
+    assert cielo["chequeos"] == [{"nombre": ch["etiqueta"], "estado": ch["estado"]} for ch in tarea["chequeos"]]
 
 
 # ------------------------------------------------------------------ R8: Reservas muestra el WhatsApp real (sin códigos)
@@ -658,8 +666,7 @@ def test_botones_de_preguntas_ya_decididas_quedan_apagados(cliente):
             tid = clave.split(":")[1]
             assert not any((x["clave"] or "").startswith(f"reserva_aceptada:{tid}:") and x["persona_id"] == m["persona_id"]
                            and x["id"] > m["id"] for x in ms), m
-    for nombre in ("escenario.js", "simulador.js"):
-        assert "m.cerrada" in cliente.get(f"/web/js/{nombre}").text
+    assert "m.cerrada" in cliente.get("/web/js/escenario.js").text
 
 
 def test_subcontrato_confirmado_por_tarea_se_ve_confirmado(cliente):
@@ -697,13 +704,19 @@ def test_subcontrato_confirmado_por_tarea_se_ve_confirmado(cliente):
 
 
 def test_enviar_texto_vacio_queda_deshabilitado(cliente):
-    """R9b (CONVERSACION): un texto "" llega al motor como nota de voz sin voz. El plan B de /escenario y los teléfonos
-    del simulador parten con «Enviar» deshabilitado y lo habilitan solo con texto que no sea solo espacios."""
+    """El plan B solo permite enviar texto si hay contenido."""
     esc = cliente.get("/web/js/escenario.js").text
-    sim = cliente.get("/web/js/simulador.js").text
     assert 'id="op-enviar" disabled' in esc and "$('op-enviar').disabled = !ev.target.value.trim()" in esc
-    assert '<button title="Enviar" disabled>' in sim and "disabled = !ev.target.value.trim()" in sim
-    assert "if (!texto)" in esc and "if (!texto)" in sim            # y la guarda de siempre al enviar
+    assert "if (!texto)" in esc
+
+
+def test_simulador_proyecta_ventanas_reales(cliente):
+    pagina = cliente.get("/simulador").text
+    assert pagina == cliente.get("/web/celulares.html?wifi=1").text
+    assert 'id="escenario"' in pagina and '<video' in pagina and 'id="ejemplo"' not in pagina
+    assert '"/web/celulares.css"' in pagina and "'/web/celulares.js'" in pagina
+    assert cliente.get("/web/simulador.html").status_code == 404
+    assert 'getDisplayMedia' in cliente.get("/web/celulares.js").text
 
 
 def test_reservas_capataz_de_cielos_en_el_ensayo(tmp_path, monkeypatch):
@@ -806,3 +819,20 @@ def test_manana_no_dice_que_el_plan_salio_si_no_salio(cliente):
     assert not any((m.get("clave") or "").startswith("plan:" + v["hoy"]) for m in v["mensajes"])
     js = cliente.get("/web/js/pantallas/manana.js").text
     assert "planDeHoySalio(v)" in js and "(v.hora || '') >= '07:00' ?" not in js
+
+
+def test_escenario_actividad_sin_cambios_y_salto_condicional(cliente, monkeypatch):
+    import config
+    from agente.actividad import avisar
+
+    demo.preparar_caso("historia")
+    monkeypatch.setenv("CANCHA_EN_VIVO", "1")
+    monkeypatch.setattr(config, "EN_VIVO", True)
+    datos = cliente.get("/escenario.json").json()
+    avisar("PER-CAP-TAB", "audio")
+    parcial = cliente.get("/escenario.json", params={"h": datos["huella"]}).json()
+    assert parcial["sin_cambios"] and parcial["actividad"][0]["fase"] == "audio"
+    for esperado in (200, 400):
+        r = cliente.post("/api/avanzar_momento", json={"desde": datos["ahora"]}, headers=CABECERA)
+        assert r.status_code == esperado
+    assert demo.estado_caso()["momento"] == "17:00"

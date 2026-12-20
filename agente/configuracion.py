@@ -163,7 +163,8 @@ def _en_vivo():
 
 def _numero_real(persona_id):
     """El número de TELEFONOS_REALES (en vivo) de esa persona, si lo tiene: sigue funcionando como antes (§24.4)."""
-    for par in (os.environ.get("TELEFONOS_REALES") or "").split(","):
+    # aplicar_telefonos recorre los pares en orden y conserva el último por cargo.
+    for par in reversed((os.environ.get("TELEFONOS_REALES") or "").split(",")):
         if ":" in par and par.split(":", 1)[0].strip() == persona_id:
             return par.split(":", 1)[1].strip()
     return None
@@ -193,13 +194,15 @@ def texto_autorizacion(con, persona_id):
 
 
 # ================================================================ equipo
-def _estado_whatsapp(con, p, reloj):
-    if not (p["telefono"] or "").strip():
+def _estado_whatsapp(con, p, reloj, destino, pendiente):
+    if pendiente:
+        return "pendiente_sync", "revisar vínculo de WhatsApp", None
+    if not destino and not (p["telefono"] or "").strip():
         return "sin_telefono", "sin teléfono", None
     desde = ajuste(con, f"ocupante_desde:{p['id']}") or ""
     ultimo = con.execute("SELECT max(fecha_hora) FROM mensajes WHERE persona_id=? AND direccion='entrante' "
                          "AND fecha_hora<=? AND fecha_hora>=?", (p["id"], reloj, desde)).fetchone()[0]
-    autorizado = bool(p["whatsapp_autorizado"]) or bool(p["chat_id"])
+    autorizado = bool(p["whatsapp_autorizado"]) or bool(destino)
     if not autorizado or not p["activo"]:
         return "sin_autorizar", "sin autorizar", ultimo
     if ultimo and datetime.strptime(reloj[:16], FORMATO) - datetime.strptime(ultimo[:16], FORMATO) \
@@ -220,12 +223,23 @@ def _cuadrillas_de(con, p):
 
 def _vista_persona(con, p, reloj=None, completo=False):
     reloj = reloj or ahora(con)
-    clave, estado, ultimo = _estado_whatsapp(con, p, reloj)
+    # El canal escribe a chat_id. No sustituir el contacto editable ni copiar el .env a la ficha.
+    en_vivo = _en_vivo() and p["activo"]
+    entorno = _numero_real(p["id"]) if en_vivo else None
+    obra = p["telefono"] if p["whatsapp_autorizado"] else None
+    destino = (obra or entorno) if en_vivo else None
+    pendiente = bool(en_vivo and _digitos(destino) != _digitos(p["chat_id"]))
+    clave, estado, ultimo = _estado_whatsapp(con, p, reloj, destino, pendiente)
     emp = con.execute("SELECT nombre FROM empresas WHERE id=?", (p["empresa_id"],)).fetchone()
     salida = {"id": p["id"], "cargo": p["nombre"], "rol": p["rol"], "rol_nombre": ROLES.get(p["rol"], p["rol"]),
               "empresa_id": p["empresa_id"], "empresa": emp[0] if emp else None, "cuadrillas": _cuadrillas_de(con, p),
               "activo": bool(p["activo"]), "whatsapp_autorizado": bool(p["whatsapp_autorizado"]),
-              "telefono": enmascarar(p["telefono"]), "estado_whatsapp": estado, "estado_whatsapp_clave": clave,
+              "telefono": enmascarar(destino or p["telefono"]),
+              "tiene_telefono": bool(_digitos(p["telefono"])),
+              "telefono_obra_sufijo": enmascarar(p["telefono"]),
+              "telefono_entorno_sufijo": enmascarar(entorno),
+              "whatsapp_origen": "obra" if obra else "entorno" if entorno else None,
+              "estado_whatsapp": estado, "estado_whatsapp_clave": clave,
               "ultimo_entrante": ultimo}
     if completo:
         salida["telefono_completo"] = p["telefono"]
@@ -481,6 +495,8 @@ def autorizar_whatsapp(con, persona_id, si, por):
     if si:
         texto = ("Autorizado: el agente ya puede escribirle por WhatsApp; falta que escriba «hola»." if _en_vivo() else
                  "Autorizado. Vale en modo en vivo; en la demo los mensajes siguen en la bandeja.")
+    elif _en_vivo() and _numero_real(persona_id):
+        texto = "Permiso de la ficha retirado. Sigue vigente el número de TELEFONOS_REALES."
     else:
         texto = "Listo: el agente ya no le escribe por WhatsApp."
     return {**persona(con, persona_id), "en_vivo": _en_vivo(), "sin_cambios": sin_cambio,
@@ -615,9 +631,8 @@ def _num(valor):
     return str(int(v)) if v.is_integer() else repr(round(v, 6)).replace(".", ",")
 
 
-def plantilla_csv(con, fuente):
-    """La plantilla de la fuente con los datos vigentes: bytes UTF-8 con BOM, separador «;» y decimales con coma.
-    Bajarla y volver a subirla da «sin cambios»."""
+def datos_plantilla(con, fuente):
+    """Mismos datos vigentes para la consulta en pantalla y para el CSV."""
     fuente = _fuente(fuente)
     filas = []
     if fuente == "existencias":
@@ -632,10 +647,17 @@ def plantilla_csv(con, fuente):
     else:
         filas = [[t["id"], t["recinto_id"], t["partida_id"], t["cuadrilla_id"], _num(t["cantidad"]), t["fecha_inicio"],
                   t["fecha_fin"], t["holgura_dias"], t["sucesoras"]] for t in con.execute("SELECT * FROM tareas ORDER BY id")]
+    return {"columnas": CARGAS[fuente]["columnas"], "filas": filas}
+
+
+def plantilla_csv(con, fuente):
+    """La plantilla de la fuente con los datos vigentes: bytes UTF-8 con BOM, separador «;» y decimales con coma.
+    Bajarla y volver a subirla da «sin cambios»."""
+    datos = datos_plantilla(con, fuente)
     buf = io.StringIO()
     w = csv.writer(buf, delimiter=";", lineterminator="\r\n")
-    w.writerow(CARGAS[fuente]["columnas"])
-    w.writerows(filas)
+    w.writerow(datos["columnas"])
+    w.writerows(datos["filas"])
     return buf.getvalue().encode("utf-8-sig")
 
 

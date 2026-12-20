@@ -1,5 +1,5 @@
 @echo off
-rem Cancha Lista: reinicia la obra simulada, levanta el servidor y abre el simulador y la vista.
+rem Cancha Lista: reinicia la obra simulada, levanta el servidor y abre la configuración de la obra.
 rem Uso: doble clic, o «iniciar_demo.bat sin_modelo» para correr solo con reglas (sin internet).
 chcp 65001 >nul
 setlocal
@@ -40,7 +40,6 @@ timeout /t 1 /nobreak >nul
 goto esperar
 
 :abrir
-start "" "http://127.0.0.1:%PUERTO_VISTA%/simulador?dividida=1"
 start "" "http://127.0.0.1:%PUERTO_VISTA%/"
 if "%IA_APAGADA%"=="1" (
   echo Modelo: apagado ^(reglas^).

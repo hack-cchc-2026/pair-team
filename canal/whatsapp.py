@@ -299,19 +299,27 @@ def _repartir(persona, kind, e, env, registrar_entrante, transcribir):
     elif kind == "button":
         registrar_entrante(persona, None, e["button"].get("text"))
     elif kind == "audio":
-        seg = 0
+        from agente.actividad import avisar
+        avisar(persona, "audio")
         try:
-            audio, mime = descargar_audio(e["audio"], env=env)
-            seg = duracion_ogg(audio)
-            texto = transcribir(audio, mime)
-        except WhatsAppError:
-            texto = None
-        if not texto:                  # R9: sin voz clara (silencio, ruido) o sin descarga: se pide de nuevo, nada se anota
-            _audio_sin_voz(persona)
-            return
-        antes = _ultimo_rowid()
-        registrar_entrante(persona, texto)
-        _marcar_voz(persona, seg, antes)
+            try:
+                audio, mime = descargar_audio(e["audio"], env=env)
+                avisar(persona, "transcribiendo")
+                seg = duracion_ogg(audio)
+                texto = transcribir(audio, mime)
+            except WhatsAppError:
+                texto = None
+            if not texto:
+                avisar(persona, "sin_voz")
+                _audio_sin_voz(persona)
+                return
+            avisar(persona, "interpretando")
+            antes = _ultimo_rowid()
+            registrar_entrante(persona, texto)
+            _marcar_voz(persona, seg, antes)
+        except Exception:
+            avisar(persona, "error")
+            raise
     elif kind == "reaction":
         pass                           # un emoji puesto sobre un mensaje no es una respuesta
     else:                              # foto, documento, video, sticker, ubicación, contacto: nunca silencio

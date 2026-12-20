@@ -1,13 +1,7 @@
 // 1. Mañana: tablero liberada / en riesgo / bloqueada / por confirmar con los seis chequeos de cada tarea.
 import { html, icono, lista, obj, etiquetaEstado, capital, horaDe } from '../nucleo.js';
 
-const COLUMNAS = [
-  ['liberada', 'Liberada', 'Los seis chequeos pasan.'],
-  ['en_riesgo', 'En riesgo', 'Algo espera respuesta y su plazo no vence, o arrastre.'],
-  ['bloqueada', 'Bloqueada', 'Un chequeo falló de forma definitiva o venció su plazo.'],
-  ['por_confirmar', 'Por confirmar', 'Falta un dato: se le pregunta a quien lo tiene.'],
-];
-const CORTO = { tarea_previa: 'Previa', material: 'Material', cuadrilla: 'Cuadrilla', equipo: 'Equipo', subcontrato: 'Subcontrato', protocolo: 'Protocolo' };
+const ESTADOS = ['bloqueada', 'en_riesgo', 'por_confirmar', 'liberada'];
 
 const coma = (x) => String(x ?? '—').replace('.', ',');
 // R9: «ya salió a las 07:00… está en sus teléfonos» solo si de verdad salieron los planes de hoy (clave plan:<hoy>:…).
@@ -29,26 +23,8 @@ function avisado(per, rid) {
   return p && p.pregunta_a ? ` · se avisó a ${p.pregunta_a.toLowerCase()}` : '';
 }
 
-export function fichas(chequeos) {
-  return html`<div class="fichas">${lista(chequeos).map((ch) => html`<span class="ficha ${ch.estado}" title="${ch.etiqueta}: ${etiquetaEstado(ch.estado)}">${icono(ch.estado)}${CORTO[ch.variable] || ch.etiqueta}</span>`)}</div>`;
-}
-
-function tarjeta(t, ui) {
-  const nueva = !ui.vistos.has(t.id + t.estado_vista);
-  ui.vistos.add(t.id + t.estado_vista);
-  const ult = obj(t.ultimo_evento);
-  return html`<button class="tarjeta" data-cajon="tarea:${t.id}">
-    <div class="arriba"><span class="id">${t.id}</span>${t.reserva ? html`<span class="tag agente" title="Tarea de reserva propuesta">Reserva ${t.reserva}</span>` : ''}
-      ${t.arrastre ? html`<span class="tag" title="Su tarea previa tiene una restricción">Arrastre</span>` : ''}<span class="dia">${t.es_manana ? '' : t.dia}</span></div>
-    <h4>${t.descripcion}</h4>
-    <div class="meta">${t.cuadrilla} · ${t.capataz} · <span class="num">${coma(t.hh)} HH</span></div>
-    ${fichas(t.chequeos)}
-    ${ult.hora ? html`<div class="ultimo"><span class="num">${horaDe(ult.hora)}</span> · ${ult.motivo}${ult.actor && ult.actor !== 'agente' ? html` · ${ult.actor}` : ''}</div>` : ''}
-  </button>`;
-}
-
 export default {
-  id: 'manana', titulo: 'Mañana', icono: 'manana',
+  id: 'manana', titulo: 'Plan de trabajo', icono: 'manana',
   bajada: (v) => `Las tareas de ${v.manana_larga || 'mañana'}: seis chequeos por tarea, con su valor, su fuente y su hora.`,
   cuenta(v) {
     const n = lista(v?.tablero).filter((t) => t.es_manana && t.estado_vista === 'bloqueada').length;
@@ -58,39 +34,30 @@ export default {
     const modo = ui.seleccion.horizonte || 'manana';
     const todas = lista(v.tablero);
     const tareas = modo === 'manana' ? todas.filter((t) => t.es_manana) : todas;
-    const por = Object.fromEntries(COLUMNAS.map(([k]) => [k, []]));
-    for (const t of tareas) (por[t.estado_vista] || por.por_confirmar).push(t);
+    const filtro = ui.filtro.estadoPlan || 'todas';
+    const visibles = tareas.filter(t => filtro === 'todas' || t.estado_vista === filtro);
     const cf = obj(v.cifras);
-    const deManana = todas.filter((t) => t.es_manana);
-    const cuenta = (e) => deManana.filter((t) => t.estado_vista === e).length;
-    const sinRevision = !v.revision;
-    const bloq = deManana.filter((t) => t.estado_vista === 'bloqueada');
-    const bloqRes = bloq.filter((t) => t.reserva).length;
-    const bloqTxt = !bloq.length ? 'ninguna' : sinRevision ? 'vista previa: la revisión es a las 18:00'
-      : bloqRes === bloq.length ? (bloq.length === 1 ? 'tiene reserva para su cuadrilla' : 'todas con reserva para su cuadrilla')
-        : `${bloqRes} con reserva · ${bloq.length - bloqRes} sin reserva (se escala)`;
     return html`
-      <div class="cifras">
-        <div class="cifra agente"><span class="marca-color"></span><div class="k">${icono('manana')} Tareas de mañana</div><div class="v">${deManana.length}</div><div class="d">${capital(v.manana_larga || '')}</div></div>
-        <div class="cifra ok"><span class="marca-color"></span><div class="k">${icono('ok')} Liberadas</div><div class="v">${cuenta('liberada')}</div><div class="d">parten a las 08:00</div></div>
-        <div class="cifra warn"><span class="marca-color"></span><div class="k">${icono('espera')} En riesgo</div><div class="v">${cuenta('en_riesgo')}</div><div class="d">esperando respuesta</div></div>
-        <div class="cifra bad"><span class="marca-color"></span><div class="k">${icono('falla')} Bloqueadas</div><div class="v">${cuenta('bloqueada')}</div><div class="d">${bloqTxt}</div></div>
-        <div class="cifra gris"><span class="marca-color"></span><div class="k">${icono('sin_dato')} Por confirmar</div><div class="v">${cuenta('por_confirmar')}</div><div class="d">falta un dato</div></div>
-        <div class="cifra"><span class="marca-color"></span><div class="k">${icono('persona')} Horas-hombre en riesgo</div><div class="v">${coma(cf.hh_en_riesgo ?? '—')}<small>HH</small></div><div class="d">${hhReserva(cf)}trabajadores × 8 h × min(1, jornadas), como mucho una jornada por cuadrilla</div></div>
-      </div>
-      ${sinRevision ? html`<div class="aviso">${icono('reloj')}<div><b>La revisión de la tarde corre a las 18:00.</b> Antes de esa hora falta saber qué se hizo hoy (cierre de las 17:00). Lo que ves es una vista previa con los datos de este momento.${planDeHoySalio(v) ? html` El plan de hoy (${v.dia || 'hoy'}) ya salió a las 07:00 a cada capataz: está en sus teléfonos y en «Agente en vivo».` : ''}</div></div>` : ''}
       <div class="fila">
-        <div class="seg"><button class="${modo === 'manana' ? 'on' : ''}" data-sel="horizonte=manana">Mañana<span class="cnt">${deManana.length}</span></button>
-          <button class="${modo === 'semana' ? 'on' : ''}" data-sel="horizonte=semana">Mañana + 5 días<span class="cnt">${todas.length}</span></button></div>
-        <span class="muted small">La revisión mira mañana y, según el tiempo de reacción de cada variable, los días siguientes (lookahead).</span>
-        <div class="der"><span class="small muted">Leyenda:</span>${['ok', 'espera', 'falla', 'sin_dato', 'na'].map((e) => html`<span class="ficha ${e}">${icono(e)}${etiquetaEstado(e)}</span>`)}</div>
+        <div class="seg">
+          <button class="${modo === 'manana' ? 'on' : ''}" data-sel="horizonte=manana">Mañana</button>
+          <button class="${modo === 'semana' ? 'on' : ''}" data-sel="horizonte=semana">Mañana + 5 días</button>
+        </div>
+        <span class="muted small">${!v.revision ? 'Vista previa · Revisión a las 18:00' : capital(v.manana_larga || '')}
+          ${planDeHoySalio(v) ? ' · Plan de hoy enviado' : ''}</span>
+        <span class="der" title="${hhReserva(cf)}hasta una jornada por cuadrilla">${coma(cf.hh_en_riesgo ?? '—')} HH en riesgo mañana</span>
       </div>
-      <div class="tablero">
-        ${COLUMNAS.map(([k, nombre, ayuda]) => html`<section class="columna ${k}">
-          <div class="columna-h"><span class="bola"></span>${nombre}<span class="n">${por[k].length}</span></div>
-          <div class="lista">${por[k].length ? por[k].map((t) => tarjeta(t, ui)) : html`<div class="vacio">${ayuda}</div>`}</div>
-        </section>`)}
-      </div>`;
+      <div class="plan-filtros">${['todas', ...ESTADOS].map(k => html`
+        <button aria-pressed="${k === filtro ? 'true' : 'false'}" data-filtro="estadoPlan=${k}">
+          ${({todas:'Todas', bloqueada:'Bloqueadas', liberada:'Liberadas'})[k] || etiquetaEstado(k)}
+          <b>${k === 'todas' ? tareas.length : tareas.filter(t => t.estado_vista === k).length}</b>
+        </button>`)}</div>
+      <section class="plan-tareas">${visibles.length ? visibles.map(t => html`
+        <button class="plan-tarea" data-cajon="tarea:${t.id}">
+          <b>${t.descripcion}</b><span class="muted">${t.cuadrilla}${modo === 'semana' ? ' · ' + t.dia : ''}</span>
+          <span class="pill ${t.estado_vista}"><span class="dot"></span>${etiquetaEstado(t.estado_vista)}</span>
+          ${icono('flecha')}
+        </button>`) : html`<div class="vacio">Sin tareas en esta selección.</div>`}</section>`;
   },
   cajon: {
     tarea(v, id) {
@@ -103,6 +70,7 @@ export default {
           <h2 style="margin-top:.35rem">${t.descripcion}</h2><div class="sub">${capital(t.dia)} ${t.fecha.slice(8, 10)} · ${t.cuadrilla} · ${t.capataz} · ${t.empresa}</div></div>
           <button class="btn suave" data-cerrar title="Cerrar">${icono('cerrar')}</button></div>
         <div class="cajon-b">
+          ${t.ultimo_evento?.motivo ? html`<div class="small muted">${horaDe(t.ultimo_evento.hora)} · ${t.ultimo_evento.motivo}</div>` : ''}
           <div class="datos-t">
             <div><span>Cantidad</span><b>${String(t.cantidad).replace('.', ',')} ${t.unidad}</b></div>
             <div><span>Jornadas</span><b>${String(t.jornadas).replace('.', ',')}</b></div>

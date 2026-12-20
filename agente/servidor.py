@@ -1,10 +1,11 @@
-"""Vista del agente, simulador de teléfonos y mando de la demo, solo en este computador (127.0.0.1).
+"""Configuración, panel del agente, proyección de Android y mando de la demo, solo en este computador (127.0.0.1).
 
     python -m agente.servidor            # vista en http://127.0.0.1:8770 · simulador en /simulador
 
 Rutas:
-    GET  /                    la vista del agente (web/cancha.html)
-    GET  /simulador           teléfonos con forma de WhatsApp, reloj con saltos e inyector de escenarios
+    GET  / y /obra            configuración de la obra
+    GET  /panel               seguimiento del agente
+    GET  /simulador           mapa del agente con tres pantallas Android por Wi-Fi
     GET  /estado.json         contrato de MOTOR (agente.lista.estado_para_la_vista), tal cual
     GET  /vista.json?h=…      todo lo que dibujan las pantallas; si la huella no cambió responde {"sin_cambios": true}
     GET  /escenarios.json     la batería de escenarios en vivo, lista para el inyector
@@ -39,7 +40,7 @@ from . import db, demo
 RAIZ = Path(__file__).resolve().parents[1]
 WEB = RAIZ / "web"
 PAGINA = WEB / "cancha.html"
-SIMULADOR = WEB / "simulador.html"
+SIMULADOR = WEB / "celulares.html"
 ESCENARIOS = RAIZ / "pruebas" / "escenarios_en_vivo" / "escenarios.json"
 FORMATO = "%Y-%m-%d %H:%M"
 VIVAS = ("abierta", "en_seguimiento", "escalada")   # «vencida» (pasó el día) y «liberada» no están vivas
@@ -3056,10 +3057,14 @@ def escenario_datos(c, v):
         "manana_larga": v.get("manana_larga"), "en_vivo": en_vivo, "ia": ia,
         "hitos": _hitos_historia(ahora),
         "caso": _ajuste(c, "caso_en_vivo") or None,
-        "en_vivo_personas": [r[0].split(":", 1)[1] for r in c.execute(
-            "SELECT clave FROM ajustes WHERE clave LIKE 'en_vivo:%' AND valor!='' ORDER BY clave")],
+        "en_vivo_personas": demo.en_vivo(c),
         "historia": list(getattr(demo, "HISTORIA", None) or HISTORIA_PERSONAS),
         "personas": personas, "mensajes": mensajes, "pasos": pasos, "raices": raices,
+        # Mismo corte que los mensajes. El proyector solo necesita los dictámenes, sin los cálculos ni datos de contacto.
+        "verificaciones": {t["id"]: {"nombre": t["descripcion"], "estado": t["estado_vista"],
+                                    "previas": t.get("previas") or [],
+                                    "chequeos": [{"nombre": ch["etiqueta"], "estado": ch["estado"]}
+                                                 for ch in t.get("chequeos") or []]} for t in tareas},
         "manana": {"fecha": v.get("manana"), "texto": v.get("manana_larga"), "liberadas": conteo.get("liberada", 0),
                    "en_riesgo": conteo.get("en_riesgo", 0), "por_confirmar": conteo.get("por_confirmar", 0),
                    "bloqueadas": conteo.get("bloqueada", 0), "total": sum(conteo.values())},
@@ -3219,7 +3224,7 @@ def _obra_lectura(c):
             "reloj": {"horas": horas, "umbrales": []}, "bitacora": [], "solo_lectura": True}
 
 
-TONO_WHATSAPP = {"sin_telefono": "gris", "sin_autorizar": "gris", "falta_hola": "warn", "abierta": "ok"}
+TONO_WHATSAPP = {"pendiente_sync": "warn", "sin_telefono": "gris", "sin_autorizar": "gris", "falta_hola": "warn", "abierta": "ok"}
 
 
 def obra_datos(c):
@@ -3363,12 +3368,13 @@ def obra_accion(accion, datos):
     return resultado
 
 
-def plantilla_csv(fuente):
+def plantilla_obra(fuente, formato):
     cfg = _configuracion()
-    if cfg is None or not hasattr(cfg, "plantilla_csv"):
+    leer = getattr(cfg, "datos_plantilla" if formato == "json" else "plantilla_csv", None)
+    if leer is None:
         raise HTTPException(501, "La plantilla todavía no está publicada (agente/configuracion.py).")
     with _lectura() as c:
-        return cfg.plantilla_csv(c, fuente)
+        return leer(c, fuente)
 
 
 def crear_app():
@@ -3382,14 +3388,14 @@ def crear_app():
         if host not in HOSTS_PERMITIDOS:
             return JSONResponse({"detail": "Host no permitido."}, status_code=421)
         respuesta = await call_next(request)
-        if request.url.path.startswith("/web/") or request.url.path in ("/", "/simulador", "/escenario", "/obra"):
+        if request.url.path.startswith("/web/") or request.url.path in ("/", "/panel", "/simulador", "/escenario", "/obra"):
             respuesta.headers["Cache-Control"] = "no-cache"
         return respuesta
 
     app.mount("/web", StaticFiles(directory=str(WEB)), name="web")
 
-    @app.get("/")
-    def inicio():
+    @app.get("/panel")
+    def panel():
         return FileResponse(PAGINA, headers={"Cache-Control": "no-store"})
 
     @app.get("/simulador")
@@ -3403,10 +3409,15 @@ def crear_app():
     @app.get("/escenario.json")
     def escenario_json(h: str = ""):
         datos = escenario_actual()
+        from agente.actividad import recientes
+        vivo = datos.get("en_vivo")
         if h and h == datos.get("huella"):
-            return JSONResponse({"sin_cambios": True, "huella": h}, headers={"Cache-Control": "no-store"})
+            datos = {"sin_cambios": True, "huella": h}
+        if vivo:
+            datos = {**datos, "actividad": recientes()}
         return JSONResponse(datos, headers={"Cache-Control": "no-store"})
 
+    @app.get("/")
     @app.get("/obra")
     def obra():
         return FileResponse(OBRA_PAGINA, headers={"Cache-Control": "no-store"})
@@ -3420,15 +3431,17 @@ def crear_app():
             except FileNotFoundError as exc:
                 return JSONResponse({"ok": False, "error": str(exc)}, headers={"Cache-Control": "no-store"})
 
-    @app.get("/obra/plantilla/{fuente}.csv")
-    def obra_plantilla(fuente: str):
-        if not re.fullmatch(r"[a-z_]{2,30}", fuente):
+    @app.get("/obra/plantilla/{fuente}.{formato}")
+    def obra_plantilla(fuente: str, formato: str):
+        if formato not in ("csv", "json") or not re.fullmatch(r"[a-z_]{2,30}", fuente):
             raise HTTPException(404, "Fuente desconocida.")
         with CANDADO:
             try:
-                contenido = plantilla_csv(fuente)
+                contenido = plantilla_obra(fuente, formato)
             except (LookupError, ValueError) as exc:
                 raise HTTPException(404, str(exc) or "Fuente desconocida.") from exc
+        if formato == "json":
+            return JSONResponse(contenido, headers={"Cache-Control": "no-store"})
         return Response(contenido, media_type="text/csv; charset=utf-8",
                         headers={"Content-Disposition": f'attachment; filename="plantilla_{fuente}.csv"', "Cache-Control": "no-store"})
 
@@ -3613,6 +3626,10 @@ def _ejecutar(accion, datos):
             if not re.fullmatch(r"[a-z0-9_]{1,20}", caso):
                 raise ValueError("Caso desconocido.")
             return f(caso)
+        if "desde" in datos:
+            estado = demo.estado_caso()
+            if estado["caso"] != "historia" or estado["ahora"] != datos["desde"]:
+                raise ValueError("La historia ya cambió. Se detuvo el reloj automático.")
         return f()
     if accion == "entrante":
         texto = datos.get("texto")

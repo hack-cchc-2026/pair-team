@@ -410,8 +410,11 @@ def _destino_hito(hora):
 def en_vivo(con=None):
     """Las personas que en el caso preparado contesta una persona de verdad (teléfono o panel), no el simulador."""
     with abrir(con) as c:
-        return [r[0].split(":", 1)[1] for r in c.execute("SELECT clave FROM ajustes WHERE clave LIKE 'en_vivo:%' "
-                                                         "AND valor!='' ORDER BY clave")]
+        # También se excluyen del guion los teléfonos vinculados, aunque el caso no los exija.
+        return [r[0] for r in c.execute("""
+            SELECT substr(clave, 9) FROM ajustes WHERE clave LIKE 'en_vivo:%' AND valor!=''
+            UNION SELECT id FROM personas WHERE trim(coalesce(chat_id, ''))!=''
+            ORDER BY 1""")]
 
 
 def _con_boton(c, persona_id, patron):

@@ -287,3 +287,23 @@ def test_un_error_interno_nunca_deja_al_telefono_en_silencio(obra, monkeypatch):
     with abrir() as c:
         textos = [r[0] for r in c.execute("SELECT texto FROM mensajes WHERE direccion='saliente' AND persona_id='PER-CAP-TAB'")]
     assert any("No alcancé a leer bien tu mensaje" in t for t in textos), textos
+
+
+def test_fases_de_audio_solo_para_remitente_valido_sin_repeticiones(obra, monkeypatch):
+    import voz.transcribir
+    from agente.actividad import recientes
+
+    monkeypatch.setenv("CANCHA_EN_VIVO", "1")
+    monkeypatch.setattr(whatsapp, "escribiendo", lambda *a, **kw: None)
+    monkeypatch.setattr(whatsapp, "descargar_audio", lambda *a, **kw: (b"ogg", "audio/ogg"))
+    monkeypatch.setattr(voz.transcribir, "transcribir", lambda *a: "Terminamos el dormitorio 301.")
+    audio = _adjunto("audio", "wamid.AUDIO1", {"id": "99", "voice": True})
+    whatsapp.procesar(audio)
+    whatsapp.procesar(audio)
+    assert [e["fase"] for e in recientes()] == ["audio", "transcribiendo", "interpretando"]
+    assert all(e["persona"] == "PER-CAP-TAB" and set(e) == {"id", "persona", "fase"} for e in recientes())
+    monkeypatch.setattr(voz.transcribir, "transcribir", lambda *a: None)
+    whatsapp.procesar(_adjunto("audio", "wamid.AUDIO2", {"id": "88"}))
+    assert recientes()[-1]["fase"] == "sin_voz"
+    monkeypatch.setenv("CANCHA_EN_VIVO", "0")
+    assert recientes() == []

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Cancha Lista · Escenario</title>
+<link rel="icon" href="/web/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/web/css/tokens.css">
+<link rel="stylesheet" href="/web/css/escenario.css">
+<link rel="stylesheet" href="/web/celulares.css">
+</head>
+<body class="esc con-celulares">
+<div id="escenario" class="esc-raiz"></div>
+<aside id="cel" aria-label="Pantalla de WhatsApp">
+  <div id="selector-cel">
+  <nav id="cambiar" aria-label="Teléfono en pantalla"></nav>
+  <button id="configurar" title="Elegir pantalla (P)" aria-label="Elegir pantalla">
+    <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2M2 8v8M22 8v8"/></svg>
+    <span><strong id="rol">Capataz</strong><span id="estado">Sin conectar</span></span>
+  </button>
+  </div>
+  <div id="vidrio">
+    <video autoplay muted playsinline disablepictureinpicture hidden></video>
+    <div id="espera-cel">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5"/><path d="M22 39h4M16 20q8-7 16 0m-13 4q5-4 10 0m-6 4h2"/></svg>
+      <strong id="pantalla-rol">Capataz</strong>
+      <button id="vincular">Vincular ventana</button>
+    </div>
+  </div>
+</aside>
+<dialog id="config">
+  <form method="dialog"><button aria-label="Cerrar">×</button></form>
+  <h2>Celulares por Wi-Fi</h2>
+  <p>Elige la ventana de scrcpy de cada Android. Se comparte solo la imagen.</p>
+  <div id="fuentes"></div>
+  <div id="opciones"><button id="auto" aria-pressed="false">Seguir turnos (A)</button><button id="negro">Ocultar</button></div>
+  <p id="aviso" role="status"></p>
+  <div class="acciones-cel"><button id="fin">Desconectar todos</button><button id="listo">Listo</button></div>
+</dialog>
+<script type="module" src="/web/js/escenario.js"></script>
+<script type="module">
+  const meet = new URLSearchParams(location.search).get('meet') === '1';
+  document.body.classList.toggle('meet',meet);
+  import(meet ? '/web/meet.js' : '/web/celulares.js');
+</script>
+</body>
+</html>
