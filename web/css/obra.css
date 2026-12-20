@@ -1,25 +1,16 @@
 /* Cancha Lista · Configuración de la obra (/obra). Usa la misma carcasa que el panel (base, app, identidad) y el
    sistema A: hormigón, canto vivo, sin sombras ni pills. Colores solo desde tokens.css. */
 
-/* ---------- selector «Entro como» */
-.obra-quien { display: flex; align-items: center; gap: 0; flex: none; }
-.obra-quien .k { font-size: max(var(--fs-min), calc(.78rem * var(--fs-k))); color: var(--muted); font-weight: 600; letter-spacing: .05em;
-  text-transform: uppercase; margin-right: .7rem; }
-.obra-rol {
-  font: inherit; font-weight: 600; font-size: .92rem; height: 2.3rem; padding: 0 .95rem; cursor: pointer;
-  background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); border-radius: 0; margin-left: -1px;
-}
-.obra-rol:first-of-type { margin-left: 0; }
-.obra-rol:hover { background: var(--surface-2); }
-.obra-rol.on { background: var(--ink); color: var(--surface); border-color: var(--ink); position: relative; }
-.obra-rol.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--cl-amarillo); }
-.obra-rol:focus-visible { outline: none; box-shadow: var(--ring); }
-.obra-sinlogin { color: var(--lateral-muted); margin: 0 0 .6rem; line-height: 1.35; }
+/* Las dos vistas conservan el mismo selector de rol al navegar entre secciones. */
+.obra-app .principal { --margen:clamp(1rem, 2.2vw, 2.5rem); }
+.obra-app .barra { padding:1.6rem var(--margen) 1rem; justify-content:space-between; }
+.obra-app .barra h1 { letter-spacing:-.04em; }
+.obra-app #pantalla { padding:0 var(--margen) 3rem; }
 
-/* ---------- línea de permiso de cada sección */
-.obra-permiso { margin: 0; padding: .45rem .75rem; border-left: 3px solid var(--line); color: var(--muted); font-size: .9rem; background: var(--surface); }
-.obra-permiso.edita { border-left-color: var(--cl-amarillo); color: var(--ink-2); }
-
+.obra-quien { display:flex; gap:.42rem; align-items:center; padding:.45rem .65rem; background:var(--surface); border:1px solid var(--line); border-radius:6px; }
+.obra-quien select { cursor:pointer; color:var(--ink); background:var(--surface); font:inherit; font-size:.91rem; border:none; }
+.obra-permiso { display:flex; align-items:center; gap:1rem; justify-content:space-between; margin:0; padding:.55rem 1rem; border-left:3px solid var(--cl-amarillo); font-size:.9rem; background:var(--surface); }
+.obra-sec > .card, .obra-previa { overflow:auto; }
 /* ---------- estado con punto apagado (sin pills) */
 .obra-estado { display: inline-flex; align-items: baseline; gap: .45rem; line-height: 1.3; }
 .obra-estado i { width: .55rem; height: .55rem; flex: none; background: var(--gray-dot); transform: translateY(-.05rem); }
@@ -58,8 +49,40 @@
 select.obra-campo[disabled] { appearance: none; padding-left: 0; }
 
 /* ---------- carga semanal */
-.obra-cargas { display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 1rem; align-items: start; }
-.obra-fuente { border-top: 3px solid var(--ink); }
+.obra-cargas { background:var(--surface); border:1px solid var(--line); border-radius:9px; min-width:0; overflow:hidden; }
+.obra-fuente + .obra-fuente { border-top:1px solid var(--line); }
+.archivo-fila { display:grid; align-items:center; grid-template-columns:1.5rem minmax(0,1fr) 15% 16% 13% 1.1rem; gap:1rem;
+  width:100%; padding:1.05rem 1.35rem; background:none; color:var(--muted); border:0; text-align:left; font:inherit; font-size:.93rem; cursor:pointer; }
+.archivo-fila strong { color:var(--ink); font-size:1.06rem; }
+.archivo-fila:hover { background:var(--surface-2); }
+.archivo-fila:focus-visible { outline:2px solid var(--ink); outline-offset:-3px; }
+.archivo-fila > .ico:first-child { font-size:1.35rem; color:var(--ink-2); }
+.archivo-fila[aria-expanded=true] { background:var(--sunken); box-shadow:inset 3px 0 var(--cl-amarillo); }
+.archivo-fila[aria-expanded=true] > .ico:last-child { transform:rotate(180deg); }
+.archivo-fila .obra-estado i { border-radius:50%; }
+.archivo-datos { padding:0 1.35rem; }
+.archivo-mandos,.archivo-meta { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; }
+.archivo-mandos { padding:.85rem 0; }
+.archivo-mandos input { width:min(38%,24rem); font-size:.9rem; padding:0 .75rem; }
+.archivo-cuenta { margin-right:auto; }
+.archivo-mandos input::placeholder { color:var(--muted); opacity:1; }
+.archivo-mandos input,.archivo-mandos .btn { height:2.2rem; border-radius:5px; }
+.archivo-tabla { max-height:clamp(12rem,calc(100dvh - 32rem),28rem); overflow:auto; border-block:1px solid var(--line); font-size:.88rem; color:var(--ink-2); }
+.archivo-tabla .tabla { font-size:inherit; }
+.archivo-tabla .tabla td,.archivo-tabla .tabla th { padding:.51rem .7rem; vertical-align:middle; white-space:nowrap; }
+.archivo-tabla td:first-child { color:var(--ink); font-weight:600; }
+.obra-fuente[data-fuente=programa] :is(td:nth-child(3),td:nth-child(4)),.obra-fuente[data-fuente=protocolos] td:nth-child(3),.obra-fuente:is([data-fuente=existencias],[data-fuente=ordenes]) td:nth-child(2) { white-space:normal; min-width:7.2rem; overflow-wrap:anywhere; }
+.archivo-tabla th { background:var(--surface-2); letter-spacing:normal; }
+.archivo-tabla tbody tr:hover { background:var(--sunken); }
+.archivo-vacio { padding:1.2rem; text-align:center; color:var(--muted); }
+.archivo-cuenta,.archivo-meta { font-size:.86rem; color:var(--muted); }
+.archivo-meta { padding:.65rem 0; justify-content:space-between; }
+.archivo-meta details { min-width:0; }
+.archivo-meta summary { width:fit-content; cursor:pointer; }
+.archivo-meta details[open] summary { margin-bottom:.6rem; }
+.archivo-meta a:not(.obra-mal) { display:flex; align-items:center; gap:.4rem; color:var(--ink); font-weight:600; text-decoration:none; }
+.archivo-meta a:not(.obra-mal):hover,.archivo-meta summary:hover { text-decoration:underline; }
+.archivo-datos .obra-previa { margin:0 0 1rem; padding:.75rem; border:1px solid var(--line); }
 .obra-dl { display: grid; grid-template-columns: 8rem 1fr; gap: .35rem .9rem; margin: 0 0 .9rem; font-size: .93rem; }
 .obra-dl dt { color: var(--muted); }
 .obra-dl dd { margin: 0; overflow-wrap: anywhere; }
@@ -110,5 +133,35 @@ label.btn.off { opacity: .45; cursor: not-allowed; }
 @media (max-width: 1400px) {
   .obra-acciones { white-space: normal; }
   .obra-acciones .btn { margin: .15rem 0 .15rem .25rem; }
-  .obra-cargas { grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr)); }
+
 }
+
+@media(max-width:1050px) {
+  .obra-app .principal { --margen:1rem; }
+  .archivo-fila { gap:.7rem; padding:.95rem 1rem; grid-template-columns:1.4rem minmax(0,1fr) 15% 16% 14% 1.1rem; }
+  .archivo-datos { padding:0 1rem; }
+  .archivo-mandos { gap:.4rem; }
+  .archivo-mandos input { width:34%; }
+}
+@media(max-width:660px) {
+  .obra-app .barra { padding-top:1.15rem; gap:.4rem; flex-wrap:wrap; }
+  .obra-app .barra h1 { font-size:1.45rem; }
+  .obra-quien { padding:.25rem; }
+  .obra-quien .ico { display:none; }
+  .archivo-fila { grid-template-columns:1fr auto 1.1rem; padding:.85rem; gap:.25rem .5rem; }
+  .archivo-fila strong { font-size:1rem; }
+  .archivo-fila > .ico:first-child,.archivo-fila .archivo-edad { display:none; }
+  .archivo-total { grid-column:1; grid-row:2; font-size:.82rem; }
+  .archivo-fila .obra-estado,.archivo-fila > .ico:last-child { grid-row:1/3; font-size:.85rem; }
+  .archivo-datos { padding:0 .8rem; }
+  .archivo-mandos input { width:100%; }
+  .archivo-mandos .btn { font-size:.82rem; padding:0 .35rem; }
+  .archivo-mandos { justify-content:space-between; }
+  .archivo-cuenta { margin-right:0; }
+  .archivo-cuenta:empty { display:none; }
+  .archivo-tabla { max-height:32dvh; }
+  .obra-dl { grid-template-columns:6rem minmax(0,1fr); }
+  .obra-permiso { flex-wrap:wrap; }
+}
+.obra-acciones summary { cursor:pointer; font-weight:600; }
+.obra-acciones details[open] { display:grid; justify-items:end; gap:.35rem; }

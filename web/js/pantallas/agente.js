@@ -63,23 +63,24 @@ export default {
     // Se marca el próximo hito (el que viene), no el último que ya pasó; los anteriores quedan atenuados.
     const proxIdx = agenda.findIndex((a) => a.hora > hora && a.regla !== 'silencio');
     return html`
-      <div class="cifras">
-        <div class="cifra agente"><span class="marca-color"></span><div class="k">${icono('enviar')} Mensajes que escribió</div><div class="v">${cf.mensajes_enviados ?? 0}</div><div class="d">${cf.personas_contactadas ? `a ${cf.personas_contactadas} persona${cf.personas_contactadas === 1 ? '' : 's'} · ` : ''}solo lo suyo, una pregunta a la vez</div></div>
-        <div class="cifra"><span class="marca-color"></span><div class="k">${icono('doble')} Respuestas recibidas</div><div class="v">${cf.mensajes_recibidos ?? 0}</div><div class="d">por WhatsApp (simulado)</div></div>
-        <div class="cifra warn"><span class="marca-color"></span><div class="k">${icono('persecucion')} Restricciones abiertas</div><div class="v">${cf.restricciones_abiertas ?? 0}</div><div class="d">en persecución${cf.restricciones_vencidas ? ` · ${cf.restricciones_vencidas} no se ${cf.restricciones_vencidas === 1 ? 'resolvió' : 'resolvieron'} a tiempo${cf.restricciones_vencidas_con_reserva ? ` (${cf.restricciones_vencidas_con_reserva} con reserva para su cuadrilla)` : ''}` : ''}</div></div>
-        ${cf.liberadas_por_respuesta ? html`<div class="cifra ok"><span class="marca-color"></span><div class="k">${icono('ok')} Liberadas por WhatsApp</div><div class="v">${cf.liberadas_por_respuesta}</div><div class="d">${cf.liberadas_por_respuesta === 1 ? 'restricción resuelta' : 'restricciones resueltas'} con una respuesta${cf.tareas_liberadas_por_respuesta ? ` · ${cf.tareas_liberadas_por_respuesta} tarea${cf.tareas_liberadas_por_respuesta === 1 ? '' : 's'} que una respuesta liberó antes de partir${tramoPartieron(v, cf)}` : ''}${porOrdenYDato(cf)}</div></div>` : ''}
+      <div class="fila">
+        <span><b>${cf.mensajes_enviados ?? 0}</b> mensajes enviados</span>
+        <span><b>${cf.mensajes_recibidos ?? 0}</b> respuestas</span>
+        <span><b>${cf.restricciones_abiertas ?? 0}</b> restricciones abiertas</span>
+        ${cf.liberadas_por_respuesta ? html`<span><b>${cf.liberadas_por_respuesta}</b> liberadas por respuesta</span>` : ''}
       </div>
-      <div class="dos">
         <section class="card">
-          <div class="card-h"><h3>Lo que hizo el agente</h3><span class="sub">más reciente arriba</span>
+          <div class="card-h"><h3>Actividad</h3>
             <div class="der"><div class="seg">
               <button class="${filtro === 'todo' ? 'on' : ''}" data-filtro="tl=todo">Todo</button>
               <button class="${filtro === 'agente' ? 'on' : ''}" data-filtro="tl=agente">Solo el agente</button>
               <button class="${filtro === 'reglas' ? 'on' : ''}" data-filtro="tl=reglas">Reloj y plazos</button></div></div></div>
           <div class="card-b">${pasos.length ? html`<div class="tiempo">${pasos.map((p) => paso(p, ui, v))}</div>`
-            : html`<div class="vacio">${icono('agente')}<div>Todavía no hay actividad. A las 12:40 el capataz de tabiquería reporta; a las 18:00 corre la revisión de la tarde.</div></div>`}</div>
+            : html`<div class="vacio">${icono('agente')}<div>Todavía no hay actividad.</div></div>`}</div>
         </section>
-        <div style="display:grid;gap:1.1rem">
+      <details class="informe" data-id="agenda" ${ui.abiertos.has('agenda') ? 'open' : ''}>
+        <summary>Horarios y decisiones</summary>
+        <div class="dos">
           <section class="card"><div class="card-h"><h3>Cuándo habla el agente</h3><span class="sub">hoy</span></div>
             <div class="card-b"><div class="agenda">${agenda.map((a, i) => html`<div class="it ${a.hora <= hora ? 'pasada' : ''} ${i === proxIdx ? 'ahora' : ''}">
               <span class="hh">${a.hora}</span><span>${a.que}${i === proxIdx ? html` <span class="tag">próximo</span>` : ''}<span class="q">${a.regla === 'reloj' ? 'Reloj' : a.regla === 'plazo' ? 'Plazo' : 'Silencio'} · ${a.a}</span></span></div>`)}</div>
@@ -91,6 +92,6 @@ export default {
               <div><b>Nunca</b>Escribe en el ERP o en el programa oficial, compra, reasigna cuadrillas, acusa a alguien, escribe de noche.</div>
             </div></section>
         </div>
-      </div>`;
+      </details>`;
   },
 };

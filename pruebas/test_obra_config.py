@@ -1,5 +1,7 @@
 """/obra, «Configuración de la obra» (ESPEC §24): la ruta responde, ningún teléfono completo sale en /obra.json, las
 acciones exigen la cabecera propia y cada sección tiene al menos una acción que escribe en la base del agente."""
+import csv
+import io
 import json
 import re
 
@@ -32,10 +34,14 @@ def test_cada_ruta_de_obra_responde(cliente, ruta):
     assert r.status_code == 200, (ruta, r.text[:200])
 
 
-def test_la_pagina_se_llama_configuracion_de_la_obra_y_el_panel_la_enlaza(cliente):
-    assert "Configuración de la obra" in cliente.get("/obra").text
-    assert 'href="/obra"' in cliente.get("/web/js/app.js").text
-    assert 'href="/"' in cliente.get("/web/js/obra.js").text
+def test_portada_de_configuracion_y_panel_secundario(cliente):
+    portada = cliente.get("/").text
+    assert portada == cliente.get("/obra").text
+    assert "Configuración de la obra" in portada and "/web/js/obra.js" in portada
+    assert "/web/js/app.js" in cliente.get("/panel").text
+    nav = cliente.get("/web/js/nucleo.js").text
+    for ruta in ("/obra", "/simulador", "/panel"):
+        assert f'href="{ruta}' in nav
 
 
 def test_obra_json_no_trae_ningun_telefono_completo(cliente):
@@ -116,6 +122,23 @@ def test_cuadrillas_cambiar_trabajadores(cliente):
     assert next(x for x in _obra(cliente)["cuadrillas"] if x["id"] == q["id"])["trabajadores"] == nuevo
 
 
+def test_consulta_de_archivos_coincide_con_la_descarga(cliente):
+    _con_backend()
+    for f in _obra(cliente)["fuentes"]:
+        url = f"/obra/plantilla/{f['fuente']}"
+        r = cliente.get(url + ".json")
+        assert r.status_code == 200 and "content-disposition" not in r.headers
+        assert r.headers["cache-control"] == "no-store"
+        datos = r.json()
+        descarga = cliente.get(url + ".csv")
+        assert "attachment" in descarga.headers["content-disposition"]
+        columnas, *filas = csv.reader(io.StringIO(descarga.content.decode("utf-8-sig")), delimiter=";")
+        assert datos["columnas"] == columnas == f["columnas"]
+        assert [[str(x) if x is not None else "" for x in fila] for fila in datos["filas"]] == filas
+    assert cliente.get("/obra/plantilla/equipo.json").status_code == 404
+    assert cliente.get("/obra/plantilla/programa.txt").status_code == 404
+
+
 def test_carga_semanal_plantilla_sin_cambios_da_sin_cambios(cliente):
     _con_backend()
     for f in _obra(cliente)["fuentes"]:
@@ -159,3 +182,59 @@ def test_reloj_cambiar_una_hora_queda_marcada_y_en_la_bitacora(cliente):
     h2 = next(x for x in d["reloj"]["horas"] if x["clave"] == "hora_corte")
     assert h2["hora"] == "19:20" and h2.get("cambiado") and h["hora"] != "19:20"
     assert any(b.get("seccion") for b in d["bitacora"])
+
+
+def test_escenario_y_equipo_comparten_destinos_sin_exponer_numeros(cliente, monkeypatch):
+    import config
+    from agente import db, configuracion as cfg
+
+    numeros = {"PER-CAP-TAB": "56911112222", "PER-BOD": "56911113333", "PER-JT": "56911114444"}
+    monkeypatch.setenv("TELEFONOS_REALES", ",".join(f"{pid}:{n}" for pid, n in numeros.items()))
+    monkeypatch.setenv("CANCHA_EN_VIVO", "1")
+    monkeypatch.setattr(config, "EN_VIVO", True)
+    monkeypatch.setattr(config, "CANAL", "bandeja")
+    db.aplicar_telefonos()
+    assert "PER-BOD" in demo.en_vivo()
+    obra = cliente.get("/obra.json")
+    mapa = cliente.get("/escenario.json")
+    equipo = {p["id"]: p for p in obra.json()["equipo"]}
+    personas = {p["id"]: p for p in mapa.json()["personas"]}
+    assert set(numeros).issubset(mapa.json()["en_vivo_personas"])
+    assert not personas["PER-JO"]["real"]
+    for pid, n in numeros.items():
+        assert n not in obra.text and n not in mapa.text
+        assert equipo[pid]["telefono_sufijo"] == "···" + n[-4:]
+        assert equipo[pid]["whatsapp_origen"] == "entorno"
+        assert equipo[pid]["estado_whatsapp_clave"] == "falta_hola"
+        assert personas[pid]["real"] and personas[pid]["etiqueta"].endswith(n[-4:])
+    with db.abrir() as c:
+        cfg.editar_persona(c, "PER-JT", "PER-JT", telefono="+56 9 2222 5555")
+        p = cfg.autorizar_whatsapp(c, "PER-JT", True, "PER-JT")
+        assert p["whatsapp_origen"] == "obra" and p["telefono"] == "···5555"
+        p = cfg.autorizar_whatsapp(c, "PER-JT", False, "PER-JT")
+        assert p["telefono"] == "···4444" and p["telefono_obra_sufijo"] == "···5555"
+        assert "TELEFONOS_REALES" in p["texto"]
+    monkeypatch.delenv("TELEFONOS_REALES")
+    with db.abrir() as c:
+        assert cfg.persona(c, "PER-JT")["estado_whatsapp_clave"] == "pendiente_sync"
+    db.aplicar_telefonos()
+    assert "PER-BOD" not in demo.en_vivo()
+
+
+def test_configuracion_en_vivo_deja_decision_al_jefe_de_terreno(tmp_path, monkeypatch):
+    import os
+    import runpy
+    from pathlib import Path
+    import config
+
+    archivo = tmp_path / "config.py"
+    archivo.write_bytes(Path(config.__file__).read_bytes())
+    (tmp_path / ".env.whatsapp").write_text("TELEFONOS_REALES=PER-BOD:56911113333\n")
+    monkeypatch.setenv("DESTINO_LISTA", "PER-JO")
+    monkeypatch.setenv("TELEFONOS_REALES", "")
+    monkeypatch.setenv("CANCHA_EN_VIVO", "0")
+    runpy.run_path(str(archivo))
+    assert not os.environ["TELEFONOS_REALES"]
+    monkeypatch.setenv("CANCHA_EN_VIVO", "1")
+    assert runpy.run_path(str(archivo))["DESTINO_LISTA"] == "PER-JT"
+    assert os.environ["TELEFONOS_REALES"] == "PER-BOD:56911113333"

@@ -1,24 +1,18 @@
 // Cancha Lista · Configuración de la obra (ESPEC §24): la usan el jefe de terreno y oficina técnica.
 // Lee y escribe la misma base que usa el agente. Personas por cargo, nunca por nombre; teléfono completo solo al editar.
-import { html, icono, LOGO, toast, aplicarTema, alternarTema, lista, obj, capital } from './nucleo.js';
+import { html, icono, cabecera, toast, aplicarTema, alternarTema, lista, obj, capital } from './nucleo.js';
 
 const SECCIONES = [
-  { id: 'equipo', titulo: 'Equipo de la obra', icono: 'persona', edita: 'equipo',
-    bajada: 'Cada persona aparece por su cargo. El agente le escribe solo si está activa y, en modo en vivo, si su WhatsApp está autorizado.' },
-  { id: 'cuadrillas', titulo: 'Cuadrillas y partidas', icono: 'lista', edita: 'cuadrillas',
-    bajada: 'Quién manda cada cuadrilla, cuántos trabajadores tiene y qué partidas ejecuta.' },
-  { id: 'cargas', titulo: 'Carga semanal', icono: 'descarga', edita: 'cargas',
-    bajada: 'Programa, bodega, órdenes de compra y protocolos, una vez por semana, con los archivos que la obra ya tiene. Lo que cambia en la semana llega por WhatsApp.' },
-  { id: 'receta', titulo: 'Receta', icono: 'datos', edita: 'receta',
-    bajada: 'Por partida: los materiales por unidad y los requisitos. El agente la usa desde el próximo cálculo.' },
-  { id: 'confirmaciones', titulo: 'Confirmaciones', icono: 'ok', edita: 'confirmaciones',
-    bajada: 'Las mismas preguntas que hoy le llegan por WhatsApp a oficina técnica: códigos que no calzan y protocolos por aprobar.' },
-  { id: 'reloj', titulo: 'Reloj y umbrales', icono: 'reloj', edita: 'reloj',
-    bajada: 'A qué hora actúa el agente y con qué márgenes. Mientras dure la demo, el ensayo usa las horas por defecto.' },
-  { id: 'bitacora', titulo: 'Bitácora de cambios', icono: 'cambios', edita: 'bitacora',
-    bajada: 'Cada cambio de configuración, con quién lo hizo, cuándo, qué había antes y qué quedó.' },
-];
-const porId = Object.fromEntries(SECCIONES.map((s) => [s.id, s]));
+  ['cargas', 'Datos y plan LPS', 'datos'],
+  ['receta', 'Recetas', 'lista'],
+  ['equipo', 'Equipo y WhatsApp', 'persona'],
+  ['cuadrillas', 'Cuadrillas', 'dividir'],
+  ['confirmaciones', 'Confirmaciones', 'ok'],
+  ['reloj', 'Horarios y umbrales', 'reloj'],
+  ['bitacora', 'Historial', 'cambios'],
+].map(([id, titulo, icono]) => ({id, titulo, icono}));
+const porId = Object.fromEntries(SECCIONES.map(s => [s.id, s]));
+const modoObra = new URLSearchParams(location.search).get('modo') === 'obra';
 const ROLES = { 'PER-JT': 'Jefe de terreno', 'PER-OT': 'Oficina técnica' };
 const GRUPO_ROL = [
   ['Dirección de la obra', ['jefe_obra', 'jefe_terreno', 'oficina_tecnica']],
@@ -28,38 +22,38 @@ const GRUPO_ROL = [
 ];
 const ROL_TXT = { jefe_obra: 'Jefe de obra', jefe_terreno: 'Jefe de terreno', oficina_tecnica: 'Oficina técnica', capataz: 'Capataz',
   bodega: 'Bodega', contacto_subcontrato: 'Subcontrato' };
-const SEMANALES = ['programa', 'stock', 'ordenes_compra', 'protocolos'];
-const POR_WHATSAPP = ['avance', 'cuadrillas', 'subcontratos'];
+const ARCHIVOS = {
+  programa: ['Plan semanal LPS', 'manana'],
+  existencias: ['Inventario', 'datos'],
+  ordenes: ['Órdenes de compra', 'lista'],
+  protocolos: ['Protocolos de calidad', 'escudo'],
+};
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
 aplicarTema();
 const est = {
-  d: null, firma: '', previa: {}, archivo: {},
-  quien: localStorage.getItem('cancha.obra.quien') in ROLES ? localStorage.getItem('cancha.obra.quien') : 'PER-JT',
+  d: null, firma: '', previa: {}, archivo: {}, fuente: 'programa', busqueda: '',
+  quien: localStorage.getItem('cancha.obra.quien') in ROLES ? localStorage.getItem('cancha.obra.quien') : 'PER-OT',
 };
 const $ = (id) => document.getElementById(id);
-const ruta = () => { const h = (location.hash || '').slice(1); return porId[h] ? h : 'equipo'; };
+const ruta = () => { const h = (location.hash || '').slice(1); return Object.hasOwn(porId,h) ? h : 'cargas'; };
 
 // ---------- estructura
 $('app').innerHTML = String(html`
+  ${cabecera('obra', modoObra)}
   <div class="shell">
     <aside class="lateral">
-      <div class="marca">${LOGO}<div><div class="nombre">Cancha Lista</div><div class="lema">Configuración de la obra</div></div></div>
-      <div class="obra" id="obra"><b>—</b><span class="muted">cargando…</span></div>
-      <nav class="nav" id="nav"></nav>
-      <div class="pie">
-        <p class="xs obra-sinlogin">Prototipo sin login: solo desde este computador.</p>
-        <div class="fila"><a class="btn peq" href="/" id="volver">${icono('flecha')} Volver al panel</a>
-          <button class="btn peq suave" id="tema" title="Cambiar tema">${icono('luna')}</button></div>
-      </div>
+      <div class="obra" id="obra"></div>
+      <nav class="nav" id="nav" aria-label="Configuración de obra"></nav>
     </aside>
     <div class="principal">
       <header class="barra">
-        <div class="titulo"><h1 id="titulo">—</h1><div class="bajada" id="bajada"></div></div>
-        <div class="obra-quien" role="group" aria-label="Entro como">
-          <span class="k">Entro como</span>
-          ${Object.entries(ROLES).map(([id, t]) => html`<button type="button" class="obra-rol" data-quien="${id}" aria-pressed="false">${t}</button>`)}
-        </div>
+        <h1 id="titulo"></h1>
+        <label class="obra-quien">${icono('persona')}
+          <select id="quien" aria-label="Editar como">
+          ${Object.entries(ROLES).map(([id, t]) => html`<option value="${id}">${t}</option>`)}
+          </select>
+        </label>
       </header>
       <main id="pantalla" tabindex="-1"></main>
     </div>
@@ -113,7 +107,7 @@ async function hacer(boton, accion, cuerpo, ok) {
 // ---------- utilidades de presentación
 const puedeEditar = (sec) => { const ed = obj(est.d?.edita)[sec]; return !ed || ed === est.quien; };
 const editor = (sec) => ROLES[obj(est.d?.edita)[sec]] || '';
-const dis = (sec) => (puedeEditar(sec) ? '' : `disabled title="Lo edita ${editor(sec)}"`);
+const dis = sec => puedeEditar(sec) ? '' : html`disabled title="Lo edita ${editor(sec)}"`;
 const punto = (tono, texto) => html`<span class="obra-estado ${tono || 'gris'}"><i></i>${texto}</span>`;
 function fechaCorta(t) {
   const s = String(t || '');
@@ -125,25 +119,27 @@ function fechaCorta(t) {
 const tel = (p) => p.telefono_sufijo || (p.tiene_telefono ? '···' : '—');
 
 function permiso(sec) {
-  if (sec === 'bitacora') return html`<p class="obra-permiso">Solo lectura para todos: la bitácora no se edita.</p>`;
-  return puedeEditar(sec)
-    ? html`<p class="obra-permiso edita">Editas esta sección como ${ROLES[est.quien]}.</p>`
-    : html`<p class="obra-permiso">Solo lectura: esta sección la edita ${editor(sec)}. Cambia arriba «Entro como» para editarla.</p>`;
+  if (sec === 'bitacora' || puedeEditar(sec)) return '';
+  return html`<div class="obra-permiso">Solo lectura · Edita como ${editor(sec)}
+    <button class="btn peq" data-quien="${est.d.edita[sec]}">Cambiar rol</button></div>`;
 }
 
 // ---------- 1. Equipo
 function vistaEquipo(d) {
   const eq = lista(d.equipo);
   const activos = eq.filter((p) => p.activo).length;
-  const aut = eq.filter((p) => p.whatsapp_autorizado && p.activo).length;
-  const grupos = GRUPO_ROL.map(([g, roles]) => [g, eq.filter((p) => roles.includes(p.rol))]).filter(([, ps]) => ps.length);
-  const otros = eq.filter((p) => !GRUPO_ROL.some(([, r]) => r.includes(p.rol)));
+  const aut = eq.filter((p) => p.activo && (p.whatsapp_origen || p.whatsapp_autorizado) && p.estado_whatsapp_clave !== 'pendiente_sync').length;
+  const escenario = ['PER-CAP-TAB', 'PER-BOD', 'PER-JT'].map(id => eq.find(p => p.id === id)).filter(Boolean);
+  const resto = eq.filter(p => !escenario.includes(p));
+  const grupos = [['Escenario', escenario], ...GRUPO_ROL.map(([g, roles]) =>
+    [g, resto.filter((p) => roles.includes(p.rol))])].filter(([, ps]) => ps.length);
+  const otros = resto.filter((p) => !GRUPO_ROL.some(([, r]) => r.includes(p.rol)));
   if (otros.length) grupos.push(['Otros', otros]);
   return html`
     <div class="obra-resumen">
       <div><b>${eq.length}</b><span>personas</span></div><div><b>${activos}</b><span>activas</span></div>
       <div><b>${aut}</b><span>con WhatsApp autorizado</span></div>
-      <div class="obra-nota">${d.en_vivo ? 'Modo en vivo: el agente escribe por WhatsApp a los autorizados.' : 'Modo demo: todo va a la bandeja. La autorización vale solo en modo en vivo.'}</div>
+      <div class="obra-nota">${d.en_vivo ? 'WhatsApp en vivo' : 'Ensayo · WhatsApp desactivado'}</div>
       <button class="btn primario" data-hacer="agregar" ${dis('equipo')}>${icono('persona')} Agregar persona</button>
     </div>
     <div class="card"><table class="tabla obra-tabla">
@@ -153,18 +149,20 @@ function vistaEquipo(d) {
           <td><b>${p.cargo}</b></td>
           <td>${p.empresa || '—'}</td>
           <td>${lista(p.cuadrillas).map((q) => q.nombre).join(', ') || '—'}</td>
-          <td class="mono">${tel(p)}</td>
+          <td class="mono">${tel(p)}${p.whatsapp_origen === 'entorno' ? html` <small class="muted" title="TELEFONOS_REALES">.env</small>` : ''}</td>
           <td>${punto(obj(p.whatsapp).tono, obj(p.whatsapp).texto || '—')}</td>
           <td>${p.activo ? 'Activa' : 'Inactiva'}</td>
           <td class="r obra-acciones">
+            ${puedeEditar('equipo') ? html`<details name="persona" data-id="acciones-${p.id}"><summary>Gestionar</summary>
             <button class="btn peq" data-hacer="editar" data-id="${p.id}" ${dis('equipo')}>Editar</button>
-            ${p.activo && p.tiene_telefono && !p.whatsapp_autorizado ? html`<button class="btn peq" data-hacer="autorizar" data-id="${p.id}" ${dis('equipo')}>Autorizar WhatsApp</button>` : ''}
+            ${p.activo && p.tiene_telefono && !p.whatsapp_autorizado ? html`<button class="btn peq" data-hacer="autorizar" data-id="${p.id}" ${dis('equipo')}>${p.whatsapp_origen === 'entorno' ? 'Usar ficha ' + p.telefono_obra_sufijo : 'Autorizar WhatsApp'}</button>` : ''}
             ${p.whatsapp_autorizado ? html`<button class="btn peq suave" data-hacer="desautorizar" data-id="${p.id}" ${dis('equipo')}>Quitar WhatsApp</button>` : ''}
             <button class="btn peq suave" data-hacer="reemplazar" data-id="${p.id}" ${dis('equipo')}>Reemplazar</button>
             <button class="btn peq suave" data-hacer="${p.activo ? 'desactivar' : 'activar'}" data-id="${p.id}" ${dis('equipo')}>${p.activo ? 'Desactivar' : 'Activar'}</button>
+            </details>` : '—'}
           </td></tr>`)}</tbody>`)}
     </table></div>
-    <p class="xs muted">Nunca se borra a nadie: al desactivar o reemplazar, el historial de mensajes y reportes queda. El número completo solo se ve al editar.</p>`;
+    <p class="xs muted">El historial se conserva al reemplazar o desactivar a una persona.</p>`;
 }
 
 // ---------- 2. Cuadrillas
@@ -184,43 +182,111 @@ function vistaCuadrillas(d) {
       <td>${lista(q.partidas).map((p) => p.nombre).join(' · ') || '—'}${q.tareas_abiertas ? html`<div class="xs muted">${q.tareas_abiertas} ${q.tareas_abiertas === 1 ? 'tarea abierta' : 'tareas abiertas'}</div>` : ''}</td>
       <td class="r"><button class="btn peq" data-hacer="guardar_cuadrilla" data-id="${q.id}" ${dis('cuadrillas')}>Guardar</button></td>
     </tr>`)}</tbody></table></div>
-    <p class="xs muted">El número de trabajadores entra en la fórmula de la reserva (horas-hombre = trabajadores × 8 h × días). Cambiar el capataz cambia a quién le escribe el agente desde el próximo mensaje.</p>`;
+    <p class="xs muted">El próximo mensaje llegará al capataz elegido.</p>`;
 }
 
 // ---------- 3. Carga semanal
 function estadoFuente(f) {
   if (!f.ultima || f.estado === 'falta') return ['bad', 'Sin carga'];
   if (f.estado === 'al_dia') return ['ok', 'Al día'];
-  if (f.estado === 'vencida' || f.estado === 'atrasada') return ['warn', 'Vencida: se pide a su responsable a las 18:00'];
+  if (f.estado === 'vencida' || f.estado === 'atrasada') return ['warn', 'Vencida'];
   return ['gris', capital(String(f.estado || '').replace(/_/g, ' '))];
 }
 function vistaCargas(d) {
-  const fs = lista(d.fuentes);
-  const sem = fs.filter((f) => f.fuente_base || SEMANALES.includes(f.fuente));
-  const otras = fs.filter((f) => POR_WHATSAPP.includes(f.fuente));
-  return html`<div class="obra-cargas">${sem.map((f) => {
+  const fuentes = lista(d.fuentes).filter(f => f.fuente_base || ARCHIVOS[f.fuente]);
+  return html`<div class="obra-cargas">${fuentes.map(f => {
+    const id = f.fuente;
+    const [nombre, dibujo] = ARCHIVOS[id] || [f.nombre || id, 'datos'];
     const [tono, txt] = estadoFuente(f);
-    const pv = est.previa[f.fuente];
-    return html`<section class="card obra-fuente" data-fuente="${f.fuente}">
-      <div class="card-h"><h3>${f.nombre || f.fuente}</h3><div class="der">${punto(tono, txt)}</div></div>
-      <div class="card-b">
-        <dl class="obra-dl">
-          <dt>Última carga</dt><dd>${f.ultima ? html`${fechaCorta(f.ultima)} · ${f.edad || ''}${f.filas ? ` · ${f.filas} filas` : ''}` : '—'}</dd>
-          <dt>Archivo</dt><dd>${f.origen || '—'}</dd>
-          <dt>Regla</dt><dd>${f.regla || `al día si tiene 8 días o menos${f.vence ? ` (vence el ${fechaCorta(f.vence).split(',')[0]})` : ''}`}</dd>
-          ${lista(f.columnas).length ? html`<dt>Columnas</dt><dd class="mono xs">${lista(f.columnas).join(' ; ')}</dd>` : ''}
-          ${f.en_cuarentena ? html`<dt>Cuarentena</dt><dd>${f.en_cuarentena} ${f.en_cuarentena === 1 ? 'código' : 'códigos'} por confirmar${f.motivo_cuarentena ? `: ${f.motivo_cuarentena}` : ''}</dd>` : ''}
-        </dl>
-        <div class="fila obra-botones">
-          <a class="btn peq" href="/obra/plantilla/${f.fuente}.csv" download>${icono('descarga')} Bajar plantilla</a>
-          <label class="btn peq ${puedeEditar('cargas') ? '' : 'off'}">${icono('enviar')} Subir CSV
-            <input type="file" accept=".csv,text/csv" data-subir="${f.fuente}" hidden ${puedeEditar('cargas') ? '' : 'disabled'}></label>
+    const abierta = id === est.fuente;
+    const pv = est.previa[id];
+    return html`<section class="obra-fuente" data-fuente="${id}">
+      <button class="archivo-fila" aria-expanded="${String(abierta)}" aria-controls="datos-${id}" data-abrir="${id}">
+        ${icono(dibujo)}<strong>${nombre}</strong>
+        <span class="archivo-total">${pv ? 'Carga pendiente' : f.en_cuarentena ? f.en_cuarentena + ' por confirmar'
+          : f.filas != null ? f.filas + (id === 'programa' ? ' tareas' : ' filas') : '—'}</span>
+        <span class="archivo-edad">${f.ultima ? capital(f.edad || fechaCorta(f.ultima)) : '—'}</span>
+        ${punto(tono,txt)}${icono('abajo')}
+      </button>
+      <div id="datos-${id}" class="archivo-datos" ${abierta ? '' : 'hidden'}>
+        <div class="archivo-mandos">
+          <input type="search" class="obra-campo" data-buscar="${id}" placeholder="${id === 'programa' ? 'Buscar tarea, recinto o partida' : 'Buscar en ' + nombre.toLowerCase()}" aria-label="Buscar en ${nombre}" value="${abierta ? est.busqueda : ''}">
+          <span class="archivo-cuenta" role="status"></span>
+          <a class="btn peq suave" href="/obra/plantilla/${id}.csv" download aria-label="Descargar plantilla de ${nombre}">${icono('descarga')} Descargar CSV</a>
+          ${puedeEditar('cargas') ? html`<button class="btn peq primario" data-archivo="${id}" aria-label="Subir CSV de ${nombre}">${icono('enviar')} Subir CSV</button>
+            <input type="file" accept=".csv,text/csv" data-subir="${id}" hidden>` : ''}
         </div>
-        ${pv ? vistaPrevia(f.fuente, pv) : ''}
-      </div></section>`;
-  })}</div>
-  <p class="xs muted">${otras.length ? `${otras.map((f) => f.nombre || f.fuente).join(', ')} no son bases: llegan todos los días por WhatsApp (cierre de las 17:00, plan de las 07:00 y revisión de las 18:00). ` : ''}Subir un archivo nunca borra lo que el archivo no trae. Si bajas la plantilla y la subes sin cambios, la vista previa dice «sin cambios».</p>`;
+        ${pv ? vistaPrevia(id, pv) : ''}
+        <div class="archivo-tabla" role="region" aria-label="${nombre} · Datos vigentes" tabindex="0"></div>
+        <div class="archivo-meta">
+          <details data-id="origen-${id}"><summary>Origen y vigencia</summary>
+            <dl class="obra-dl">
+              <dt>Archivo</dt><dd>${f.origen || '—'}</dd>
+              <dt>Última carga</dt><dd>${fechaCorta(f.ultima)}</dd>
+              <dt>Vigencia</dt><dd>${f.regla || '8 días'}</dd>
+              ${f.motivo_cuarentena ? html`<dt>En revisión</dt><dd>${f.motivo_cuarentena}</dd>` : ''}
+            </dl>
+          </details>
+          ${id === 'programa' ? html`<a href="/panel${modoObra ? '?modo=obra' : ''}#semana">Ver semana LPS ${icono('flecha')}</a>` : ''}
+          ${f.en_cuarentena ? html`<a href="#confirmaciones" class="obra-mal">${f.en_cuarentena} por confirmar</a>` : ''}
+        </div>
+      </div>
+    </section>`;
+  })}</div>`;
 }
+
+const normalizar = valor => valor.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+function filtrarArchivo(caja) {
+  const filtro = normalizar(caja.querySelector('[data-buscar]').value);
+  const filas = caja.querySelectorAll('.archivo-tabla tbody tr');
+  let n = 0;
+  for (const fila of filas) {
+    fila.hidden = !fila.dataset.busqueda.includes(filtro);
+    if (!fila.hidden) n++;
+  }
+  caja.querySelector('.archivo-cuenta').textContent = filtro ? n + ' de ' + filas.length : '';
+  const vacio = caja.querySelector('.archivo-vacio');
+  if (vacio) vacio.hidden = n > 0;
+}
+
+async function consultarArchivo(caja, id, scroll = null) {
+  const tabla = caja.querySelector('.archivo-tabla');
+  // Si se cierra y vuelve a abrir una fuente, solo debe pintarse la última lectura.
+  const carga = document.createTextNode('Cargando datos…');
+  tabla.replaceChildren(carga);
+  try {
+    const respuesta = await fetch('/obra/plantilla/' + encodeURIComponent(id) + '.json', {cache:'no-store'});
+    if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+    const {columnas, filas} = await respuesta.json();
+    if (!carga.isConnected || caja.hidden) return;
+    const nombres = {
+      partida: new Map(lista(est.d.receta).map(r => [r.partida_id,r.nombre])),
+      cuadrilla: new Map(lista(est.d.cuadrillas).map(c => [c.id,c.nombre])),
+      material: new Map(lista(est.d.opciones?.materiales).map(m => [m.id,m.nombre])),
+    };
+    const etiquetas = {codigo:'Código', holgura_dias:'Holgura (días)'};
+    function texto(col, valor) {
+      if (valor == null || valor === '') return '—';
+      if (col === 'tipo' || col === 'estado') return capital(String(valor).replaceAll('_',' '));
+      return nombres[col]?.get(valor) || String(valor);
+    }
+    tabla.innerHTML = String(html`<table class="tabla">
+      <thead><tr>${columnas.map(col => html`<th scope="col">${etiquetas[col] || capital(col)}</th>`)}</tr></thead>
+      <tbody>${filas.map(fila => {
+        const valores = fila.map((v,i) => texto(columnas[i],v));
+        return html`<tr data-busqueda="${normalizar(fila.concat(valores).join(' '))}">
+          ${valores.map((v,i) => html`<td title="${fila[i] ?? ''}">${v}</td>`)}
+        </tr>`;
+      })}</tbody></table>
+      <div class="archivo-vacio">${filas.length ? 'Sin coincidencias' : 'Sin datos cargados'}</div>`);
+    filtrarArchivo(caja);
+    if (scroll) tabla.scrollTo(scroll);
+  } catch {
+    if (!carga.isConnected) return;
+    tabla.innerHTML = '<div class="archivo-vacio">No se pudieron cargar los datos. <button class="btn peq" data-reintentar>Reintentar</button></div>';
+  }
+}
+
 function vistaPrevia(fuente, pv) {
   const cambios = lista(pv.cambios), errores = lista(pv.errores);
   const sinCambios = pv.sin_cambios || (!cambios.length && !errores.length);
@@ -349,23 +415,30 @@ function pintar() {
   const d = est.d;
   const id = ruta();
   const s = porId[id];
-  $('nav').innerHTML = String(html`<div class="grupo">Secciones</div>${SECCIONES.map((x, i) => html`<a href="#${x.id}" class="${x.id === id ? 'on' : ''}" title="${i + 1}. ${x.titulo}">${icono(x.icono)}<span>${x.titulo}</span>${
-    x.id === 'confirmaciones' && d ? cuentaConf(d) : ''}</a>`)}`);
-  $('titulo').innerHTML = String(html`${icono(s.icono)} ${s.titulo}`);
-  $('bajada').textContent = s.bajada;
-  for (const b of document.querySelectorAll('[data-quien]')) { const on = b.dataset.quien === est.quien; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  const enlace = x => html`<a href="#${x.id}" class="${x.id === id ? 'on' : ''}">${icono(x.icono)}<span>${x.titulo}</span>${x.id === 'confirmaciones' && d ? cuentaConf(d) : ''}</a>`;
+  const ampliar = ['reloj','bitacora'].includes(id) || $('nav').querySelector('details')?.open;
+  $('nav').innerHTML = String(html`${SECCIONES.slice(0,5).map(enlace)}
+    <details ${ampliar ? 'open' : ''}><summary>Más ajustes</summary>${SECCIONES.slice(5).map(enlace)}</details>`);
+  $('titulo').textContent = s.titulo;
+  $('quien').value = est.quien;
   if (!d) { $('pantalla').innerHTML = '<div class="vacio">Cargando la configuración…</div>'; return; }
   const o = obj(d.obra);
   $('obra').innerHTML = String(html`<b>${o.nombre || 'Obra'}</b><span class="muted">${capital(o.etapa || '')}${o.pisos ? ` · ${o.pisos} pisos` : ''}</span>`);
   const abiertos = new Set([...document.querySelectorAll('details[open][data-id]')].map((x) => x.dataset.id));
   const arriba = $('pantalla').scrollTop;
+  const tabla = document.querySelector('.archivo-datos:not([hidden]) .archivo-tabla');
+  const scroll = tabla && {left:tabla.scrollLeft, top:tabla.scrollTop};
   let cuerpo;
   try { cuerpo = VISTAS[id](d); } catch (e) { console.error(e); cuerpo = html`<div class="vacio">${icono('info')}<div>Esta sección no pudo dibujarse: ${e.message}</div></div>`; }
   $('pantalla').innerHTML = String(html`<div class="pantalla obra-sec" data-p="${id}">
-    ${permiso(s.edita)}
-    ${d.respaldo && id !== 'bitacora' ? html`<p class="obra-permiso xs">Vista de lectura: las acciones se conectan cuando se publique el backend de configuración.</p>` : ''}
+    ${permiso(id)}
+    ${d.respaldo && id !== 'bitacora' ? html`<p class="obra-permiso xs">Configuración en modo de lectura.</p>` : ''}
     ${cuerpo}</div>`);
   for (const k of abiertos) { const x = document.querySelector(`details[data-id="${k}"]`); if (x) x.open = true; }
+  if (id === 'cargas' && est.fuente) {
+    const caja = $('datos-' + est.fuente);
+    if (caja) consultarArchivo(caja, est.fuente, scroll);
+  }
   $('pantalla').scrollTop = arriba;
 }
 function cuentaConf(d) {
@@ -416,7 +489,7 @@ function camposPersona(p, telefono) {
     <label>Cargo<input value="${p.cargo || ''}" readonly><small>El cargo no se edita aquí: para cambiar quién lo ocupa, usa «Reemplazar».</small></label>
     <label>Empresa<select name="empresa_id">${emp.map(([k, t]) => html`<option value="${k}" ${k === p.empresa_id ? 'selected' : ''}>${t}</option>`)}</select></label>
     <label>Teléfono<input name="telefono" value="${telefono || ''}" data-antes="${telefono || ''}" inputmode="tel" placeholder="+56 9 1234 5678" autocomplete="off">
-      <small>Completo solo aquí; en la lista se ve como ···NNNN.${p.whatsapp_autorizado ? ' Si lo cambias, se le quita la autorización de WhatsApp hasta confirmar el número nuevo.' : ''}</small></label>`;
+      <small>${p.telefono_entorno_sufijo ? `Sin autorización de la ficha, WhatsApp usa ${p.telefono_entorno_sufijo} de TELEFONOS_REALES.` : 'La lista muestra solo los últimos cuatro dígitos.'} ${p.whatsapp_autorizado ? 'Si cambias el teléfono debes volver a autorizarlo.' : 'Guarda y elige «Gestionar» para autorizar este número.'}</small></label>`;
 }
 const leer = () => Object.fromEntries(new FormData($('modal-form')).entries());
 
@@ -426,8 +499,32 @@ async function telefonoDe(pid) {
 
 // ---------- eventos
 document.addEventListener('click', async (ev) => {
+  const abrir = ev.target.closest('[data-abrir]');
+  if (abrir) {
+    const id = abrir.dataset.abrir;
+    est.fuente = est.fuente === id ? null : id;
+    est.busqueda = '';
+    for (const boton of document.querySelectorAll('[data-abrir]')) {
+      const abierta = boton.dataset.abrir === est.fuente;
+      boton.setAttribute('aria-expanded', String(abierta));
+      const caja = $(boton.getAttribute('aria-controls'));
+      caja.hidden = !abierta;
+      if (abierta) {
+        caja.querySelector('[data-buscar]').value = '';
+        consultarArchivo(caja, id);
+      }
+    }
+    abrir.scrollIntoView({block:'nearest'});
+    return;
+  }
+  if (ev.target.closest('[data-reintentar]')) {
+    consultarArchivo(ev.target.closest('.archivo-datos'), est.fuente);
+    return;
+  }
+  const archivo = ev.target.closest('[data-archivo]');
+  if (archivo) { archivo.parentElement.querySelector('input[type=file]').click(); return; }
   const q = ev.target.closest('[data-quien]');
-  if (q) { est.quien = q.dataset.quien; localStorage.setItem('cancha.obra.quien', est.quien); pintar(); return; }
+  if (q) { cambiarRol(q.dataset.quien); return; }
   if (ev.target.closest('[data-cerrar]') || ev.target.id === 'modal-fondo') { cerrarModal(); return; }
   const b = ev.target.closest('[data-hacer]');
   if (!b || b.disabled) return;
@@ -445,11 +542,11 @@ document.addEventListener('click', async (ev) => {
       return hacer(null, 'guardar_persona', cuerpo);
     } });
   } else if (que === 'autorizar') {
-    abrirModal('Autorizar WhatsApp', html`<p class="obra-pregunta">El agente podrá escribirle por WhatsApp a <b class="mono">${p.telefono_sufijo}</b> (solo en modo en vivo). ¿Autorizar?</p>
+    abrirModal('Autorizar WhatsApp', html`<p class="obra-pregunta">El agente podrá escribirle por WhatsApp a <b class="mono">${p.telefono_obra_sufijo || p.telefono_sufijo}</b> en vivo. ${p.whatsapp_origen === 'entorno' ? `Reemplazará a ${p.telefono_entorno_sufijo} de TELEFONOS_REALES en esta obra.` : ''} ¿Autorizar?</p>
       <p class="xs muted">${p.cargo}. En la demo normal todo sigue yendo a la bandeja.</p>`,
     { boton: 'Autorizar', fn: () => hacer(null, 'autorizar_whatsapp', { persona_id: id, autorizar: true }, 'WhatsApp autorizado. Queda en la bitácora.') });
   } else if (que === 'desautorizar') {
-    abrirModal('Quitar WhatsApp', html`<p class="obra-pregunta">El agente deja de escribirle por WhatsApp a <b class="mono">${p.telefono_sufijo}</b>. ¿Quitar la autorización?</p>`,
+    abrirModal('Quitar WhatsApp', html`<p class="obra-pregunta">${p.telefono_entorno_sufijo ? `WhatsApp volverá a usar ${p.telefono_entorno_sufijo} de TELEFONOS_REALES.` : `El agente dejará de escribirle a ${p.telefono_sufijo}.`} ¿Quitar la autorización de la ficha?</p>`,
       { boton: 'Quitar', peligro: true, fn: () => hacer(null, 'autorizar_whatsapp', { persona_id: id, autorizar: false }, 'Autorización quitada. Queda en la bitácora.') });
   } else if (que === 'desactivar' || que === 'activar') {
     const on = que === 'activar';
@@ -500,15 +597,22 @@ document.addEventListener('submit', async (ev) => {
   $('modal-ok').disabled = true;
   try { const r = fn ? await fn(f) : null; if (r !== null) cerrarModal(); } finally { if ($('modal-ok')) $('modal-ok').disabled = false; }
 });
+document.addEventListener('input', ev => {
+  if (!ev.target.matches('[data-buscar]')) return;
+  est.busqueda = ev.target.value;
+  const caja = ev.target.closest('.archivo-datos');
+  filtrarArchivo(caja);
+  caja.querySelector('.archivo-tabla').scrollTop = 0;
+});
 document.addEventListener('change', async (ev) => {
   const inp = ev.target.closest('[data-subir]');
   if (!inp || !inp.files?.length) return;
   const fuente = inp.dataset.subir, archivo = inp.files[0];
   if (archivo.size > 2_000_000) { toast('El archivo pesa más de 2 MB.', 'error'); return; }
   const texto = await archivo.text();
-  est.archivo[fuente] = archivo.name;
   try {
     const r = obj(await api('previa_carga', { fuente, texto, archivo: archivo.name }));
+    est.archivo[fuente] = archivo.name;
     est.previa[fuente] = { ...r, _texto: texto };
   } catch (e) { toast(e.message, e.status === 501 ? '' : 'error'); }
   inp.value = '';
@@ -521,7 +625,12 @@ document.addEventListener('keydown', (ev) => {
   if (n >= 1 && n <= SECCIONES.length && !ev.ctrlKey && !ev.altKey && !ev.metaKey) location.hash = '#' + SECCIONES[n - 1].id;
 });
 $('tema').addEventListener('click', () => alternarTema());
-try { if (sessionStorage.getItem('cancha.modo') === 'obra') $('volver').href = '/?modo=obra'; } catch { /* nada */ }
+function cambiarRol(id) {
+  est.quien = id;
+  localStorage.setItem('cancha.obra.quien', id);
+  pintar();
+}
+$('quien').onchange = () => cambiarRol($('quien').value);
 window.addEventListener('hashchange', () => { pintar(); $('pantalla').scrollTop = 0; });
 
 pintar();

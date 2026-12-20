@@ -4,50 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Cancha Lista · Celulares y mapa</title>
+<title>Cancha Lista · Escenario</title>
 <link rel="icon" href="/web/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/web/css/tokens.css">
 <link rel="stylesheet" href="/web/css/escenario.css">
-<link rel="stylesheet" href="celulares.css?v=2">
+<link rel="stylesheet" href="/web/celulares.css">
 </head>
 <body class="esc con-celulares">
 <div id="escenario" class="esc-raiz"></div>
 <aside id="cel" aria-label="Pantalla de WhatsApp">
+  <div id="selector-cel">
+  <nav id="cambiar" aria-label="Teléfono en pantalla"></nav>
   <button id="configurar" title="Elegir pantalla (P)" aria-label="Elegir pantalla">
     <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2M2 8v8M22 8v8"/></svg>
     <span><strong id="rol">Capataz</strong><span id="estado">Sin conectar</span></span>
   </button>
+  </div>
   <div id="vidrio">
     <video autoplay muted playsinline disablepictureinpicture hidden></video>
-    <button id="vincular" hidden>+ Vincular ventana</button>
-    <div id="ejemplo" hidden aria-label="Ejemplo visual, sin teléfono conectado">
-      <div class="wa-cab"><span>‹</span><img src="/web/img/avatar.svg" alt="">Cancha Lista</div>
-      <div class="wa-hilo">
-        <small>HOY</small>
-        <div id="pregunta" class="burbuja"></div>
-        <div id="onda" class="burbuja mia"><b>▶</b><div></div><span>0:08</span></div>
-        <div id="lectura" class="burbuja"></div>
-        <div id="respuesta" class="burbuja mia"></div>
-      </div>
-      <div class="wa-pie"><span>Mensaje</span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg></div>
+    <div id="espera-cel">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5"/><path d="M22 39h4M16 20q8-7 16 0m-13 4q5-4 10 0m-6 4h2"/></svg>
+      <strong id="pantalla-rol">Capataz</strong>
+      <button id="vincular">Vincular ventana</button>
     </div>
   </div>
 </aside>
 <dialog id="config">
   <form method="dialog"><button aria-label="Cerrar">×</button></form>
-  <h2>Pantallas de Android</h2>
-  <nav id="cambiar" aria-label="Elegir teléfono"></nav>
-  <div id="opciones"><button id="auto" aria-pressed="false">Seguir turnos</button><button id="negro">Ocultar</button></div>
-  <p>Conecta tu Android por Wi-Fi o USB. En «Vincular ventana», elige solo el scrcpy correspondiente. Se comparte la imagen sin sonido.</p>
+  <h2>Celulares por Wi-Fi</h2>
+  <p>Elige la ventana de scrcpy de cada Android. Se comparte solo la imagen.</p>
   <div id="fuentes"></div>
+  <div id="opciones"><button id="auto" aria-pressed="false">Seguir turnos (A)</button><button id="negro">Ocultar</button></div>
   <p id="aviso" role="status"></p>
-  <p>1, 2 o 3 eligen teléfono. A sigue los turnos y X oculta la imagen. Para mostrar cómo grabas, elige el teléfono antes de hablar.</p>
-  <button id="fin">Desconectar todas</button>
+  <div class="acciones-cel"><button id="fin">Desconectar todos</button><button id="listo">Listo</button></div>
 </dialog>
 <script type="module" src="/web/js/escenario.js"></script>
 <script type="module">
   const meet = new URLSearchParams(location.search).get('meet') === '1';
-  import(meet ? './meet.js' : './celulares.js?v=2');
+  document.body.classList.toggle('meet',meet);
+  import(meet ? '/web/meet.js' : '/web/celulares.js');
 </script>
 </body>
 </html>

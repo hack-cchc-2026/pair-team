@@ -1,4 +1,4 @@
-// Cancha Lista · núcleo compartido por la vista y el simulador: datos, acciones, plantillas e íconos.
+// Cancha Lista · núcleo compartido por la configuración, el panel y el escenario: datos, acciones, plantillas e íconos.
 
 export const datos = { vista: null, huella: '', oyentes: new Set(), error: null, ultimaOk: 0 };
 
@@ -152,16 +152,16 @@ export function alternarTema() {
   return t;
 }
 
-// ---------- reloj: saltos de la demo
-export function saltos(v) {
-  const hoy = v?.hoy || '';
-  const dia = new Date(hoy + 'T12:00:00');
-  const siguiente = new Date(dia); siguiente.setDate(dia.getDate() + (dia.getDay() === 6 ? 2 : 1));
-  const f = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const horas = [
-    ['07:00', 'Plan del día'], ['12:40', 'Mediodía'], ['17:00', 'Cierre de jornada'], ['18:00', 'Revisión de la tarde'], ['18:15', 'Lista corta'],
-    ['18:30', 'Recordatorio'], ['19:00', 'Escalamiento'], ['19:30', 'Corte'],
-  ].map(([h, q]) => ({ hasta: `${hoy} ${h}`, momento: `${hoy} ${h}`, etiqueta: h, que: q }));
-  horas.push({ hasta: `${f(siguiente)} 07:00`, momento: `${f(siguiente)} 07:00`, etiqueta: 'Mañana 07:00', que: 'Plan del día' });
-  return horas.map((s) => ({ ...s, pasado: !v?.ahora || s.momento <= v.ahora }));
+// La proyección se abre aparte para conservar las ventanas vinculadas al cambiar de sección.
+export function cabecera(seccion, modoObra = false) {
+  const sufijo = modoObra ? '?modo=obra' : '';
+  return html`<header class="cl-cab">
+    <a class="cl-marca" href="/" aria-label="Cancha Lista, inicio">${LOGO}<span>Cancha Lista</span></a>
+    <nav aria-label="Principal">
+      <a href="/obra${sufijo}" ${seccion === 'obra' ? crudo('aria-current="page"') : ''}>Configuración</a>
+      <a href="/panel${sufijo}" ${seccion === 'panel' ? crudo('aria-current="page"') : ''}>Panel</a>
+    </nav>
+    <button id="tema" title="Cambiar tema" aria-label="Cambiar tema">${icono('luna')}</button>
+    ${modoObra ? '' : html`<a class="cl-sim" href="/simulador" target="_blank" rel="noopener">${icono('telefono')} Escenario</a>`}
+  </header>`;
 }

@@ -38,8 +38,9 @@ const ensayo = [
 ].map(([hora,nodo,via,titulo,detalle,accion,checks]) => ({hora,nodo,via,titulo,detalle,accion,checks}));
 
 function area(id = '') {
+  if (id === 'PER-JO') return '';  // Su resumen semanal no activa el teléfono del jefe de terreno.
   if (id.startsWith('PER-SUB')) return 'sub';
-  return ({'PER-CAP-TAB':'cap','PER-BOD':'bod','PER-OT':'ot','PER-JT':'jt','PER-JO':'jt'})[id] || 'cie';
+  return ({'PER-CAP-TAB':'cap','PER-BOD':'bod','PER-OT':'ot','PER-JT':'jt'})[id] || 'cie';
 }
 function corto(texto) {
   const t = String(texto || '').replace(/(?:\+?\d[\s().-]*){8,}/g,'•••• ').replace(/\s+/g,' ').trim();
@@ -128,7 +129,7 @@ function cambios(d, anterior) {
     eventos.push({nodo:'plan',via:'sale',titulo:titulo || 'Cambio de plan',detalle:corto(c.tarea),accion:'Plan',fuente:c.decidido_por || 'Agente'});
   }
   if (d.caso === 'historia' && d.hora === '19:05' && anterior.hora !== d.hora) {
-    eventos.push({titulo:'Turno del jefe de terreno', detalle:'Puede consultar el plan y decidir sobre la reserva.',
+    eventos.push({turno:'jt',titulo:'Turno del jefe de terreno', detalle:'Puede consultar el plan y decidir sobre la reserva.',
       accion:'En espera', fuente:'Decisión humana'});
   }
   return eventos;
@@ -136,11 +137,14 @@ function cambios(d, anterior) {
 
 let datos, timer, indice, pausado, cola, siguiendo;
 const contenedor = () => $('mapa');
+// Se conserva el selector (y sus eventos) al reconstruir el mapa.
+const selector = $('selector-cel');
 function montar(d) {
   $('cab').innerHTML = String(html`<div class="esc-marca"><img src="/web/img/logo.svg" alt=""><b>Cancha Lista</b></div>
     <div class="map-modo" id="map-modo"></div><div class="map-mandos">
-      <button id="map-play" hidden></button><button data-vista>Chats</button>
+      <button id="map-play" hidden></button>${selector ? '' : html`<button data-vista>Chats</button>`}
       <button data-operador title="Operador (O)" aria-label="Operador">···</button></div>`);
+  if (selector) $('map-play').before(selector);
   $('cuerpo-in').innerHTML = String(html`<div id="mapa">
     <svg class="map-cables" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
     ${nodos.map(([id],i) => {
@@ -159,7 +163,7 @@ function montar(d) {
     <div class="map-checks" id="map-checks"></div>
     </div>`);
   $('pie').innerHTML = String(html`<div class="map-barra" id="map-barra"></div>
-    <div class="map-tiempo"><span id="map-hora"></span><small>Hora de obra</small></div>
+    <div class="map-tiempo" title="Hora de obra"><span id="map-hora"></span></div>
     <div class="map-texto" aria-live="polite" id="map-texto"></div><div id="map-fuente"></div>`);
   $('map-play').onclick = () => {
     if (siguiendo) { iniciarEnsayo(); return; }
@@ -169,7 +173,12 @@ function montar(d) {
     contenedor().classList.toggle('pausa',pausado);
     if (!pausado) timer = setTimeout(reproducir, 800);
   };
-  if (!d.en_vivo) iniciarEnsayo();
+  if (!d.en_vivo && selector) {
+    siguiendo = true;
+    $('map-play').hidden = false;
+    $('map-play').textContent = 'Ensayar';
+    mostrar({accion:'En espera',titulo:'Esperando actividad',detalle:'WhatsApp desactivado en este equipo.',fuente:'Local'});
+  } else if (!d.en_vivo) iniciarEnsayo();
   else {
     siguiendo = true;
     const cap = d.personas.find(p => p.id === 'PER-CAP-TAB');
@@ -187,13 +196,18 @@ function mostrar(e) {
     $('area-'+id).classList.toggle('on',activo === id);
     $('via-'+id).classList.toggle('on',activo === id);
   }
-  $('map-modo').textContent = datos.en_vivo ? 'En vivo' : siguiendo ? 'Simulador' : 'Ensayo automático';
+  $('map-modo').textContent = datos.en_vivo ? 'En vivo' : siguiendo ? 'Modo local' : 'Ensayo automático';
   $('map-accion').textContent = e.accion;
   $('map-hora').textContent = e.hora || datos.hora;
   $('map-texto').innerHTML = String(html`<b>${e.titulo}</b><span>${e.detalle}</span>`);
   $('map-fuente').textContent = e.fuente || (e.via === 'cola' ? 'En cola' : e.via === 'entra' ? nombres[activo] + ' → Agente' : 'Agente → ' + nombres[activo]);
   $('map-checks').innerHTML = String(html`${(e.checks || []).map((estado,i) => html`<span class="${estado}" style="animation-delay:${i*105}ms">${icono(estado)} ${condiciones[i]}</span>`)}`);
   $('map-barra').style.width = siguiendo ? '0' : ((indice+1)*100/ensayo.length)+'%';
+  const turno = e.turno || (['entra','sale'].includes(e.via) ? activo : '');
+  if (selector) {
+    selector.dataset.turno = turno;
+    selector.dispatchEvent(new Event('turno'));
+  }
 }
 
 function iniciarEnsayo() {

@@ -23,10 +23,10 @@ def cliente(tmp_path, monkeypatch):
 CABECERA = {"x-cancha": "1"}
 
 
-@pytest.mark.parametrize("ruta", ["/", "/simulador", "/escenario", "/escenario.json", "/estado.json", "/vista.json", "/escenarios.json",
+@pytest.mark.parametrize("ruta", ["/", "/panel", "/simulador", "/escenario", "/escenario.json", "/estado.json", "/vista.json", "/escenarios.json",
                                   "/web/js/escenario.js", "/web/css/escenario.css", "/web/js/resumen-escenario.js",
                                   "/web/celulares.html?wifi=1", "/web/celulares.css", "/web/celulares.js", "/web/meet.js",
-                                  "/web/js/app.js", "/web/js/simulador.js", "/web/css/app.css", "/web/css/sim.css",
+                                  "/web/js/app.js", "/web/css/app.css",
                                   "/descargas/cambios_programa.csv", "/descargas/cambios_programa.xml"])
 def test_cada_ruta_responde(cliente, ruta):
     r = cliente.get(ruta)
@@ -666,8 +666,7 @@ def test_botones_de_preguntas_ya_decididas_quedan_apagados(cliente):
             tid = clave.split(":")[1]
             assert not any((x["clave"] or "").startswith(f"reserva_aceptada:{tid}:") and x["persona_id"] == m["persona_id"]
                            and x["id"] > m["id"] for x in ms), m
-    for nombre in ("escenario.js", "simulador.js"):
-        assert "m.cerrada" in cliente.get(f"/web/js/{nombre}").text
+    assert "m.cerrada" in cliente.get("/web/js/escenario.js").text
 
 
 def test_subcontrato_confirmado_por_tarea_se_ve_confirmado(cliente):
@@ -705,13 +704,19 @@ def test_subcontrato_confirmado_por_tarea_se_ve_confirmado(cliente):
 
 
 def test_enviar_texto_vacio_queda_deshabilitado(cliente):
-    """R9b (CONVERSACION): un texto "" llega al motor como nota de voz sin voz. El plan B de /escenario y los teléfonos
-    del simulador parten con «Enviar» deshabilitado y lo habilitan solo con texto que no sea solo espacios."""
+    """El plan B solo permite enviar texto si hay contenido."""
     esc = cliente.get("/web/js/escenario.js").text
-    sim = cliente.get("/web/js/simulador.js").text
     assert 'id="op-enviar" disabled' in esc and "$('op-enviar').disabled = !ev.target.value.trim()" in esc
-    assert '<button title="Enviar" disabled>' in sim and "disabled = !ev.target.value.trim()" in sim
-    assert "if (!texto)" in esc and "if (!texto)" in sim            # y la guarda de siempre al enviar
+    assert "if (!texto)" in esc
+
+
+def test_simulador_proyecta_ventanas_reales(cliente):
+    pagina = cliente.get("/simulador").text
+    assert pagina == cliente.get("/web/celulares.html?wifi=1").text
+    assert 'id="escenario"' in pagina and '<video' in pagina and 'id="ejemplo"' not in pagina
+    assert '"/web/celulares.css"' in pagina and "'/web/celulares.js'" in pagina
+    assert cliente.get("/web/simulador.html").status_code == 404
+    assert 'getDisplayMedia' in cliente.get("/web/celulares.js").text
 
 
 def test_reservas_capataz_de_cielos_en_el_ensayo(tmp_path, monkeypatch):

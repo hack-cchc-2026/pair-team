@@ -13,7 +13,9 @@ try:
     # De .env.whatsapp se toman las credenciales siempre, pero CANAL, TELEFONOS_REALES y DESTINO_LISTA solo en vivo:
     # así las pruebas, los ensayos y los videos nunca escriben a un teléfono real. No pisa lo que ya esté definido.
     for _k, _v in dotenv_values(_raiz / ".env.whatsapp").items():
-        if _v is not None and _k not in os.environ and (EN_VIVO or _k not in SOLO_EN_VIVO):
+        if _v is None or (not EN_VIVO and _k in SOLO_EN_VIVO):
+            continue
+        if _k not in os.environ or (_k == "TELEFONOS_REALES" and not os.environ[_k].strip()):
             os.environ[_k] = _v
     _otro = os.environ.get("CANCHA_ENV_FILE")  # otro .env (lo fija iniciar_demo.bat); la clave no se copia a esta carpeta
     if _otro and Path(_otro).is_file():
@@ -27,7 +29,8 @@ ESCALAMIENTO_MIN = 60       # solo referencia: el escalamiento es siempre a las 
 HORA_REVISION = "18:00"     # hora de la revisión de la tarde anterior
 HORA_LISTA = "18:15"        # lista corta para el jefe de terreno (ESPEC §4)
 HORA_LLEGADA_UTIL = "07:30" # una llegada de material cuenta para las tareas de ese día solo si llega a esta hora o antes
-DESTINO_LISTA = os.environ.get("DESTINO_LISTA", "PER-JT")
+# El escenario reserva la decisión al jefe de terreno, aun con un .env de la demo anterior.
+DESTINO_LISTA = "PER-JT" if EN_VIVO else os.environ.get("DESTINO_LISTA", "PER-JT")
 REPLICA_MIN = 30            # derecho a réplica del capataz ante una diferencia con la imagen
 CANAL = os.environ.get("CANAL", "bandeja")      # bandeja | whatsapp | telegram
 VISION = os.environ.get("VISION", "prueba")     # prueba | real

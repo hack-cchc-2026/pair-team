@@ -2,47 +2,28 @@
 const el = id => document.getElementById(id);
 const video = document.querySelector('#vidrio video');
 const roles = [
-  {nombre:'Capataz', nodo:'cap', pregunta:'¿Cómo quedaron los tabiques del 301 y del 302?', lectura:'Entendí que terminaron dos. El dormitorio 302 quedó pendiente por falta de yeso cartón. ¿Correcto?', respuesta:'Sí, correcto'},
-  {nombre:'Bodega', nodo:'bod', pregunta:'¿Sigue en pie el pedido de 120 planchas de yeso cartón?', respuesta:'Sí, se mantiene.'},
-  {nombre:'Jefe de terreno', nodo:'jt', pregunta:'El cielo del 302 está bloqueado. ¿Usamos la reserva del pasillo del piso 4?', respuesta:'Acepta la reserva del cielo del dormitorio 302.'}
+  {nombre:'Capataz', nodo:'cap'},
+  {nombre:'Bodega', nodo:'bod'},
+  {nombre:'Jefe de terreno', nodo:'jt'},
 ];
-let elegido = 0, auto = true, oculto = false, ultimoTurno = 0, eraEnsayo = false;
-const soloPantallas = new URLSearchParams(location.search).get('wifi') === '1';
-if (soloPantallas) auto = false;
-const ensayo = () => el('map-modo')?.textContent === 'Ensayo automático';
-const conVentanas = () => roles.some(r => r.stream);
-for (let i=0; i<34; i++) {
-  const barra = document.createElement('i');
-  barra.style.height = (18 + (i*87%81))+'%';
-  barra.style.animationDelay = -(i*0.13)+'s';
-  el('onda').querySelector('div').append(barra);
-}
+let elegido = 0, auto = false, oculto = false, ultimoTurno = 0;
 function pintar() {
   const r = roles[elegido];
-  const ejemplo = !oculto && !soloPantallas && ensayo() && !conVentanas();
   const stream = oculto ? null : r.stream;
   el('rol').textContent = r.nombre;
-  el('estado').textContent = oculto ? 'Pantalla oculta' : stream ? '● En directo' : ejemplo ? 'Ejemplo' : 'Sin conectar';
+  el('estado').textContent = oculto ? 'Pantalla oculta' : stream ? '● En directo' : 'Sin conectar';
   el('estado').classList.toggle('directo', !!stream);
   el('vidrio').classList.toggle('con-video', !!stream);
   video.hidden = !stream;
   if (video.srcObject !== (stream || null)) video.srcObject = stream || null;
-  el('vincular').hidden = !!stream || ejemplo;
-  el('vincular').textContent = oculto ? 'Mostrar pantalla' : '+ Vincular ventana';
-  el('ejemplo').hidden = !ejemplo;
-  if (ejemplo) {
-    el('pregunta').textContent = r.pregunta;
-    el('onda').hidden = elegido !== 0;
-    const titulo = el('map-texto')?.querySelector('b')?.textContent;
-    const alInicio = elegido === 0 && ['Audio del capataz','Cruza el audio con el plan'].includes(titulo);
-    el('lectura').hidden = !r.lectura || alInicio;
-    el('lectura').textContent = r.lectura || '';
-    el('respuesta').hidden = alInicio || ['Pide confirmación','Consulta a bodega','Avisa al jefe de terreno','Deja una consulta en cola'].includes(titulo);
-    el('respuesta').textContent = r.respuesta;
-  }
+  el('pantalla-rol').textContent = oculto ? 'Pantalla oculta' : r.nombre;
+  el('vincular').textContent = oculto ? 'Mostrar pantalla' : 'Vincular ventana';
+  el('configurar').title = 'Configurar celulares (P) · ' + el('estado').textContent;
+  el('fin').disabled = !roles.some(rol => rol.stream);
   roles.forEach((rol,i) => {
     rol.boton.setAttribute('aria-pressed',i===elegido);
     rol.boton.classList.toggle('vinculado',!!rol.stream);
+    rol.boton.title = rol.nombre + (rol.stream ? ' · En directo' : ' · Sin conectar');
     rol.enlace.textContent = rol.stream ? 'Desconectar' : 'Vincular ventana';
   });
   el('auto').setAttribute('aria-pressed',auto);
@@ -55,7 +36,7 @@ function fijar(i) {
 }
 function seguir() {
   auto = !auto;
-  if (auto && (roles[ultimoTurno].stream || !conVentanas())) elegido = ultimoTurno;
+  if (auto && roles[ultimoTurno].stream) elegido = ultimoTurno;
   pintar();
 }
 function apagar(i) {
@@ -63,7 +44,7 @@ function apagar(i) {
   const fuente = rol.stream;
   rol.stream = null;
   fuente?.getTracks().forEach(t => t.stop());
-  if (i === elegido && fuente) { oculto = true; auto = false; }
+  if (i === elegido && fuente) { oculto = false; auto = false; }
   pintar();
 }
 async function conectar(i) {
@@ -101,11 +82,13 @@ async function conectar(i) {
 }
 roles.forEach((r,i) => {
   r.boton = document.createElement('button');
-  r.boton.textContent = (i+1)+' '+(i===2?'Jefe':r.nombre);
+  const tecla = document.createElement('kbd');
+  tecla.textContent = i+1;
+  r.boton.append(tecla, r.nombre);
   r.boton.onclick = () => fijar(i);
   el('cambiar').append(r.boton);
   const fila = document.createElement('div');
-  fila.textContent = r.nombre;
+  fila.textContent = (i+1) + ' · ' + r.nombre;
   r.enlace = document.createElement('button');
   r.enlace.onclick = () => r.stream ? apagar(i) : conectar(i);
   fila.append(r.enlace);
@@ -114,6 +97,7 @@ roles.forEach((r,i) => {
 function abrir() { el('aviso').textContent = ''; el('config').showModal(); }
 el('configurar').onclick = abrir;
 el('vincular').onclick = () => oculto ? el('negro').click() : abrir();
+el('listo').onclick = () => el('config').close();
 el('auto').onclick = seguir;
 el('negro').onclick = () => { oculto = !oculto; pintar(); };
 el('fin').onclick = () => { roles.forEach((r,i) => apagar(i)); el('config').close(); };
@@ -133,20 +117,13 @@ document.addEventListener('keydown',e => {
   e.preventDefault();
 }, true);
 function turno() {
-  const mapa = el('mapa');
-  if (!mapa) return;
-  const esEnsayo = ensayo();
-  if (eraEnsayo && !esEnsayo && !conVentanas()) auto = false;
-  eraEnsayo = esEnsayo;
-  // Solo cambiar por una comunicación con ese rol, nunca por un aviso en cola.
-  const turnoJefe = el('map-texto')?.querySelector('b')?.textContent === 'Turno del jefe de terreno';
-  const nodo = turnoJefe ? 2 : roles.findIndex(r => el('area-'+r.nodo)?.classList.contains('on'));
-  if (nodo >= 0 && (turnoJefe || ['entra','sale'].includes(mapa.dataset.via))) {
+  const nodo = roles.findIndex(r => r.nodo === el('selector-cel').dataset.turno);
+  if (nodo >= 0) {
     ultimoTurno = nodo;
-    if (auto && (roles[nodo].stream || !conVentanas())) elegido = nodo;
+    if (auto && roles[nodo].stream) elegido = nodo;
   }
   pintar();
 }
-new MutationObserver(turno).observe(el('escenario'),{childList:true,subtree:true});
+el('selector-cel').addEventListener('turno', turno);
 window.addEventListener('pagehide',() => roles.forEach((r,i) => { if (r.stream) apagar(i); }));
 turno();

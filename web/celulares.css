@@ -1,4 +1,4 @@
-/* Vista opcional, aislada del escenario normal. */
+/* Simulador Wi-Fi. Una ventana de Android ocupa toda la altura. */
 .con-celulares {--ancho:min(30vw,48.5vh);--verde:#27ce91}
 #cel{display:none}
 .esc-raiz.resumen {margin-right:var(--ancho)}
@@ -18,57 +18,69 @@
 .resumen .map-texto span{font-size:min(1.34vw,2.9vh)}
 .resumen #map-fuente{font-size:1vw}
 .resumen #mapa{inset:5% 3.4% 8%}
-#cel [hidden]{display:none!important}
-#cel button,#config button{cursor:pointer;border:1px solid var(--esc-linea);border-radius:.48em;color:var(--esc-tinta);background:var(--esc-fondo-2);padding:.45em .65em}
-#cel button:hover,#config button:hover{border-color:var(--esc-placa)}
-#opciones,#cambiar,.wa-cab,.wa-pie,#fuentes>div{display:flex;align-items:center;justify-content:space-between}
-#cel #configurar{position:fixed;top:5vh;right:calc(var(--ancho) + 22.5vw);transform:translateY(-50%);display:flex;align-items:center;gap:.52vw;text-align:left;background:transparent;padding:.65vh .72vw;border-radius:.55vw}
-#estado{display:block;font-size:min(.83vw,1.68vh);white-space:nowrap;letter-spacing:.015em;color:var(--esc-tenue)}
-#estado.directo{color:var(--verde)}
-#rol{font-size:min(1.07vw,2.16vh);display:block;white-space:nowrap}
-#cel svg{stroke:currentColor;stroke-width:1.6;stroke-linecap:round;fill:none;display:block;width:min(1.58vw,3vh)}
-#vidrio{align-self:center;justify-self:center;height:100%;aspect-ratio:9/19.5;max-width:100%;overflow:hidden;position:relative;border-radius:3.8vh;background:#090a0a;border:.51vh solid #323331;box-shadow:0 0 0 1px #555550,0 1vh 2vh #0006;display:grid;place-items:center;font-size:min(1.38vw,2.56vh)}
-#vidrio video{width:100%;height:100%;position:absolute;object-fit:contain;background:black}
-#vidrio.con-video{aspect-ratio:var(--aspecto);border-radius:1vh;border-width:2px}
-#ejemplo{position:absolute;inset:0;background:radial-gradient(#30403d66 1px,transparent 1px) center/1em 1em,#0b141a;display:flex;flex-direction:column;line-height:1.33}
-.wa-cab{background:#1c2b32;justify-content:flex-start;gap:.6em;padding:1.2em .82em .85em;font-weight:600}
-.wa-cab span{font-size:1.7em}
-.wa-cab img{width:2.25em}
-.wa-hilo{flex:auto;display:flex;flex-direction:column;gap:.65em;padding:.65em;overflow:hidden}
-.wa-hilo small{color:#c0c4c7;font-size:.7em;align-self:center;border-radius:.5em;background:#1c2b32;padding:.4em .8em}
-.burbuja{align-self:flex-start;background:#202d34;max-width:87%;padding:.63em .8em;border-radius:0 .8em .8em .8em;animation:aparecer .35s both}
-.burbuja.mia{align-self:flex-end;background:#075746;border-radius:.8em 0 .8em .8em}
-#onda{display:flex;align-items:center;gap:.6em;color:#bcddce;width:86%;height:3.5em}
-#onda div{display:flex;align-items:center;gap:2px;height:1.5em;flex:auto}
-#onda i{width:2px;flex:1;background:currentColor;border-radius:1em;animation:grabar 1s ease-in-out infinite alternate}
-#onda span{font-size:.8em}
-@keyframes grabar{to{transform:scaleY(.35)}}
-.wa-pie{padding:.6em .5em .85em;gap:.5em;color:#aab9bf}
-.wa-pie span{background:#202d34;border-radius:2em;padding:.65em .9em;flex:1}
-#cel .wa-pie svg{box-sizing:content-box;width:1.48em;padding:.55em;border-radius:50%;background:var(--verde);color:#112321}
-#cambiar{gap:.35vw;align-self:end}
-#cambiar button{flex:1;font-size:15px;padding:.6em .18em;white-space:nowrap}
-#config #cambiar button[aria-pressed=true]{background:var(--esc-placa);color:var(--esc-placa-tinta);border-color:var(--esc-placa);font-weight:600}
-#cambiar button.vinculado::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--verde);margin-left:.3em}
-#config #opciones button{background:none;font-size:14px;color:var(--esc-tenue);border-color:transparent}
-#auto::before{content:"○ ";font-weight:bold}
-#auto[aria-pressed=true]::before{content:"● ";color:var(--esc-placa)}
-#config{width:min(90vw,510px);padding:24px;background:var(--esc-fondo);color:var(--esc-tinta);border:1px solid var(--esc-linea);border-radius:14px;font-size:16px}
-#config::backdrop{background:#000b}
-#config form{float:right}
-#config h2{margin:.28em 0 1em}
-#config p{line-height:1.42;color:var(--esc-tenue)}
-#fuentes>div{padding:10px 0;border-top:1px solid var(--esc-linea)}
-#config #aviso{color:var(--esc-placa)}
-@media(prefers-reduced-motion:reduce){#onda i,.burbuja{animation:none}}
-
-#vidrio.con-video {border:none;box-shadow:none;border-radius:.55vh}
-#config #cambiar button {padding:.55em .15em}
-#config #opciones {margin-top:6px}
-#config #vincular {font-size:16px}
-.resumen #op {right:calc(var(--ancho) + 1rem)}
-@media(max-aspect-ratio:4/3){
-  .con-celulares {--ancho:30vw}
-  #cel #configurar {right:calc(var(--ancho) + 21vw)}
+.resumen .esc-cab {height:9vh;padding-block:0}
+.resumen .esc-pie {height:15vh}
+.resumen .map-mandos {gap:.6vw}
+.resumen .map-mandos button {min-height:2.4vw;padding:.42vw .65vw;color:var(--esc-tinta)}
+.resumen #map-fuente {display:none}
+.resumen .map-texto {min-width:0;overflow-wrap:anywhere}
+.resumen #op {right:calc(var(--ancho) + 1rem);max-width:calc(100vw - var(--ancho) - 2rem)}
+#cel [hidden],#vidrio.con-video #espera-cel {display:none!important}
+#selector-cel,#cambiar,#configurar,#opciones,.acciones-cel,#fuentes>div {display:flex;align-items:center}
+#selector-cel {gap:.6vw}
+#cambiar {gap:.2vw}
+#cambiar button {display:flex;align-items:center;gap:.45vw;border-color:transparent;color:var(--esc-tenue)}
+#cambiar button:hover {color:var(--esc-tinta)}
+#cambiar button[aria-pressed=true] {border-color:var(--esc-linea);background:var(--esc-fondo-2);color:var(--esc-tinta)}
+#cambiar kbd {font:inherit;font-size:.82em;border:1px solid var(--esc-linea);border-radius:.25em;padding:.08em .38em}
+#cambiar [aria-pressed=true] kbd {background:var(--esc-placa);color:var(--esc-placa-tinta);border-color:transparent}
+#cambiar .vinculado::after {content:"";width:.42em;height:.42em;border-radius:50%;background:var(--verde)}
+#configurar {gap:.5vw;text-align:left}
+#configurar svg,#espera-cel svg {stroke:currentColor;stroke-width:1.65;stroke-linecap:round;fill:none;display:block;width:1.4vw}
+body:not(.meet) #configurar span,.meet #cambiar,.meet #pantalla-rol {display:none}
+#estado {display:block;font-size:.84em;color:var(--esc-tenue)}
+#estado.directo {color:var(--verde)}
+#vidrio {align-self:center;justify-self:center;height:100%;aspect-ratio:9/19.5;max-width:100%;overflow:hidden;position:relative;border-radius:3.8vh;background:var(--esc-fondo);border:2px solid var(--esc-linea);display:grid;place-items:center;font-size:min(1.38vw,2.56vh)}
+#vidrio video {width:100%;height:100%;position:absolute;object-fit:contain;background:black}
+#vidrio.con-video {aspect-ratio:var(--aspecto);border:none;border-radius:.55vh}
+#espera-cel {display:grid;justify-items:center;gap:.85em}
+#espera-cel svg {width:3em;color:var(--esc-tenue)}
+#cel button,#config button {cursor:pointer;border:1px solid var(--esc-linea);border-radius:.45em;color:var(--esc-tinta);background:var(--esc-fondo-2);padding:.55em .8em}
+#cel button:hover,#config button:hover {border-color:var(--esc-placa)}
+#cel #vincular,#config #listo {color:var(--esc-placa-tinta);background:var(--esc-placa);font-weight:600;font-size:.9em}
+#config {width:min(90vw,490px);padding:24px;background:var(--esc-fondo);color:var(--esc-tinta);border:1px solid var(--esc-linea);border-radius:14px;font-size:16px}
+#config::backdrop {background:#000b}
+#config form {float:right}
+#config h2 {margin:.25em 0 .75em}
+#config p {line-height:1.4;color:var(--esc-tenue)}
+#config button:disabled {opacity:.45;cursor:default}
+#fuentes>div,#opciones,.acciones-cel {justify-content:space-between;gap:.5rem;padding:10px 0;border-top:1px solid var(--esc-linea)}
+#config #opciones button,#config #fin {background:none;font-size:14px;color:var(--esc-tenue);border-color:transparent}
+#auto::before {content:"○ ";font-weight:bold}
+#auto[aria-pressed=true]::before {content:"● ";color:var(--esc-placa)}
+#config #aviso {color:var(--esc-placa)}
+@media(max-aspect-ratio:4/3) {
   #vidrio:not(.con-video){height:auto;width:100%;max-height:100%}
+}
+@media(orientation:portrait) {
+  .con-celulares {--ancho:100%}
+  .esc-raiz.resumen {margin:0;height:55dvh}
+  .resumen ~ #cel {inset:55dvh 0 0;border-left:none;border-top:1px solid var(--esc-linea)}
+  .resumen .esc-cab {height:7dvh;padding-inline:2vw;gap:1vw}
+  .resumen .esc-marca img {width:5.2vw}
+  .resumen .esc-marca b,.resumen #map-fuente,#cambiar kbd {display:none}
+  .resumen .map-modo,.resumen .map-mandos {font-size:2.65vw}
+  .resumen .map-mandos button {min-height:7vw}
+  #configurar svg {width:4vw}
+  .resumen .esc-pie {height:10dvh}
+  .resumen .map-tiempo span,.resumen .map-texto b {font-size:3.7vw}
+  .resumen .map-texto span {font-size:3vw}
+  .resumen .map-area {font-size:2.45vw;height:16%}
+  .resumen .map-area svg {width:4vw;flex:none}
+  .resumen .map-centro {width:33vw}
+  .resumen .map-core {font-size:1.8vw}
+  .resumen .map-checks {font-size:2vw;bottom:-5%}
+  .resumen .map-checks .ico {width:2.2vw}
+  .resumen #op {right:1rem;max-width:calc(100vw - 2rem)}
+  #vidrio,#vidrio:not(.con-video) {height:100%;width:auto;font-size:min(3.5vw,1.8vh)}
 }

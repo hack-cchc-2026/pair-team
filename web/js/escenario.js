@@ -455,6 +455,8 @@ function pintar() {
     pintarPanel();
     return;
   }
+  // El selector permanece disponible para gestionar las capturas con la vista de detalle abierta.
+  if ($('selector-cel')) $('cel').prepend($('selector-cel'));
   cerrarMapa();
   const ps = pasosDe();
   const paso = pasoActual(ps);
@@ -526,7 +528,7 @@ function pintarPanel() {
   const d = est.d;
   if (!op.dataset.listo) {
     op.dataset.listo = '1';
-    op.innerHTML = String(html`<h3>Operador <small>tecla «o» lo oculta</small></h3>
+    op.innerHTML = String(html`<h3>Operador <button class="esc-btn" data-operador aria-label="Cerrar operador">×</button></h3>
       <div class="sec" style="border:0;margin-top:0;padding-top:0"><div class="lbl">Modo</div><div class="fila">
         <button class="esc-btn" data-vista>Mapa / Chats</button><button class="esc-btn" data-modo="historia">Historia</button><button class="esc-btn" data-modo="caso">Un caso</button></div>
         <div class="fila" style="margin-top:.45rem" id="op-espejo"><span class="lbl" style="margin:0">Espejo</span><select id="op-persona" aria-label="Persona espejada"></select></div></div>
@@ -740,6 +742,7 @@ document.addEventListener('change', (ev) => {
 // «Enviar» solo con texto: un "" llega al motor como nota de voz sin voz (CONVERSACION R9b)
 document.addEventListener('input', (ev) => { if (ev.target.id === 'op-texto' && $('op-enviar')) $('op-enviar').disabled = !ev.target.value.trim(); });
 document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && est.panel) { est.panel = false; pintarPanel(); return; }
   if (ev.target.closest('input, textarea, select') || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const k = ev.key;
   if (k === 'o' || k === 'O') { est.panel = !est.panel; pintarPanel(); }

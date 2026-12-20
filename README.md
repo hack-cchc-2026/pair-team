@@ -145,7 +145,7 @@ No reemplaza la reunión semanal ni al planificador: llega a esa reunión con lo
 | PPC de la semana, causas y paquete de cambios al programa (CSV y XML de MS Project) | Construidos y probados. |
 | Pruebas automáticas | 2.122 pasan (`pytest -q`, con el modelo apagado); 14 se omiten porque necesitan servicios reales. |
 | Batería de 97 escenarios | 83 se ejecutan aquí y pasan (`python -m agente.pruebas pruebas/escenarios_en_vivo/escenarios.json`). Los otros 14 necesitan WhatsApp real, una falla inyectada o una orden del operador: no se ejecutan aquí y no se cuentan como aprobados. |
-| Voz por WhatsApp | El modo en vivo (`en_vivo.bat`) usa WhatsApp real en dos teléfonos: el del capataz de tabiquería y el del jefe de terreno. Los demás roles van por el simulador, que entra por el mismo camino (`registrar_entrante`). El canal está probado con mensajes simulados y con Gemini real en llamadas sueltas; `en_vivo.bat verificar` comprueba las credenciales y el número. Para probar el flujo completo hay que enviar una nota de voz desde un teléfono autorizado y comprobar la respuesta. Plan B: el mismo guion por texto en el simulador. |
+| Voz por WhatsApp | El modo en vivo (`en_vivo.bat`) admite los tres teléfonos del escenario (capataz de tabiquería, bodega y jefe de terreno). Los demás roles van por el simulador, que entra por el mismo camino (`registrar_entrante`). El canal está probado con mensajes simulados y con Gemini real en llamadas sueltas; `en_vivo.bat verificar` comprueba las credenciales y el número. Para probar el flujo completo hay que enviar una nota de voz desde un teléfono autorizado y comprobar la respuesta. Para ingresar texto manualmente, abre el panel del operador con O. |
 | Verificación con imagen: verificada, con diferencia o no verificable | Los resultados de la demo son guardados sobre imágenes ficticias y se rotulan así en la vista. La llamada al modelo con recortes está probada con un modelo simulado. |
 | Plantillas de WhatsApp para iniciar conversaciones | Solo `hello_world`, para abrir la ventana de 24 horas. |
 
@@ -153,7 +153,7 @@ No reemplaza la reunión semanal ni al planificador: llega a esa reunión con lo
 
 Todo es ficticio: la obra, las empresas y las personas. El Edificio Mirador es un edificio habitacional de 5 pisos y 10 departamentos, en terminaciones. Tiene 42 tareas en el plan y 10 problemas sembrados con su respuesta correcta conocida. Su esquema y su semilla son [`schema.sql`](schema.sql) y [`seed.sql`](seed.sql); la batería de 97 escenarios (83 ejecutables aquí) está en [`pruebas/escenarios_en_vivo`](pruebas/escenarios_en_vivo/LEEME.md).
 
-Las personas simuladas (bodega, subcontratos y capataces sin teléfono) contestan desde [`datos/respuestas_simuladas.csv`](datos/respuestas_simuladas.csv). Esas respuestas son inventadas para la demo. Solo los teléfonos registrados en `TELEFONOS_REALES` reciben WhatsApp de verdad; a los demás el agente les escribe en la bandeja.
+Las personas simuladas (bodega si no tiene teléfono vinculado, subcontratos y capataces sin teléfono) contestan desde [`datos/respuestas_simuladas.csv`](datos/respuestas_simuladas.csv). Esas respuestas son inventadas para la demo. Reciben WhatsApp los números de `TELEFONOS_REALES` o los autorizados en la obra en vivo y a los demás el agente les escribe en la bandeja.
 
 Alrededor de esa base se generó documentación simulada de la obra ficticia: contrato, planos, programa y Last Planner, costos, subcontratos, bodega, calidad, prevención, libro de obra, partes diarios, imágenes y notas de voz. Son 6.417 archivos (1,6 GB) y vive fuera de este repositorio, en la carpeta del equipo. Lo que el agente necesita para correr está aquí: el esquema, la semilla y la batería de escenarios.
 
@@ -161,13 +161,13 @@ Alrededor de esa base se generó documentación simulada de la obra ficticia: co
 
 Requiere Python 3.11 o superior y `venv`. No necesita claves, internet ni teléfonos.
 
-En Windows, doble clic en `iniciar_demo.bat`: reinicia la obra (martes 15 de diciembre, 12:35 simulado), levanta el servidor y abre el simulador de teléfonos y la vista. Si la carpeta de arriba tiene un `.env` con la clave del modelo, lo usa sin copiarlo (`CANCHA_ENV_FILE`); `iniciar_demo.bat sin_modelo` corre solo con reglas.
+En Windows, doble clic en `iniciar_demo.bat`: reinicia la obra (martes 15 de diciembre, 12:35 simulado), levanta el servidor y abre la configuración de obra. Si la carpeta de arriba tiene un `.env` con la clave del modelo, lo usa sin copiarlo (`CANCHA_ENV_FILE`); `iniciar_demo.bat sin_modelo` corre solo con reglas.
 
 En Linux, Mac o Git Bash:
 
 ```bash
 bash cancha.sh demo        # crea la obra: martes 15 de diciembre, 12:35 simulado
-bash cancha.sh vista       # vista y mando de la demo en http://127.0.0.1:8770 (simulador en /simulador)
+bash cancha.sh vista       # vista y mando de la demo en http://127.0.0.1:8770 (Escenario en /simulador)
 ```
 
 En la vista se avanza el reloj y se escribe como cualquier persona de la obra. Lo mismo, por línea de comandos:
@@ -184,11 +184,10 @@ Las pantallas de la vista (http://127.0.0.1:8770):
 
 | Dirección | Para qué |
 |---|---|
-| `/` | Panel del jefe de terreno: mañana, agente en vivo, persecución, lista corta, reservas, cierre del día, semana, cambios al programa y datos. Con `?proyector=1` la letra se agranda; con `?modo=obra` se ocultan los controles de la demo y se ve la hora de la obra. |
-| `/simulador` | Los teléfonos de las personas simuladas de la obra. |
-| `/web/celulares.html?wifi=1` | **Proyección oficial.** Mapa del agente a la izquierda y pantalla del Android a la derecha. [Preparación y controles](demo/CASOS_EN_VIVO.md). |
-| `/escenario` | Mapa sin celular. La tecla `M` alterna entre mapa y chats, y `O` abre el panel del operador. |
-| `/obra` | Configuración de la obra para el jefe de terreno y oficina técnica: equipo y teléfonos, cuadrillas y partidas, carga semanal (plantilla CSV, vista previa y aplicar), receta, confirmaciones, reloj y bitácora de cambios. Es un prototipo sin login: solo responde a este computador. |
+| `/` o `/obra` | Configuración de obra. Empieza por el plan semanal LPS, inventario, órdenes y protocolos. Oficina técnica carga los CSV y edita recetas. Jefe de terreno configura personas, teléfonos, cuadrillas y horarios. La selección de rol es local, sin autenticación. |
+| `/panel` | Plan de trabajo, actividad del agente y semana LPS. Abre una tarea para revisar sus seis chequeos. En «Más informes» están las demás vistas. |
+| `/simulador` | **Proyección oficial.** Mapa a la izquierda y un Android a la derecha. Pulsa P para vincular las tres ventanas de scrcpy y 1, 2 o 3 para elegir el rol. [Preparación y controles](demo/CASOS_EN_VIVO.md). |
+| `/escenario` | Mapa sin celular. M alterna entre mapa y chats, y O abre el panel del operador. |
 
 Para medir al agente y correr las pruebas:
 
@@ -202,11 +201,11 @@ bash cancha.sh pruebas                 # pruebas automáticas (con el modelo apa
 
 Las claves viven solo en `.env.whatsapp` (o en `.env`), fuera de Git. En Windows, `en_vivo.bat` hace todo: comprueba el token con Meta, prepara una obra propia para la demostración en vivo (`.local/envivo.db`) y abre el webhook, el túnel y la vista.
 
-1. En `.env.whatsapp`: las variables `WHATSAPP_*` de la app de Meta (token permanente de un usuario del sistema, no el temporal), `TELEFONOS_REALES=PER-CAP-TAB:569...,PER-JT:569...` con los teléfonos de prueba (máximo 5) y `CANAL=whatsapp`.
-2. **Aislamiento.** `CANAL`, `TELEFONOS_REALES` y `DESTINO_LISTA` de `.env.whatsapp` solo valen con `CANCHA_EN_VIVO=1`, que fija `en_vivo.bat`: la demo normal, las pruebas y los ensayos nunca escriben a un teléfono real. El canal solo escribe a números de `TELEFONOS_REALES` y no contesta a números ajenos (el número de prueba de Meta puede estar compartido con otra app).
+1. En `.env.whatsapp`: las variables `WHATSAPP_*` de la app de Meta (token permanente de un usuario del sistema, no el temporal), `TELEFONOS_REALES=PER-CAP-TAB:569...,PER-BOD:569...,PER-JT:569...` con los teléfonos de prueba (máximo 5) y `CANAL=whatsapp`.
+2. **Aislamiento.** `CANAL`, `TELEFONOS_REALES` y `DESTINO_LISTA` de `.env.whatsapp` solo valen con `CANCHA_EN_VIVO=1`, que fija `en_vivo.bat`: la demo normal, las pruebas y los ensayos nunca escriben a un teléfono real. La lista de las 18:15 se dirige al jefe de terreno (`PER-JT`). El canal solo escribe a números configurados o autorizados en la obra y no contesta a números ajenos (el número de prueba de Meta puede estar compartido con otra app).
 3. `en_vivo.bat verificar` comprueba el token y el número sin enviar mensajes; `en_vivo.bat apertura` envía la plantilla `hello_world` a cada teléfono registrado. `en_vivo.bat` levanta el webhook (puerto 8766), el túnel de Cloudflare solo hacia el webhook y la vista; en la ventana del túnel aparece la URL. En Meta, configura el webhook con esa URL y `WHATSAPP_VERIFY_TOKEN`, y suscribe el campo `messages`. Con `CLOUDFLARE_TUNEL_TOKEN` el túnel usa un dominio fijo y la URL no cambia. Con bash: `export CANCHA_EN_VIVO=1` y luego `bash cancha.sh whatsapp verificar`, `bash cancha.sh whatsapp` y `bash cancha.sh tunel`.
 4. Cada teléfono escribe «hola» al número de prueba: WhatsApp solo permite escribir libremente dentro de las 24 horas siguientes al último mensaje de la persona. Lo que no se pueda entregar queda en la bandeja.
-5. Para proyectar, abre `/web/celulares.html?wifi=1`. Pulsa `P` para vincular las ventanas y `O` para preparar la historia y elegir el avance automático o manual. También se puede hacer por consola: `python -m agente.demo caso historia` y `python -m agente.demo momento`. La guía [`demo/CASOS_EN_VIVO.md`](demo/CASOS_EN_VIVO.md) dice, para cada momento, qué decir, qué responde el agente (texto real), qué otros mensajes salen y cuál es el plan B.
+5. Para proyectar, abre `/simulador`. Pulsa `P` para vincular las ventanas y `O` para preparar la historia y elegir el avance automático o manual. También se puede hacer por consola: `python -m agente.demo caso historia` y `python -m agente.demo momento`. La guía [`demo/CASOS_EN_VIVO.md`](demo/CASOS_EN_VIVO.md) dice, para cada momento, qué decir, qué responde el agente (texto real), qué otros mensajes salen y cuál es el plan B.
 
 Límites de WhatsApp que el canal respeta: un mensaje cada 6 segundos por usuario, hasta 3 botones de 20 caracteres, el enlace del audio vence a los 5 minutos y el webhook valida la firma y descarta mensajes repetidos. Fuera de la ventana de 24 horas los envíos fallan con el error 131047: el agente abre la ventana con la plantilla `hello_world` y deja el mensaje en la bandeja.
 
@@ -265,7 +264,7 @@ python -m pruebas.medir_conversacion   # aciertos por intención y «confirma» 
 | Voz: transcripción y extracción de reportes | `voz/` |
 | Imagen: recortes, verificación y medición | `vision/` |
 | Una sola puerta al modelo, con límite de tiempo y registro de gasto | `ia/` |
-| Vista, simulador de teléfonos, escenario en vivo, configuración de la obra y mando de la demo | `agente/servidor.py`, `web/` |
+| Configuración, panel, escenario Wi-Fi y mando de la demo | `agente/servidor.py`, `web/` |
 
 ## Herramientas
 

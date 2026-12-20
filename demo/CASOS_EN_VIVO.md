@@ -2,13 +2,13 @@
 
 ## Proyección oficial en Windows
 
-Abre [el mapa con el teléfono a la derecha](http://127.0.0.1:8770/web/celulares.html?wifi=1) en el PC que proyecta. Si cambiaron el puerto, usa el de la vista. El mapa recibe los eventos del servidor local. El video del teléfono llega por separado a través de scrcpy.
+Abre [el mapa con el teléfono a la derecha](http://127.0.0.1:8770/simulador) en el PC que proyecta. Si cambiaron el puerto, usa el de la vista. El mapa recibe los eventos del servidor local. El video del teléfono llega por separado a través de scrcpy.
 
 1. Conecta el PC y los Android a la misma red privada con internet y comunicación entre equipos. Confirma que sigue funcionando el túnel tras cambiar de red. Mantén una sola instancia del webhook y del túnel.
 2. Descarga y extrae [scrcpy para Windows](https://github.com/Genymobile/scrcpy/blob/master/doc/windows.md). Copia [ABRIR_WIFI.cmd](ABRIR_WIFI.cmd) junto a `adb.exe` y `scrcpy.exe`. Abre el archivo una vez por teléfono. En Android activa la depuración inalámbrica y vincula cada teléfono al PC de proyección. El puerto que aparece junto al código de seis cifras sirve para vincular. El de la pantalla principal sirve para conectar. Mantén las ventanas abiertas sin minimizar.
 3. Para ensayar usa el servidor local en bandeja. Para WhatsApp real, con los servicios apagados, `en_vivo.bat` abre la proyección oficial. Si ya están funcionando, evita iniciarlos por duplicado. Al actualizar el código vuelve a cargar los procesos de vista y webhook. Conserva el túnel activo. Verifica los roles y Gemini en la configuración privada del PC.
 4. Pulsa **P** y elige **Vincular ventana** para cada rol. Comparte solo la ventana de scrcpy correspondiente. Pulsa **Esc** al terminar. Activa No molestar y deja abierto el chat de la demo. Después de recargar la página hay que seleccionar nuevamente las ventanas.
-5. Revisa los dos indicadores antes de presentar. **En directo** corresponde al video del teléfono. **Ensayo automático** indica que el mapa reproduce el caso de ejemplo. Para la prueba real debe decir **En vivo** en el encabezado del mapa. Comprueba el ida y vuelta por WhatsApp con un teléfono autorizado.
+5. En **Escenario** puedes pulsar **Ensayar** para reproducir el ejemplo local. Los puntos verdes indican ventanas vinculadas. Para la demo real comprueba que el mapa diga **En vivo** y verifica el ida y vuelta por WhatsApp. En **Configuración → Equipo y WhatsApp → Escenario** compara las cuatro últimas cifras de cada teléfono. La marca `.env` indica un número de `TELEFONOS_REALES`. Un teléfono autorizado desde la ficha tiene prioridad hasta que se quite el permiso o se reinicie la obra.
 6. En una sola pestaña pulsa **O → Preparar historia**. Esta acción reinicia la obra de demostración. Después elige **Iniciar historia automática**. Puede enviar mensajes reales. Cuando llegue la pregunta de cierre, manda el audio y confirma la lectura si es correcta. El reloj simulado avanza tras registrarse el cierre y se detiene a las 19:05 para la decisión del jefe.
 
 | Tecla | Acción |
@@ -45,9 +45,16 @@ Todos los textos de respuesta de este documento son **reales**. Salen de una cor
 | Persona | Quién contesta |
 |---|---|
 | Capataz de tabiquería (`PER-CAP-TAB`) | el presentador, desde su teléfono (`TELEFONOS_REALES`) |
-| Jefe de terreno (`PER-JT`) | el presentador o un compañero, desde el segundo teléfono |
+| Bodega (`PER-BOD`) | segundo teléfono, si está vinculado. El guion solo contesta si queda sin vincular |
+| Jefe de terreno (`PER-JT`) | tercer teléfono, recibe la lista y decide sobre la reserva |
 | Capataz de cielos (`PER-CAP-CIE`) | en la historia, el guion hasta las 19:05; después, el operador desde el panel. Por eso el «Partimos» de las 07:00 no lo inventa el simulador |
-| Bodega, oficina técnica, subcontratos y las otras cuadrillas | el mismo guion del ensayo, cada respuesta a su hora |
+| Oficina técnica, subcontratos y las otras cuadrillas | el mismo guion del ensayo, cada respuesta a su hora |
+
+Para conservar los tres vínculos al preparar la historia, usa una sola línea en `.env.whatsapp` junto a `en_vivo.bat`. Reemplaza cada ejemplo por el número completo con código de país, solo dígitos.
+
+```dotenv
+TELEFONOS_REALES=PER-CAP-TAB:56900000001,PER-BOD:56900000002,PER-JT:56900000003
+```
 
 El simulador **no contesta** por una persona en vivo (ajuste `en_vivo:PER-…`), ni por una que tenga teléfono real.
 

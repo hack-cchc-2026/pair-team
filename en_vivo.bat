@@ -81,9 +81,9 @@ goto esperar_vista
 
 :abrir
 start "" "http://127.0.0.1:%PUERTO_VISTA%/"
-start "" "http://127.0.0.1:%PUERTO_VISTA%/web/celulares.html?wifi=1"
+start "" "http://127.0.0.1:%PUERTO_VISTA%/simulador"
 echo.
-echo Pantalla del escenario (proyector): http://127.0.0.1:%PUERTO_VISTA%/web/celulares.html?wifi=1
+echo Pantalla del escenario (proyector): http://127.0.0.1:%PUERTO_VISTA%/simulador
 echo P = vincular ventana de scrcpy. O = operador. Preparar historia reinicia la obra de prueba.
 echo Listo. Pasos que faltan (una vez por URL nueva del túnel):
 echo   1. En Meta, app de prueba, WhatsApp, Configuración: pegar la URL del túnel y el WHATSAPP_VERIFY_TOKEN; Verificar y guardar; campo messages suscrito.
